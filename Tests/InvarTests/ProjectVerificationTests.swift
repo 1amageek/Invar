@@ -10,7 +10,7 @@ import VerificationStore
 
 @Suite(.timeLimit(.minutes(1))) struct ProjectVerificationTests {
     let builder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/InvarSkills/skills/verify-project/scripts/project_report.py")
-    func fixture(mutate: Bool = false,delay: Bool = false,stage: ProjectCheck.Stage? = nil,sourceFree: Bool = false,writeArchitectureDuringExecution: Bool = false, checkIsolation: Bool = false) throws -> (URL,BackendContext) {
+    func fixture(mutate: Bool = false,delay: Bool = false,stage: ProjectCheck.Stage? = nil,sourceFree: Bool = false,writeArchitectureDuringExecution: Bool = false, checkIsolation: Bool = false,pendingIntent: Bool = false) throws -> (URL,BackendContext) {
         let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("invar-project-" + UUID().uuidString)
         let input = root.appendingPathComponent("input"), output = root.appendingPathComponent("output")
         try FileManager.default.createDirectory(at: input,withIntermediateDirectories: true)
@@ -37,18 +37,27 @@ import VerificationStore
         \(writeArchitectureDuringExecution ? "architecture.write_text('workspace {}')" : "")
         architecture_inputs=[ref(architecture)] if architecture.exists() else []
         production=[ref(source)] if source.exists() else []
-        log=run/'checker.log'; log.write_text('asserted arithmetic fixture: 1 + 1 == 2')
-        receipt={'schemaVersion':2,'activity':'specificationCheck','command':['fixture-checker'],'executed':True,'exitCode':0,'inputs':[ref(root/'SPEC.md')], 'outputs':[ref(log)],'claims':[{'id':'spec','requirements':['A01'],'domain':'specification.lean.quantified','outcome':'passed','scope':'Orchestration fixture only','method':'proof','obligations':[{**ref(root/'SPEC.md'),'selector':'A01'}]}]}
-        r=run/'receipt.json';r.write_text(json.dumps(receipt))
+        pending=\(pendingIntent ? "True" : "False")
+        r=run/'receipt.json'
+        if not pending:
+            log=run/'checker.log'
+            log.write_text('asserted arithmetic fixture: 1 + 1 == 2')
+            receipt={'schemaVersion':2,'activity':'specificationCheck','command':['fixture-checker'],'executed':True,'exitCode':0,'inputs':[ref(root/'SPEC.md')], 'outputs':[ref(log)],'claims':[{'id':'spec','requirements':['A01'],'domain':'specification.lean.quantified','outcome':'passed','scope':'Orchestration fixture only','method':'proof','obligations':[{**ref(root/'SPEC.md'),'selector':'A01'}]}]}
+            r.write_text(json.dumps(receipt))
         reviews=[]
-        for stage, evidence in [('requirements',architecture_inputs),('specification',[ref(r)])]:
+        stages=[('requirements',architecture_inputs)]
+        if not pending: stages.append(('specification',[ref(r)]))
+        for stage, evidence in stages:
             p=run/(stage+'-review.json')
             record={'schemaVersion':1,'stage':stage,'requirements':['A01'],'decision':'passed','summary':'Checked fixture scope','inputs':[ref(root/'SPEC.md'),*evidence],'findings':[]}
             if stage=='requirements':
                 record['intent']=[{'requirementID':'A01','basis':'existingSpecification','decision':'Returns two','rationale':'The required result','source':'SPEC.md#acceptance'}]
+            if pending:
+                record.update(decision='incomplete', summary='Awaiting a user decision')
+                record['intent']=[{'requirementID':'A01','basis':'pending','decision':'Return two or three?', 'rationale':'The interpretations produce different results.','source':'SPEC.md#acceptance'}]
             p.write_text(json.dumps(record))
             reviews.append(ref(p))
-        manifest={'schemaVersion':2,'title':'Fixture verification','productionInputs':production,'architectureInputs':architecture_inputs,'reviews':reviews,'inventory':{'source':ref(root/'SPEC.md'),'sections':[{'heading':'## Acceptance','kind':'table'}]},'requirements':[{'id':'A01','specification':{'claims':['spec']},'implementation':{'claims':[],'reason':'No source check'},'correspondence':{'claims':[],'reason':'No validated translation'}}],'receipts':[ref(r)]}
+        manifest={'schemaVersion':2,'title':'Fixture verification','productionInputs':production,'architectureInputs':architecture_inputs,'reviews':reviews,'inventory':{'source':ref(root/'SPEC.md'),'sections':[{'heading':'## Acceptance','kind':'table'}]},'requirements':[{'id':'A01','specification':({'claims':[],'reason':'Awaiting a user decision'} if pending else {'claims':['spec']}),'implementation':{'claims':[],'reason':'No source check'},'correspondence':{'claims':[],'reason':'No validated translation'}}],'receipts':([] if pending else [ref(r)])}
         m=run/'manifest.json';m.write_text(json.dumps(manifest))
         import importlib.util
         spec=importlib.util.spec_from_file_location('builder',\(String(reflecting: builder.path)));mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
@@ -103,6 +112,28 @@ import VerificationStore
         catch let error as InvarError { #expect(error.code == "GREENFIELD_SOURCE_PRESENT") }
         #expect(!FileManager.default.fileExists(atPath: context.outputRoot.path))
     }
+    @Test func pendingRequirementsRetainAReportBeforeAnyCheckerRuns() async throws {
+        let (root,context) = try fixture(stage: .greenfieldSpecification,sourceFree: true,pendingIntent: true)
+        defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }
+        let evidence = try await ProjectBackend().execute(context)
+        #expect(evidence.execution == "completed" && evidence.outcome == "unknown")
+        #expect(evidence.artifacts.contains { $0.profile == "project-report/1" })
+        let path = context.outputRoot.appendingPathComponent("native/validation/validated-report.json")
+        let bytes = try Data(contentsOf: path)
+        let document = try #require(JSONSerialization.jsonObject(with: bytes) as? [String:Any])
+        let metadata = try #require(document["metadata"] as? [String:Any])
+        let report = try #require(metadata["verificationReport"] as? [String:Any])
+        let receipts = try #require(report["receipts"] as? [[String:Any]])
+        let workflow = try #require(report["workflow"] as? [String:Any])
+        let stages = try #require(workflow["stages"] as? [[String:Any]])
+        let reasons = try #require(stages[0]["reasons"] as? [String])
+        #expect(receipts.isEmpty)
+        #expect(workflow["returnTo"] as? String == "requirements")
+        #expect(stages[1]["status"] as? String == "blocked")
+        #expect(reasons.contains("Awaiting a user decision"))
+        #expect(try ProjectReportAssessment.outcome(bytes) == "incomplete")
+    }
+
     @Test func greenfieldChecksRetainTheReviewedArchitectureWithoutProductionCode() async throws {
         let (root,context) = try fixture(stage: .greenfieldSpecification,sourceFree: true)
         defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }

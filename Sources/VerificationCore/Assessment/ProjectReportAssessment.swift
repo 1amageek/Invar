@@ -9,7 +9,7 @@ public enum ProjectReportAssessment {
             let rows = report["requirements"] as? [[String:Any]], rows.count == inventory.count,
             Set(rows.compactMap { $0["id"] as? String }) == Set(inventory) else { throw InvarError("INVALID_RESULT","Project report lacks a complete unique acceptance inventory") }
         guard let rawClaims = report["evidence"] as? [[String:Any]], rawClaims.count <= 4096,
-            let receipts = report["receipts"] as? [[String:Any]], !receipts.isEmpty,
+            let receipts = report["receipts"] as? [[String:Any]],
             let production = report["productionInputs"] as? [[String:Any]] else { throw invalid("Project report omits evidence receipts or production inventory") }
         let receiptKeys = try referenceKeys(receipts), productionKeys = try referenceKeys(production)
         var claims: [String:[String:Any]] = [:]

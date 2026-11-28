@@ -53,7 +53,7 @@ The verification daemon serves the local OS user through private Unix sockets. R
 | RI01 | Resolve material ambiguity before formalization | The Agent checks the request and current governing requirements. Ask the user only when the unresolved choice changes an observable acceptance result. Record the selected behavior, rationale and authority under its stable SPEC.md requirement ID. An open choice blocks the affected requirements gate and its dependent work. |
 | RI02 | Trace the judgment to verification | The published report connects the captured requirement and its recorded intent to its implementation sources and checker obligations and results. Missing intent coverage keeps the requirements gate incomplete. |
 | RI03 | Report user acceptance independently | A user acceptance record cites an explicit user decision and binds the exact current integration reviews. Show unrecorded acceptance explicitly. Acceptance does not change the technical verdict. |
-
+| RI04 | Publish a pending decision before checker execution | An incomplete requirements review with a recorded decision question and no checker receipts can publish to its Explorer subject and snapshot. Downstream gates remain blocked until the prerequisites pass. |
 
 ## Architecture sequences
 

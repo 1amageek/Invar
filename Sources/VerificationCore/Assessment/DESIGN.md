@@ -24,6 +24,8 @@ Preserve exact input identity, separate execution/property/domain/translation/ap
 
 ProjectReportAssessment consumes schema-2 reports under the [project evidence contract](../../../Sources/InvarSkills/skills/verify-project/references/project-verification.md). It recomputes claim outcomes, declared production coverage and the ordered reviewed gates through the invocation-local ProjectWorkflowAssessment helper. Absent claims, inconsistent source/model bindings, incomplete reviews or gate/verdict disagreement cannot establish whole-project success. Raw receipt and review-file integrity belongs to the pinned builder at the [Project execution boundary](../../VerificationBackends/Project/DESIGN.md); native consistency checking does not certify arbitrary checker producers.
 
+An explicit empty receipt inventory can describe an incomplete report before checker execution. Each reported claim still needs an original receipt, and each phase with no claims is not verified.
+
 The requirements gate needs a root architecture declaration and complete, resolved intent records keyed by reviewed requirement ID. Native assessment recomputes intent coverage from those records. The published user acceptance decision is independent of technical gate calculation. Native assessment checks exact architecture references against the inputs of the requirements and integration reviews, in addition to the report builder's other review bindings.
 
 ## State, Ownership, and Lifecycle

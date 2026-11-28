@@ -17,11 +17,13 @@ import VerificationCore
         }
         let bytes = try Data(contentsOf: work.appendingPathComponent("passed.json"))
         let original = try #require(JSONSerialization.jsonObject(with: bytes) as? [String:Any])
-        for mutation in ["workflow","claims","review","return","generation","correspondence","missingArchitecture","unboundArchitecture","missingIntent"] {
+        for mutation in ["workflow","claims","review","return","generation","correspondence","missingArchitecture","unboundArchitecture","missingIntent","missingReceipts","emptyReceiptsWithClaims"] {
             var document = original, metadata = try #require(document["metadata"] as? [String:Any])
             var report = try #require(metadata["verificationReport"] as? [String:Any])
             switch mutation {
             case "workflow": report.removeValue(forKey: "workflow")
+            case "missingReceipts": report.removeValue(forKey: "receipts")
+            case "emptyReceiptsWithClaims": report["receipts"] = [[String:Any]]()
             case "missingArchitecture": report["architectureInputs"] = [[String:Any]]()
             case "unboundArchitecture", "missingIntent":
                 var workflow = try #require(report["workflow"] as? [String:Any])

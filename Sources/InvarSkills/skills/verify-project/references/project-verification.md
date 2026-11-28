@@ -66,6 +66,8 @@ project_report.py independently validates references, producer activities, named
 
 The standard Canvas document contains metadata.verificationReport with schemaVersion=2, the complete inventory/assessments, normalized evidence and reviews, productionInputs and derived workflow gates. Workflow-gate nodes expose blockers and return owners through the generic Canvas. Native ProjectReportAssessment recomputes claim outcomes, complete coverage, gate progression and the final verdict instead of trusting display labels.
 
+While a user decision is pending, publish the incomplete requirements review over the captured inputs using an explicit empty `receipts` array if no checker has run. Leave the unexecuted phases without claims and record the reason. After the decision, capture the revised specification and publish checker evidence on the new snapshot.
+
 Exit 0 requires every requirement's specification, implementation and validated correspondence assessment, full production coverage and all five current reviewed gates. Exit 5 retains failed obligations. Exit 6 retains an incomplete report and its return stage. Invalid/mutated evidence rejects publication and preserves the prior report. Runtime attempt copies, receipt/review closures and checker logs remain private retained evidence.
 
 ## Execution transport
