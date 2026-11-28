@@ -1,13 +1,13 @@
 {
-  "originHash" : "a48e378bfdc2f08818369fc4d379cbfcd471b885d1b7401cd43c4c4dc6198e6b",
+  "originHash" : "d127e20e6d4b05dd8a8a4af8d39f6ad831939de227c7a4f0f6ba8c1af7abac76",
   "pins" : [
     {
       "identity" : "architectureexplorer",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/1amageek/ArchitectureExplorer.git",
       "state" : {
-        "revision" : "8cbbebb4679ad4bff2bbe79d39d56d2abf671a02",
-        "version" : "0.1.4"
+        "revision" : "2ece9d8f220ea52a9d720a80409ab840cdb194b0",
+        "version" : "0.1.5"
       }
     },
     {

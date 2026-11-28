@@ -55,12 +55,14 @@ The daemon keeps accepted runs and watches active when an agent disconnects. The
 
 An execution can finish and publish an incomplete report. Check the verdict separately from execution and publication. The report retains checked conditions, model bounds, unsupported production inputs, and review findings. Model generation and regression tests contribute evidence about their own scope. [Support and limits](Documentation/SUPPORT.md) · [Example of a reviewed project run](Verification/ProjectWorkflow-RESULT.md)
 
+While a requirement awaits a user decision, Invar can publish its reason with zero checker receipts. Keep the pending report open in Explorer to follow the next reviewed specification result for the same requirements automatically.
+
 ## Install with Mint
 
 Use macOS 27 or later on Apple Silicon, Swift 6.4.1, and [Mint](https://github.com/yonaskolb/Mint). Add Mint's bin directory (default: `~/.mint/bin`) to your `PATH`.
 
 ```sh
-mint install 1amageek/Invar@0.1.7 invar
+mint install 1amageek/Invar@0.1.8 invar
 invar
 ```
 
@@ -95,7 +97,7 @@ The Formal profile supplies the pinned runtime for Invar's linked swift-formal e
 
 ## Connect an agent to Invar MCP
 
-Invar 0.1.7 serves its bundled skills through MCP. Run `command -v invar` to get the installed executable path for the commands below. For a source checkout, run `swift build --product invar` and use the absolute path to `.build/debug/invar`. The executable and its adjacent SwiftPM bundles supply Explorer and the skills.
+Invar 0.1.8 serves its bundled skills through MCP. Run `command -v invar` to get the installed executable path for the commands below. For a source checkout, run `swift build --product invar` and use the absolute path to `.build/debug/invar`. The executable and its adjacent SwiftPM bundles supply Explorer and the skills.
 
 Register the executable once in your agent.
 
