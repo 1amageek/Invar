@@ -33,7 +33,15 @@ codex mcp add invar -- /absolute/path/to/invar mcp
 claude mcp add --scope user --transport stdio invar -- /absolute/path/to/invar mcp
 ```
 
-Open the target repository as the agent's working directory. Ask it to use Invar. The MCP server directs it to `use-invar` for setup and `verify-project` for whole-project verification. Keep the executable path stable across upgrades. Disable any previously installed Invar plugin after confirming the MCP connection.
+Open the target repository as the agent's working directory. Keep the registered executable path stable across upgrades.
+
+For Codex, install [the Invar development skill](Integrations/Codex/invar-development/SKILL.md) in the Codex user skills directory. It routes development requests to the MCP workflow before implementation. To require Invar for applicable work, invoke `$invar-development` from the development workflow in your user or project `AGENTS.md`.
+
+```sh
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/invar-development"
+mkdir -p "$skill_dir"
+cp Integrations/Codex/invar-development/SKILL.md "$skill_dir/SKILL.md"
+```
 
 | Skill | Use it to |
 |---|---|

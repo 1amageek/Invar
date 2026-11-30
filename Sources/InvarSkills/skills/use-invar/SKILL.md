@@ -1,11 +1,15 @@
 ---
 name: use-invar
-description: Start using Invar in a repository, and prepare or review its execution inputs. Use for first use, setup, missing project inputs, or an Invar verification request with an unprepared workspace.
+description: Connect Invar to the requested workspace and prepare missing execution inputs. Use for first use, connection problems, and preparation delegated by verify-project.
 ---
 
 # Use Invar
 
-Resolve the target workspace from cwd or the explicit selection. Confirm the Invar MCP connection uses that workspace. For architecture browsing in Codex, open Explorer with the MCP installation’s `invar --workspace <workspace-root> --codex-browser` and open the returned local URL in the current chat. Reuse a working tab for the same workspace. For retained evidence, follow the original operation and snapshot.
+## Confirm the target workspace
+
+Resolve the repository from the requested target. Run `invar daemon identity --workspace <project-root>` and compare its workspace ID with the one returned by `invar_status`. If MCP points to another workspace, connect it to the target or use the Invar CLI with an explicit workspace. Verify the binding before submitting a plan, run, or other workspace operation.
+
+For architecture browsing in Codex, open Explorer with the MCP installation’s `invar --workspace <workspace-root> --codex-browser` and open the returned local URL in the current chat. Reuse a working tab for the same workspace. For retained evidence, follow the original operation and snapshot.
 
 ## Prepare project verification inputs
 

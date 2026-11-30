@@ -1,6 +1,6 @@
 ---
 name: verify-project
-description: Establish missing requirements and architecture contracts for new or existing projects, then lead Specification Verification, Implementation Model Verification, Source-to-Model Validation and integration review. Use for project-wide development and correctness reviews. Scoped checks use their stage skills.
+description: Use Invar before creating a new application or software project, implementing a feature or behavior change, or verifying an existing project. Start at requirements before writing production code, even in an empty workspace and when the request does not name Invar. Scoped verification uses the applicable stage skill.
 ---
 
 # Verify a project
@@ -9,7 +9,7 @@ Own the complete verification flow and its final verdict. Work in the target rep
 
 ## Open the workspace in Explorer
 
-Resolve the target workspace from cwd or the explicit workspace selection. In Codex, make the first workspace action opening Architecture Explorer in the current chat’s in-app browser with `invar --workspace <workspace-root> --codex-browser` using the same Invar installation as the MCP server. Use the in-app browser control to open the one-time local URL printed by the command in the current chat. Reuse a working Explorer tab already open for that workspace. Confirm the displayed workspace path and that the architecture diagram has rendered before planning or running verification. Use the C4 Map when available, or the recorded Modules graph for a workspace with indexed source. For other hosts, open Explorer through their supported browser route.
+Resolve the target workspace from the requested project and use cwd when it belongs to that project. For a new project, create the empty workspace and initialize its repository when needed. Before submitting any MCP workspace operation, confirm the target binding through [Use Invar](../use-invar/SKILL.md#confirm-the-target-workspace). In Codex, open Architecture Explorer in the current chat’s in-app browser before planning or verifying. Run `invar --workspace <workspace-root> --codex-browser` using the same Invar installation as the MCP server. Use the in-app browser control to open the one-time local URL printed by the command in the current chat. Reuse a working Explorer tab already open for that workspace. Confirm the displayed workspace path and that the architecture diagram has rendered before planning or running verification. Use the C4 Map when available, or the recorded Modules graph for a workspace with indexed source. For other hosts, open Explorer through their supported browser route.
 
 If a new workspace has neither an architecture declaration nor indexed source, open it in Explorer and establish the requirements and architecture below, then return to Explorer and confirm the diagram before verification. If the view still fails to load, report the workspace and the display blocker. A launch URL or a loading view does not satisfy the display check.
 
