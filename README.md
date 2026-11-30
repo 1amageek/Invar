@@ -26,7 +26,7 @@ Launch the new `invar` from the same workspace to resume with its existing evide
 
 ## Connect an agent
 
-Invar distributes its skills from its stdio MCP server. Use the path from `command -v invar`. To build from a checkout, run `swift build --product invar` and use the absolute path to `.build/debug/invar`.
+Register the Invar stdio MCP server with your agent. Use the path from `command -v invar`. To build from a checkout, run `swift build --product invar` and use the absolute path to `.build/debug/invar`.
 
 ```sh
 codex mcp add invar -- /absolute/path/to/invar mcp
@@ -35,7 +35,11 @@ claude mcp add --scope user --transport stdio invar -- /absolute/path/to/invar m
 
 Open the target repository as the agent's working directory. Keep the registered executable path stable across upgrades.
 
-For Codex, install [the Invar skill](Integrations/Codex/invar/SKILL.md) in the user skills directory.
+### Enable `/invar` in Codex
+
+Install the [Codex entry-point skill](Integrations/Codex/invar/SKILL.md) locally so Codex can list it in the slash menu. This is the only Invar skill you install in Codex. When you select it, Codex reads the development workflow from Invar MCP.
+
+Run these commands from the root of the Invar checkout.
 
 ```sh
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/invar"
@@ -44,7 +48,11 @@ cp Integrations/Codex/invar/SKILL.md "$skill_dir/SKILL.md"
 cp Integrations/Codex/invar/agents/openai.yaml "$skill_dir/agents/openai.yaml"
 ```
 
-In the Codex composer, type `/invar` and select the Invar skill. You can also select it by typing `$invar`. Send the skill selection on its own to start the workflow, or add your development request in the same message. The skill applies the Invar workflow to development in that chat and resolves the target from the request.
+In the Codex composer, type `/invar` and select the `invar` skill. You can also select it by typing `$invar`. Send the selection on its own, or include your development request in the same message. When you send the selection on its own, Codex waits for your request before selecting a workspace. Invar applies to development in that chat after you select the skill.
+
+### Skills supplied by Invar MCP
+
+The MCP server provides these skills on request. The Codex entry-point skill loads `verify-project` for the development workflow and refers to `use-invar` for setup.
 
 | Skill | Use it to |
 |---|---|
