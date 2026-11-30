@@ -5,15 +5,16 @@ description: Use Invar before creating a new application or software project, im
 
 # Verify a project
 
-Own the complete verification flow and its final verdict. Work in the target repository and preserve its original requirements. AGENTS.md owns global development rules; this skill owns the project verification stages. Read the [manifest and evidence contract](references/project-verification.md) before producing or aggregating records.
+Verify that the product behaves as required. Own the workflow from the requirements baseline through the product evidence and final verdict. AGENTS.md owns global development rules. This skill owns the verification stages. Read the [manifest and evidence contract](references/project-verification.md) before producing or aggregating records.
 
-## Prepare and execute project verification
+## Choose the starting path
 
-A request to verify a project includes preparing the missing inputs needed to execute its checks. Apply the same rule to an existing project with no Invar configuration. A request explicitly limited to read-only inspection or diagnosis inventories gaps and runs existing checks within that limit. Preserve governing requirements and keep production remediation within the user's authorized scope.
+Resolve the requested product and inspect the target for production entry points. Choose the path before planning checks or creating their configuration.
 
-Use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to establish which inputs and tools each applicable stage needs. Create missing architecture declarations from reviewed contracts and actual entry points. Configure the runner, manifest, tool paths and stage reviews. Author missing requirements-derived obligations from the governing specification. Prepare the production-model and correspondence inputs from the captured source with the applicable stage skill. Reuse existing inputs and receipts when their bindings are current.
-
-Resolve preparation and execution failures within scope, then retry through Invar on the current inputs. Use an earlier gate's incomplete outcome to identify the next action. Continue independent checks when another gate is blocked, and preserve their evidence at its actual stage. Report a blocker when a required decision, permission, tool capability, or other prerequisite remains unavailable after the applicable preparation and recovery steps.
+| Starting point | First work | Verification sequence |
+|---|---|---|
+| Existing product | Compare the governing requirements with actual entry points, behavior, and current evidence. Resolve material gaps in expected behavior with the user. Use the captured production snapshot for the audit. | Review the acceptance conditions and necessary evidence, prepare missing inputs, then exercise the applicable product paths and collect the formal and runtime evidence. |
+| No production implementation | Start with the user's intended outcomes, including when the repository does not exist yet. Establish requirements, acceptance conditions, and architecture. Create an empty target workspace when needed. | Verify the specification independently of production code. For authorized development, implement after the specification gate passes, then exercise the implemented product against the same acceptance conditions. |
 
 ## Open the workspace in Explorer
 
@@ -34,9 +35,21 @@ As soon as the governing `SPEC.md` is complete and saved, open **Specification**
 
 If the root `ARCHITECTURE.dsl` is missing, create it with [generate-architecture](../generate-architecture/SKILL.md) using the specification and design decisions. When production code exists, use its entry points and effective configuration as evidence for the declared architecture. Preserve existing declarations and IDs, and review any discrepancies with the specification. Review both contracts and bind the requirements review to their exact files. When a scenario is in scope, use [generate-sequences](../generate-sequences/SKILL.md) after the architecture declarations resolve; author planned scenarios from reviewed requirements and reconcile them with production interactions during integration. If a scenario surfaces a missing participant or relationship, return to the architecture review before regenerating it.
 
+## Decide what establishes product correctness
+
+For each in-scope acceptance condition, record its ID, the expected observable result, the actual or planned product entry point, and the check and evidence needed to support it. Identify material success, failure, and boundary cases. Bind this decision to the existing requirements and review records before submitting an Invar plan. Choose formal checks for the applicable properties and runtime checks through the product's normal entry points for observable behavior. Preserve evidence of the model property, source-to-model correspondence, and exercised product behavior at their respective scopes.
+
+## Prepare the selected checks
+
+A request to verify a project includes preparing the missing inputs needed to execute its checks. Apply the same rule to an existing project with no Invar configuration. A request explicitly limited to read-only inspection or diagnosis inventories gaps and runs existing checks within that limit. Preserve governing requirements and keep production remediation within the user's authorized scope.
+
+After reviewing the requirements, architecture, and evidence needed for each acceptance condition, use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to prepare the inputs and tools for the selected checks. Create missing architecture declarations from reviewed contracts and actual entry points. Configure the runner, manifest, tool paths and stage reviews. Author missing requirements-derived obligations from the governing specification. Prepare the production-model and correspondence inputs from the captured source with the applicable stage skill. Reuse existing inputs and receipts when their bindings are current.
+
+Resolve preparation and execution failures within scope, then retry through Invar on the current inputs. Use an earlier gate's incomplete outcome to identify the next action. Continue independent checks when another gate is blocked, and preserve their evidence at its actual stage. Report a blocker when a required decision, permission, tool capability, or other prerequisite remains unavailable after the applicable preparation and recovery steps.
+
 ## Verify the specification and implementation
 
-For a source-free project, use the Workspace entity as the subject, capture the specification-only snapshot, and configure the reviewed check with `stage: greenfieldSpecification`. When production code already exists, capture the current project snapshot and use the regular project check with the reviewed contracts and existing source inventory.
+For a source-free project, report the result at the specification gate. Use the Workspace entity as the subject, capture the specification-only snapshot, and configure the reviewed check with `stage: greenfieldSpecification`. When production code already exists, capture the current project snapshot and use the regular project check with the reviewed contracts and existing source inventory.
 
 Once the affected requirements and architecture have been reviewed and the intent records are current and resolved, use [verify-spec](../verify-spec/SKILL.md) to author the independent TLA+/Lean obligations from `SPEC.md`. Reuse receipts and reviews whose governing inputs are intact. Before planning the specification run, use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to validate the configuration and exact checker inputs and [review their Explorer connections](../use-invar/SKILL.md#check-the-contracts-together-in-explorer). Use the same specification skill to run missing or outdated checks through Invar, inspect the checker evidence and bounds, and publish the reviewed specification assessment using the original receipt closure. Pass the requirements and specification gates before creating or changing production code.
 
