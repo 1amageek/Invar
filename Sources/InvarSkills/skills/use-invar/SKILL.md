@@ -7,9 +7,9 @@ description: Connect Invar to the requested workspace and prepare missing execut
 
 ## Confirm the target workspace
 
-Resolve the repository from the requested target. Run `invar daemon identity --workspace <project-root>` and compare its workspace ID with the one returned by `invar_status`. If MCP points to another workspace, connect it to the target or use the Invar CLI with an explicit workspace. Verify the binding before submitting a plan, run, or other workspace operation.
+Resolve the repository from the requested target. Run `invar daemon identity --workspace <project-root>` and compare its workspace ID with the one returned by `invar_status`. If the binding differs, reconnect to the target or start the same installation's `invar mcp --workspace <project-root>` as a workspace-scoped stdio MCP session. Use the explicit-workspace CLI where it supports the operation. Verify the binding before submitting a plan, run, or other workspace operation.
 
-For architecture browsing in Codex, open Explorer with the MCP installation’s `invar --workspace <workspace-root> --codex-browser` and open the returned local URL in the current chat. Reuse a working tab for the same workspace. For retained evidence, follow the original operation and snapshot.
+For architecture browsing in Codex, open Explorer with the MCP installation’s `invar --workspace <workspace-root> --codex-browser` and open the returned local URL in the current chat. Reuse a working tab for the same workspace. If the page stays at **Connecting** while the daemon is ready, obtain a fresh launch URL and use another supported local browser. Confirm the workspace path and rendered graph. Use **Follow latest** when the view is pinned and you need the newest indexed snapshot. Keep the original snapshot when inspecting retained evidence.
 
 ## Prepare project verification inputs
 
@@ -35,6 +35,6 @@ Use one workspace and snapshot for the review. Trace the scoped acceptance IDs f
 
 When interaction scenarios are in scope, check that `SEQUENCES.dsl` extends the same architecture model and reuses its architecture IDs, relationship directions and governing requirement IDs. Open the scenario in Explorer and follow its evidence back to the same Map and source snapshot.
 
-Set the verification configuration’s `project.subjectID` to the Explorer entity for the same architecture subject and bind the schema-2 manifest to the governing requirement IDs, architecture inputs and checked source/model bytes. When verification has been run, open its report from the original Explorer subject and trace the verdict to its recorded requirements and checker evidence. Use existing evidence when its binding still matches.
+Set the verification configuration’s `project.subjectID` to the Explorer entity for the same architecture subject and bind the schema-2 manifest to the governing requirement IDs, architecture inputs and checked source/model bytes. If **Open components** is unavailable for an implemented container, check source indexing diagnostics first. Match the typed entry's path, declaration kind, UTF-8 byte range and digest to the indexed declaration on the same snapshot. After an authorized correction, capture the updated snapshot and reopen the entry. Use the [Explorer completion procedure](../verify-project/references/explorer-completion.md) for the published report.
 
 Review prepared contracts, including the configured runner and named obligations, before handing off. If the requested stage needs an unavailable subject, tool, input or decision, identify the exact missing prerequisite and its owner and report the stage as incomplete. Use the current snapshot after changing governing inputs. Report the source and snapshot for each observed link, the inputs reused or created, and any link that still blocks the requested next stage.
