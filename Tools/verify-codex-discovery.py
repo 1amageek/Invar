@@ -1,49 +1,97 @@
 #!/usr/bin/env python3
-"""Check the Invar entry point in Codex's pre-tool startup context."""
+"""Check that Codex lists Invar for explicit selection in a new workspace."""
 
+import asyncio
 import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "Integrations/Codex/invar-development/SKILL.md"
-INSTRUCTION = "Before project development, check the applicability of $invar-development and follow its entry point."
+SKILL = Path(__file__).resolve().parents[1] / "Integrations/Codex/invar"
 
 
-def prompt_input(workspace, profile):
-    result = subprocess.run(
-        ["codex", "debug", "prompt-input"],
-        cwd=workspace,
-        env=os.environ | {"CODEX_HOME": str(profile)},
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=20,
+async def list_skills(workspace, environment):
+    process = await asyncio.create_subprocess_exec(
+        "codex", "app-server", "--listen", "stdio://",
+        cwd=workspace, env=environment,
+        stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+        limit=1024 * 1024,
     )
-    return json.loads(result.stdout)
+
+    async def send(message):
+        process.stdin.write((json.dumps(message) + "\n").encode())
+        await process.stdin.drain()
+
+    async def request(request_id, method, params):
+        await send(dict(id=request_id, method=method, params=params))
+        while line := await process.stdout.readline():
+            response = json.loads(line)
+            if response.get("id") == request_id:
+                assert "result" in response, response
+                return response["result"]
+        raise RuntimeError(f"Codex app-server closed during {method}")
+
+    try:
+        await request(1, "initialize", {
+            "clientInfo": {"name": "invar-skill-check", "version": "1"},
+        })
+        await send({"method": "initialized"})
+        result = await request(2, "skills/list", {
+            "cwds": [str(workspace)], "forceReload": True,
+        })
+        return [skill for entry in result["data"] for skill in entry["skills"]]
+    finally:
+        if process.returncode is None:
+            process.kill()
+        await process.wait()
 
 
-with tempfile.TemporaryDirectory(prefix="invar-codex-discovery-") as directory:
-    root = Path(directory).resolve()
-    workspace = root / "project"
-    workspace.mkdir()
-    profile = root / "codex"
-    profile.mkdir()
-    installed_skill = profile / "skills/invar-development/SKILL.md"
+async def prompt_input(workspace, environment):
+    process = await asyncio.create_subprocess_exec(
+        "codex", "debug", "prompt-input",
+        cwd=workspace, env=environment, stdout=asyncio.subprocess.PIPE,
+    )
+    try:
+        output, _ = await process.communicate()
+        assert process.returncode == 0
+        return json.dumps(json.loads(output))
+    finally:
+        if process.returncode is None:
+            process.kill()
+        await process.wait()
 
-    before = json.dumps(prompt_input(workspace, profile))
-    assert str(installed_skill) not in before
 
-    installed_skill.parent.mkdir(parents=True)
-    shutil.copyfile(SKILL, installed_skill)
-    (profile / "AGENTS.md").write_text(f"# AGENTS.md\n\n{INSTRUCTION}\n")
+async def verify():
+    with tempfile.TemporaryDirectory(prefix="invar-codex-discovery-") as directory:
+        root = Path(directory).resolve()
+        workspace = root / "project"
+        workspace.mkdir()
+        profile = root / "codex"
+        profile.mkdir()
+        environment = os.environ | {"CODEX_HOME": str(profile)}
+        installed = profile / "skills/invar"
 
-    after = json.dumps(prompt_input(workspace, profile))
-    assert str(installed_skill) in after, "Codex did not expose the skill in the empty workspace."
-    assert INSTRUCTION in after, "Codex did not load the explicit user-level invocation."
-    assert not list(workspace.iterdir()), "Discovery should work before project files exist."
+        initial = await list_skills(workspace, environment)
+        assert all(skill["name"] != "invar" for skill in initial)
 
-print("Codex startup exposes the Invar entry point and explicit invocation in an empty workspace.")
+        shutil.copytree(SKILL, installed)
+        discovered, = [
+            skill for skill in await list_skills(workspace, environment)
+            if skill["name"] == "invar"
+        ]
+        skill_path = str(installed / "SKILL.md")
+        assert discovered["enabled"] and discovered["path"] == skill_path, discovered
+        context = await prompt_input(workspace, environment)
+        assert skill_path not in context, "Codex advertised the skill implicitly."
+
+        (installed / "agents/openai.yaml").unlink()
+        context = await prompt_input(workspace, environment)
+        assert skill_path in context, "The test could not detect implicit skill loading."
+        assert not list(workspace.iterdir()), "Discovery wrote to the empty project."
+
+    print("Codex lists Invar in an empty workspace and honors explicit-only invocation.")
+
+
+if __name__ == "__main__":
+    asyncio.run(asyncio.wait_for(verify(), timeout=35))

@@ -35,13 +35,16 @@ claude mcp add --scope user --transport stdio invar -- /absolute/path/to/invar m
 
 Open the target repository as the agent's working directory. Keep the registered executable path stable across upgrades.
 
-For Codex, install [the Invar development skill](Integrations/Codex/invar-development/SKILL.md) in the Codex user skills directory. It routes development requests to the MCP workflow before implementation. To require Invar for applicable work, invoke `$invar-development` from the development workflow in your user or project `AGENTS.md`.
+For Codex, install [the Invar skill](Integrations/Codex/invar/SKILL.md) in the user skills directory.
 
 ```sh
-skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/invar-development"
-mkdir -p "$skill_dir"
-cp Integrations/Codex/invar-development/SKILL.md "$skill_dir/SKILL.md"
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/invar"
+mkdir -p "$skill_dir/agents"
+cp Integrations/Codex/invar/SKILL.md "$skill_dir/SKILL.md"
+cp Integrations/Codex/invar/agents/openai.yaml "$skill_dir/agents/openai.yaml"
 ```
+
+In the Codex composer, type `/invar` and select the Invar skill. You can also select it by typing `$invar`. Send the skill selection on its own to start the workflow, or add your development request in the same message. The skill applies the Invar workflow to development in that chat and resolves the target from the request.
 
 | Skill | Use it to |
 |---|---|
