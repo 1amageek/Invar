@@ -13,7 +13,7 @@ For architecture browsing in Codex, open Explorer with the MCP installation’s 
 
 ## Prepare project verification inputs
 
-Inventory these files against the requested subject and stage. Resolve referenced files and inspect their contents. For preparation or development work, prepare the execution configuration and runner when authorized. Report missing requirements, design, architecture and model inputs to the caller for authoring before planning. When the request is read-only, report each missing input and its owner.
+Inventory these files against the requested subject and stage. Resolve referenced files and inspect their contents. For project verification or development, create or repair the execution configuration and runner within the requested scope and prepare the required tools. Route missing requirements, design, architecture and model inputs to the owning workflow for authoring before planning. Recheck the prepared inputs against the target snapshot so the caller can execute the check. For an explicitly read-only request, report each missing input and its owner.
 
 | Input | If it is missing or unusable |
 |---|---|
@@ -25,7 +25,7 @@ Inventory these files against the requested subject and stage. Resolve reference
 
 ## Prepare verification tools
 
-When preparation is authorized, run the MCP installation's `invar setup` with the selected workspace and only the profiles needed for the assigned verification scope. Use `--tools formal` for the managed Formal runtime, TLC or Lean. Use `--tools formal-cli` when an explicit project runner calls the standalone formal executable. Use `--tools deslop` for applicable Swift structure checks. Use `--tools stitch --stitch-language LANGUAGE` for an applicable reviewed STITCH++ harness, taking the language from its `stitch.toml`. Set up tools before planning the check that consumes them. For preview or architecture-only requests, open the requested view without waiting for tools.
+For a check that requires tool preparation, run the MCP installation's `invar setup` with the selected workspace and only the profiles needed for the assigned verification scope. Use `--tools formal` for the managed Formal runtime, TLC or Lean. Use `--tools formal-cli` when an explicit project runner calls the standalone formal executable. Use `--tools deslop` for applicable Swift structure checks. Use `--tools stitch --stitch-language LANGUAGE` for an applicable reviewed STITCH++ harness, taking the language from its `stitch.toml`. Set up tools before planning the check that consumes them. For preview or architecture-only requests, open the requested view without waiting for tools.
 
 Read the JSON readiness and use its absolute paths when preparing check inputs. `formalToolchain` is the installed runtime for the linked swift-formal engine. Use the separate `java` and `tlc` paths for scoped offline project TLC invocations. Use the reported `lean` and `lake` paths for project release pins. Preserve a governing project configuration's explicit tool identity and validate it before changing any binding. Treat an unavailable required profile or language image as a preparation gap. Tool preparation does not run a deferred check.
 

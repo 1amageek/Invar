@@ -7,6 +7,14 @@ description: Use Invar before creating a new application or software project, im
 
 Own the complete verification flow and its final verdict. Work in the target repository and preserve its original requirements. AGENTS.md owns global development rules; this skill owns the project verification stages. Read the [manifest and evidence contract](references/project-verification.md) before producing or aggregating records.
 
+## Prepare and execute project verification
+
+A request to verify a project includes preparing the missing inputs needed to execute its checks. Apply the same rule to an existing project with no Invar configuration. A request explicitly limited to read-only inspection or diagnosis inventories gaps and runs existing checks within that limit. Preserve governing requirements and keep production remediation within the user's authorized scope.
+
+Use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to establish which inputs and tools each applicable stage needs. Create missing architecture declarations from reviewed contracts and actual entry points. Configure the runner, manifest, tool paths and stage reviews. Author missing requirements-derived obligations from the governing specification. Prepare the production-model and correspondence inputs from the captured source with the applicable stage skill. Reuse existing inputs and receipts when their bindings are current.
+
+Resolve preparation and execution failures within scope, then retry through Invar on the current inputs. Use an earlier gate's incomplete outcome to identify the next action. Continue independent checks when another gate is blocked, and preserve their evidence at its actual stage. Report a blocker when a required decision, permission, tool capability, or other prerequisite remains unavailable after the applicable preparation and recovery steps.
+
 ## Open the workspace in Explorer
 
 Resolve the target workspace from the requested project and use cwd when it belongs to that project. For a new project, create the empty workspace and initialize its repository when needed. Before submitting any MCP workspace operation, confirm the target binding through [Use Invar](../use-invar/SKILL.md#confirm-the-target-workspace). In Codex, open Architecture Explorer in the current chat’s in-app browser before planning or verifying. Run `invar --workspace <workspace-root> --codex-browser` using the same Invar installation as the MCP server. Use the in-app browser control to open the one-time local URL printed by the command in the current chat. Reuse a working Explorer tab already open for that workspace. Confirm the displayed workspace path and that the architecture diagram has rendered before planning or running verification. Use the C4 Map when available, or the recorded Modules graph for a workspace with indexed source. For other hosts, open Explorer through their supported browser route.
