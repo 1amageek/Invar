@@ -1,5 +1,15 @@
-# Current serialized shape schemas
+# Serialized schemas
 
-`types.schema.json` owns the schema-2 plan, reference, descriptor, scheduling metadata, evidence, association and run shapes. Configuration payloads independently remain version1; their normalized runtime meaning is owned by ConfigurationReader. ScopeInventory still describes the original manifest sidecar, while the Store input namespace contains only input references. The retired submission/nativeExecutionAllowed/inline backendReport schema is removed.
+| Record | Contract |
+|---|---|
+| Plans, input references, job descriptors, scheduling metadata, evidence, associations, and runs | [Shared version 2 definitions](types.schema.json) |
+| Verification configuration | [Version 1 configuration](configuration.schema.json) |
+| Whole-project verification report | [Manifest, receipts, and report contract](../Sources/InvarSkills/skills/verify-project/references/project-verification.md) |
 
-`python3 Tools/check-schemas.py --store /private/path/verification.sqlite` validates the listed immutable records in read-only mode. It reports the exact checked namespace subset; change, watch and opaque Provider records are validated by their typed Swift owners and behavioral tests, not claimed by this shape checker. SHA identity, fixed request binding, reference closure, failure/retention, input/configuration binding and result assessment require runtime verification. JSON Schema is not proof of those contracts.
+Run the read-only schema check against an existing store from the repository root.
+
+```sh
+python3 Tools/check-schemas.py --store /private/path/verification.sqlite
+```
+
+The checker reports the namespaces it validates. Swift owners and behavioral tests cover authorization, input and configuration binding, hash identity, retention, and verdicts. [Verification plan](../Documentation/VERIFICATION-PLAN.md)
