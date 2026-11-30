@@ -7,7 +7,7 @@ Invar captures workspace inputs, runs verification, and publishes the evidence t
 Use macOS 27 or later on Apple Silicon, Swift 6.4.1, and [Mint](https://github.com/yonaskolb/Mint). Add Mint's bin directory, normally `~/.mint/bin`, to your `PATH`.
 
 ```sh
-mint install 1amageek/Invar@0.1.8 invar
+mint install 1amageek/Invar@0.1.9 invar
 invar
 ```
 
@@ -74,7 +74,7 @@ Review each gate before proceeding. Run Specification Verification on requiremen
 
 Choose **Verify project** from a system or container in Explorer. The action reads `Verification/Project/invar.json` relative to the selected declaration directory. On a source node, choose **Verify model**. Existing-code audits can retain downstream observations while an earlier gate remains incomplete. [Project action contract](Sources/InvarSkills/SPEC.md#project-verification-action)
 
-Open the original report in Explorer and check its verdict. A completed execution can publish `incomplete` with the earliest unmet gate, even while a decision awaits the user and no checker has run. Whole-project success requires all assessments, coverage of declared production inputs, and current reviews at all five gates. [Explorer evidence delivery](Documentation/EXPLORER-EVIDENCE.md)
+Open the original report from the verified subject in Explorer and check its verdict. A completed execution can publish `incomplete` with the earliest unmet gate, even while a decision awaits the user and no checker has run. Whole-project success requires all assessments, coverage of declared production inputs, and current reviews at all five gates. [Explorer completion and recovery](Sources/InvarSkills/skills/verify-project/references/explorer-completion.md)
 
 ## Generate the Map
 
