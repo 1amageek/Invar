@@ -89,6 +89,10 @@ def architecture_references(root, values):
     return references
 
 
+def nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 def checked_claim(root, claim, receipt, production):
     activity = receipt['activity']
     if claim.get('method') not in ACTIVITIES[activity]:
@@ -253,17 +257,32 @@ def workflow(root, manifest, rows, claims, receipts, production, architecture):
 
 def inventory(text, sections):
     lines = text.splitlines()
+    headings = {section['heading'] for section in sections}
     entries = []
     for section in sections:
         start = lines.index(section['heading']) + 1
-        end = next((i for i in range(start, len(lines)) if lines[i].startswith('## ')), len(lines))
+        heading = re.match(r'^#{1,6}(?=\s)', section['heading'])
+        level = len(heading[0]) if heading else 2
+        boundary = re.compile(r'^#{1,' + str(level) + r'}(?=\s)')
+        end = next((i for i in range(start, len(lines))
+                    if boundary.match(lines[i]) or lines[i] in headings), len(lines))
         count = 0
         for number in range(start, end):
             line = lines[number]
             if section['kind'] == 'table':
-                match = re.match(r'^\|\s*([A-Za-z]+[0-9]+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$', line)
-                if match:
-                    entries.append({'id': match[1], 'title': match[2], 'condition': match[3], 'line': number + 1})
+                cells = [cell.strip() for cell in re.split(r'(?<!\\)\|', line)]
+                if len(cells) == 1:
+                    continue
+                if not cells[0]:
+                    cells = cells[1:]
+                if cells and not cells[-1]:
+                    cells = cells[:-1]
+                if cells and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*[0-9]', cells[0]):
+                    if len(cells) < 2 or not cells[1]:
+                        raise ValueError('Requirement table row has no text: ' + cells[0])
+                    title = cells[1]
+                    condition = ' | '.join(cells[2:]) or title
+                    entries.append({'id': cells[0], 'title': title, 'condition': condition, 'line': number + 1})
             elif section['kind'] == 'bullets':
                 if line.startswith('- '):
                     count += 1
@@ -314,7 +333,11 @@ def build(root, manifest):
             if not isinstance(covered, list) or not covered or len(covered) != len(set(covered)) or not set(covered).issubset(set(ids)):
                 raise ValueError('Receipt claims an unknown requirement')
             checked_claim(root, claim, receipt, production)
-            claims[claim['id']] = {**claim, 'activity': receipt['activity'], 'receipt': reference}
+            normalized = {**claim, 'activity': receipt['activity'], 'receipt': reference}
+            if claim['outcome'] == 'passed' and claim['method'] == 'modelCheck' and not nonblank(claim.get('bounds')):
+                normalized.update(outcome='notVerified', reportedOutcome='passed',
+                                  reason='The model-check receipt omits explicit bounds.')
+            claims[claim['id']] = normalized
         receipts.append(reference)
 
     nodes = []
@@ -330,6 +353,10 @@ def build(root, manifest):
         for phase in PHASES:
             assessment = requirement[phase]
             used = []
+            detail = assessment.get('reason', '')
+            if not isinstance(detail, str):
+                raise ValueError('Assessment reason must be text')
+            details = [detail.strip()] if nonblank(detail) else []
             references = assessment['claims']
             if len(references) != len(set(references)):
                 raise ValueError('Duplicate claim in an assessment')
@@ -341,11 +368,18 @@ def build(root, manifest):
                     raise ValueError('Generation or regression cannot establish a checked formal phase')
                 if phase == 'correspondence' and claim['outcome'] == 'passed' and claim['domain'] != 'translation.validated':
                     raise ValueError('A model proof cannot establish validated source correspondence')
+                if claim['outcome'] != 'passed':
+                    reason = claim.get('reason')
+                    if nonblank(reason):
+                        if reason.strip() not in details:
+                            details.append(reason.strip())
+                    elif not nonblank(detail):
+                        raise ValueError('Non-success claims need an explicit reason')
                 used.append(claim['outcome'])
                 claim_bindings.setdefault(claim_id, []).append((identity, phase))
-            if not references and not assessment.get('reason'):
+            if not references and not details:
                 raise ValueError('Uncovered requirements need an explicit reason')
-            row[phase] = {'outcome': aggregate(used), 'claims': references, 'detail': assessment.get('reason', '')}
+            row[phase] = {'outcome': aggregate(used), 'claims': references, 'detail': '\n'.join(details)}
         if row['correspondence']['outcome'] == 'passed':
             for field in ('sourceInputs', 'modelInputs'):
                 implementation = {key(value) for identity in row['implementation']['claims'] for value in claims[identity].get(field, [])}

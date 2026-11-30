@@ -1351,6 +1351,10 @@
           "type": "string",
           "pattern": "^/"
         },
+        "reportBuilderInterpreter": {
+          "type": "string",
+          "pattern": "^/"
+        },
         "report": {
           "type": "string",
           "minLength": 1,

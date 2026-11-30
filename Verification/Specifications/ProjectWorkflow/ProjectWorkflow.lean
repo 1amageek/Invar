@@ -15,6 +15,20 @@ theorem incompletePrefixCannotPass (gate : Bool × Bool) (rest : List (Bool × B
     (h : passes gate.1 gate.2 = false) : allPassed (gate :: rest) = false := by
   simp [allPassed, h]
 
+def qualifies (checked models bounds : Bool) : Bool :=
+  checked && (!models || bounds)
+
+theorem modelCheckRequiresBounds (checked : Bool) :
+    qualifies checked true false = false := by
+  simp [qualifies]
+
+theorem missingBoundsBlocksGate (checked review : Bool) :
+    passes (qualifies checked true false) review = false := by
+  rw [modelCheckRequiresBounds]
+  exact missingEvidence review
+
+#print axioms modelCheckRequiresBounds
+#print axioms missingBoundsBlocksGate
 #print axioms missingEvidence
 #print axioms missingReview
 #print axioms passedNeedsBoth

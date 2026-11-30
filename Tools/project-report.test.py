@@ -244,6 +244,42 @@ class ProjectReportTests(unittest.TestCase):
         self.assertEqual(len(phases), 3)
         self.assertTrue(all(edge['source'] == group['id'] and edge['label'] == '2/2 verified' for edge in phases))
 
+    def test_mixed_table_columns_do_not_drop_a_requirement(self):
+        text = (self.root / 'SPEC.md').read_text()
+        text += '## Deployment\n| ID | Requirement |\n|---|---|\n| R03 | Preserve deployment inputs |\n'
+        source = self.write('SPEC.md', text)
+        self.manifest['inventory']['source'] = source
+        self.manifest['inventory']['sections'].append({'heading': '## Deployment', 'kind': 'table'})
+        self.assertEqual([row['id'] for row in module.inventory(text, self.manifest['inventory']['sections'])],
+                         ['R01', 'R02', 'R03'])
+        with self.assertRaisesRegex(ValueError, 'Requirements differ'):
+            self.build()
+
+    def test_model_check_without_bounds_blocks_the_specification_gate(self):
+        claim = self.receipt['claims'][0]
+        claim.update(method='modelCheck', domain='specification.tla')
+        self.update_receipt()
+        self.make_reviews()
+        result = self.build()
+        self.assertEqual(result['outcome'], 'incomplete')
+        self.assertEqual(result['workflow']['returnTo'], 'specification')
+        assessment = result['requirements'][0]['specification']
+        self.assertEqual(assessment['outcome'], 'notVerified')
+        self.assertIn('bounds', assessment['detail'])
+        self.assertEqual(result['evidence'][0]['reportedOutcome'], 'passed')
+        self.assertIn('bounds', result['evidence'][0]['reason'])
+        claim['bounds'] = 'Two concurrent tasks and clock 0 through 2'
+        self.update_receipt()
+        self.make_reviews()
+        self.assertEqual(self.build()['outcome'], 'passed')
+
+    def test_non_success_claim_needs_a_reason(self):
+        self.receipt['claims'][0]['outcome'] = 'unsupported'
+        self.update_receipt()
+        self.make_reviews()
+        with self.assertRaisesRegex(ValueError, 'explicit reason'):
+            self.build()
+
     def test_missing_or_duplicate_requirement_is_rejected(self):
         for change in [lambda rows: rows.pop(), lambda rows: rows.append(copy.deepcopy(rows[0]))]:
             original = copy.deepcopy(self.manifest)
@@ -297,8 +333,8 @@ class ProjectReportTests(unittest.TestCase):
             self.build()
 
     def test_unsupported_and_failed_claims_keep_original_outcomes(self):
-        self.receipt['claims'][0]['outcome'] = 'unsupported'
-        self.receipts['implementation']['claims'][0]['outcome'] = 'failed'
+        self.receipt['claims'][0].update(outcome='unsupported', reason='Unsupported specification construct')
+        self.receipts['implementation']['claims'][0].update(outcome='failed', reason='Checked counterexample')
         self.update_receipt()
         self.update_receipt('implementation')
         self.make_reviews()
@@ -402,9 +438,23 @@ if __name__ == '__main__':
             fixture.manifest['reviews'] = []
             (destination / 'incomplete.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))
             fixture.make_reviews()
+            fixture.update_review('requirements', lambda review: review.update(inputs=[]))
+            fixture.manifest['reviews'] = fixture.manifest['reviews'][:1]
+            (destination / 'empty-review.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))
+            without_receipts = copy.deepcopy(fixture.manifest)
+            without_receipts.update(receipts=[], reviews=[])
+            for row in without_receipts['requirements']:
+                for phase in module.PHASES:
+                    row[phase] = {'claims': [], 'reason': 'Checker has not run'}
+            (destination / 'empty-receipts.json').write_text(json.dumps(module.build(fixture.root, without_receipts)))
+            fixture.make_reviews()
             fixture.update_review('specification', lambda review: review.update(decision='changesRequested', findings=[{'requirementID':'R01','returnTo':'requirements','reason':'Missing boundary contract'}]))
             fixture.manifest['reviews'] = fixture.manifest['reviews'][:2]
             (destination / 'revision.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))
+            fixture.receipt['claims'][0].update(method='modelCheck', domain='specification.tla')
+            fixture.update_receipt()
+            fixture.make_reviews()
+            (destination / 'missing-bounds.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))
         finally:
             fixture.doCleanups()
     else:

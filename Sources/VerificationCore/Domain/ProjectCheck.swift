@@ -9,20 +9,36 @@ public struct ProjectCheck: Codable, Sendable, Equatable {
     public let command: [String]
     public let toolDigests: [String:String]
     public let reportBuilder: String
+    public let reportBuilderInterpreter: String?
     public let report: String
     public let contracts: [String]
     public let budget: RunBudget
     public let required: Bool
-    public init(id: String,subjectID: String,command: [String],toolDigests: [String:String],reportBuilder: String,report: String,contracts: [String],budget: RunBudget,required: Bool = true,stage: Stage? = nil) {
+    public init(id: String,subjectID: String,command: [String],toolDigests: [String:String],reportBuilder: String,report: String,contracts: [String],budget: RunBudget,required: Bool = true,stage: Stage? = nil,reportBuilderInterpreter: String? = nil) {
         self.stage = stage
         self.id = id; self.subjectID = subjectID; self.command = command; self.toolDigests = toolDigests
-        self.reportBuilder = reportBuilder; self.report = report; self.contracts = contracts; self.budget = budget
+        self.reportBuilder = reportBuilder; self.reportBuilderInterpreter = reportBuilderInterpreter; self.report = report; self.contracts = contracts; self.budget = budget
         self.required = required
     }
     public func includes(_ path: String) -> Bool {
         guard let separator = report.lastIndex(of: "/") else { return false }
         let directory = String(report.prefix(through: separator))
         return path != report && !path.hasPrefix(directory + "runs/") && path != directory + "manifest.json"
+    }
+    public func validatedReportBuilderInterpreter() throws -> String {
+        let interpreter: String
+        if let reportBuilderInterpreter {
+            interpreter = reportBuilderInterpreter
+        } else {
+            guard let executable = command.first,
+                URL(fileURLWithPath: executable).lastPathComponent.range(of: #"^python3(?:\.[0-9]+)?$"#, options: .regularExpression) != nil
+            else { throw InvarError("INVALID_CONFIGURATION","Set reportBuilderInterpreter for a non-Python workflow") }
+            interpreter = executable
+        }
+        guard interpreter.hasPrefix("/"), !interpreter.utf8.contains(0), toolDigests[interpreter] != nil else {
+            throw InvarError("INVALID_CONFIGURATION","The report builder interpreter needs an absolute path and configured digest")
+        }
+        return interpreter
     }
     public func validate() throws {
         try PlanValidation.identifier(id); try PlanValidation.budget(budget)
@@ -37,5 +53,6 @@ public struct ProjectCheck: Codable, Sendable, Equatable {
         else { throw InvarError("INVALID_CONFIGURATION","Project verification requires a subject, reviewed argv, exact tool digests, contract paths and bounded report") }
         for path in contracts { _ = try Canonical.relative(path); guard includes(path) else { throw InvarError("INVALID_CONFIGURATION","Project contract cannot be a prior generated report") } }
         _ = try Canonical.relative(command[1])
+        _ = try validatedReportBuilderInterpreter()
     }
 }

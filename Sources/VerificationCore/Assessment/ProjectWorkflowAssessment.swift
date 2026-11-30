@@ -21,8 +21,8 @@ enum ProjectWorkflowAssessment {
                 let requirements = review["requirements"] as? [String], !requirements.isEmpty, Set(requirements).count == requirements.count, Set(requirements).isSubset(of: inventory),
                 let decision = review["decision"] as? String, ["passed","changesRequested","incomplete"].contains(decision),
                 let summary = review["summary"] as? String, !summary.isEmpty, let findings = review["findings"] as? [[String:Any]],
-                let reference = review["reference"] as? [String:Any], let inputs = review["inputs"] as? [[String:Any]], !inputs.isEmpty,
-                let complete = review["bindingComplete"] as? Bool else { throw ProjectReportAssessment.invalid("Stage review lacks a current evidence binding") }
+                let reference = review["reference"] as? [String:Any], let inputs = review["inputs"] as? [[String:Any]],
+                let complete = review["bindingComplete"] as? Bool, !complete || !inputs.isEmpty else { throw ProjectReportAssessment.invalid("Stage review lacks a current evidence binding") }
             _ = try ProjectReportAssessment.referenceKey(reference)
             let inputKeys = try ProjectReportAssessment.referenceKeys(inputs)
             if complete, stage == "requirements" || stage == "integration" {

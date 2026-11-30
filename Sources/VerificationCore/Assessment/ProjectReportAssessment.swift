@@ -22,6 +22,7 @@ public enum ProjectReportAssessment {
                 let activity = claim["activity"] as? String, let method = claim["method"] as? String, methods[activity]?.contains(method) == true,
                 let receipt = claim["receipt"] as? [String:Any], receiptKeys.contains(try referenceKey(receipt)) else { throw invalid("Claim lacks its original activity, scope or receipt") }
             if outcome == "passed", !["modelGeneration","regression"].contains(activity) {
+                guard method != "modelCheck" || nonblank(claim["bounds"]) else { throw invalid("Passed model check lacks explicit bounds") }
                 guard let obligations = claim["obligations"] as? [[String:Any]], !obligations.isEmpty, obligations.count <= 64 else { throw invalid("Passed formal claim lacks named obligations") }
                 for obligation in obligations {
                     guard let selector = obligation["selector"] as? String, !selector.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw invalid("Missing named obligation selector") }
@@ -40,7 +41,9 @@ public enum ProjectReportAssessment {
             guard let id = row["id"] as? String else { throw invalid("Missing requirement identity") }
             for phase in phases {
                 guard let assessment = row[phase] as? [String:Any], let outcome = assessment["outcome"] as? String,
-                    let references = assessment["claims"] as? [String], Set(references).count == references.count else { throw invalid("Project report omits a phase or its claims") }
+                    let references = assessment["claims"] as? [String], Set(references).count == references.count,
+                    let detail = assessment["detail"] as? String else { throw invalid("Project report omits a phase or its claims") }
+                guard !references.isEmpty || nonblank(detail) else { throw invalid("Uncovered requirements need an explicit reason") }
                 var values: [String] = []
                 for reference in references {
                     guard let claim = claims[reference], let requirements = claim["requirements"] as? [String], requirements.contains(id),
@@ -48,6 +51,7 @@ public enum ProjectReportAssessment {
                     let prefix = phase == "specification" ? domain.hasPrefix("specification.") : phase == "implementation" ? domain.hasPrefix("generatedModel.") || domain.hasPrefix("source.") : domain == "translation.validated" || value != "passed" && domain.hasPrefix("translation.")
                     let expected = phase == "specification" ? "specificationCheck" : phase == "implementation" ? "implementationCheck" : "correspondenceCheck"
                     guard prefix, activity == expected || phase == "implementation" && activity == "modelGeneration" && value != "passed" else { throw invalid("Generation/regression or another domain cannot establish this formal phase") }
+                    guard value == "passed" || nonblank(claim["reason"]) || nonblank(detail) else { throw invalid("Non-success claims need an explicit reason") }
                     values.append(value)
                     if phase == "implementation", value == "passed", let source = claim["sourceInputs"] as? [[String:Any]] { covered.formUnion(try referenceKeys(source)) }
                 }
@@ -88,6 +92,10 @@ public enum ProjectReportAssessment {
         let keys = try references.map(referenceKey)
         guard Set(keys).count == keys.count else { throw invalid("Duplicate evidence reference") }
         return Set(keys)
+    }
+    private static func nonblank(_ value: Any?) -> Bool {
+        guard let text = value as? String else { return false }
+        return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     static func invalid(_ message: String) -> InvarError { InvarError("INVALID_RESULT",message) }
 }

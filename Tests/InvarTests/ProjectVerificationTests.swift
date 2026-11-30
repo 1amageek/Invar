@@ -10,7 +10,7 @@ import VerificationStore
 
 @Suite(.timeLimit(.minutes(1))) struct ProjectVerificationTests {
     let builder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/InvarSkills/skills/verify-project/scripts/project_report.py")
-    func fixture(mutate: Bool = false,delay: Bool = false,stage: ProjectCheck.Stage? = nil,sourceFree: Bool = false,writeArchitectureDuringExecution: Bool = false, checkIsolation: Bool = false,pendingIntent: Bool = false) throws -> (URL,BackendContext) {
+    func fixture(mutate: Bool = false,delay: Bool = false,stage: ProjectCheck.Stage? = nil,sourceFree: Bool = false,writeArchitectureDuringExecution: Bool = false, checkIsolation: Bool = false,pendingIntent: Bool = false,shell: Bool = false) throws -> (URL,BackendContext) {
         let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("invar-project-" + UUID().uuidString)
         let input = root.appendingPathComponent("input"), output = root.appendingPathComponent("output")
         try FileManager.default.createDirectory(at: input,withIntermediateDirectories: true)
@@ -70,15 +70,31 @@ import VerificationStore
         if sourceFree {
             if !writeArchitectureDuringExecution { files["ARCHITECTURE.dsl"] = Data("workspace {\nmodel {\nfixture = softwareSystem \"Fixture\"\n}\n}\n".utf8) }
         } else { files["Code.swift"] = Data("func add() -> Int { 1 + 1 }\n".utf8) }
+        if shell { files["check.sh"] = Data("exec /usr/bin/python3 check.py\n".utf8) }
         for (path,bytes) in files { try bytes.write(to: input.appendingPathComponent(path)) }
         let entries = files.map { InputEntry(path: $0.key,digest: Canonical.digest($0.value),byteCount: $0.value.count) }.sorted { $0.path < $1.path }
         let budget = RunBudget(memoryMiB: 1024,timeoutSeconds: delay ? 0.2 : 15,runTimeoutSeconds: 30,maximumCPUSeconds: 15)
         let validBudget = RunBudget(memoryMiB: 1024,timeoutSeconds: 15,runTimeoutSeconds: 30,maximumCPUSeconds: 15)
         let python = "/usr/bin/python3"
-        let check = ProjectCheck(id: "project",subjectID: "system",command: [python,"check.py"],toolDigests: [python:Canonical.digest(try Data(contentsOf: URL(fileURLWithPath: python))),builder.path:Canonical.digest(try Data(contentsOf: builder))],reportBuilder: builder.path,report: "Verification/Project/Report.json",contracts: ["SPEC.md","check.py"],budget: validBudget,stage: stage)
+        var tools = [python:Canonical.digest(try Data(contentsOf: URL(fileURLWithPath: python))),builder.path:Canonical.digest(try Data(contentsOf: builder))]
+        if shell { tools["/bin/bash"] = Canonical.digest(try Data(contentsOf: URL(fileURLWithPath: "/bin/bash"))) }
+        let command = shell ? ["/bin/bash","check.sh"] : [python,"check.py"]
+        let contracts = shell ? ["SPEC.md","check.py","check.sh"] : ["SPEC.md","check.py"]
+        let check = ProjectCheck(id: "project",subjectID: "system",command: command,toolDigests: tools,reportBuilder: builder.path,report: "Verification/Project/Report.json",contracts: contracts,budget: validBudget,stage: stage,reportBuilderInterpreter: shell ? python : nil)
+        if shell {
+            let configuration = try Canonical.encode(VerificationConfiguration(project: check))
+            let object = try #require(JSONSerialization.jsonObject(with: configuration) as? [String:Any])
+            var project = try #require(object["project"] as? [String:Any])
+            project.removeValue(forKey: "reportBuilderInterpreter")
+            let missing = try JSONSerialization.data(withJSONObject: ["schemaVersion":1,"project":project])
+            #expect(throws: InvarError.self) { try ConfigurationReader.decode(missing) }
+            project["reportBuilderInterpreter"] = "/bin/sh"
+            let unpinned = try JSONSerialization.data(withJSONObject: ["schemaVersion":1,"project":project])
+            #expect(throws: InvarError.self) { try ConfigurationReader.decode(unpinned) }
+        }
         let configuration = VerificationConfiguration(project: check)
         let decoded = try ConfigurationReader.decode(try Canonical.encode(configuration))
-        #expect(decoded.project?.stage == stage)
+        #expect(decoded.project == check)
         let inventory = ScopeInventory(workspaceID: "workspace",snapshotID: "snapshot",contextDigest: String(repeating: "c",count: 64),metadata: [:],entities: [],facts: [],coverage: [],inputs: entries)
         let reference = try VerificationInput.reference(inventory)
         let plan = try PlanBuilder().build(inventory: inventory,inputID: reference.id,executorIdentity: String(repeating: "0",count: 64),configuration: VerificationConfiguration(project: check),specifications: [:],toolchains: [:],budget: validBudget)
@@ -151,6 +167,13 @@ import VerificationStore
         defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }
         do { _ = try await ProjectBackend().execute(context); Issue.record("Unsealed architecture was accepted") }
         catch let error as InvarError { #expect(error.code == "INPUT_MISMATCH") }
+    }
+    @Test func shellWorkflowUsesThePinnedReportBuilderInterpreter() async throws {
+        let (root,context) = try fixture(shell: true)
+        defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }
+        let evidence = try await ProjectBackend().execute(context)
+        #expect(evidence.execution == "completed")
+        #expect(evidence.artifacts.contains { $0.profile == "project-report/1" })
     }
     @Test func changedReceiptsCannotBecomeAResult() async throws {
         let (root,context) = try fixture(mutate: true); defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }

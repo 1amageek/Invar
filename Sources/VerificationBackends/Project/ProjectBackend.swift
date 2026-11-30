@@ -9,6 +9,7 @@ public struct ProjectBackend: VerificationBackend {
     public func execute(_ context: BackendContext) async throws -> VerificationEvidence {
         guard let check = context.job.project else { throw InvarError("POLICY_DENIED","Project execution requires a captured check") }
         try check.validate()
+        let reportBuilderInterpreter = try check.validatedReportBuilderInterpreter()
         if check.stage == .greenfieldSpecification {
             guard !context.job.inputs.contains(where: { ["swift", "rs"].contains(URL(fileURLWithPath: $0.path).pathExtension.lowercased()) }) else {
                 throw InvarError("GREENFIELD_SOURCE_PRESENT", "Greenfield Specification Verification requires a snapshot before production source files exist", exitCode: 8)
@@ -45,20 +46,20 @@ public struct ProjectBackend: VerificationBackend {
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         let journal = try ToolLaunchJournal(directory: context.outputRoot.appendingPathComponent("native-processes"),artifactRoot: work)
         var consumedCPU = 0.0
-        func run(_ arguments: [String],name: String,profile: URL) async throws -> ToolResult {
+        func run(executable: String,arguments: [String],name: String,profile: URL) async throws -> ToolResult {
             let elapsed = clock.duration(to: .now).components
             let remaining = context.timeoutSeconds - Double(elapsed.seconds) - Double(elapsed.attoseconds) / 1e18
             let cpu = context.budget.maximumCPUSeconds - consumedCPU
             guard remaining > 0, cpu > 0 else { throw InvarError("RESOURCE_LIMIT","Project execution budget exhausted",exitCode: 6) }
             let limits = ToolProcessLimits(maximumResidentBytes: UInt64(context.job.memoryMiB) * 1024 * 1024,maximumProcesses: context.budget.maximumProcesses,maximumCPUSeconds: cpu)
             let runner = LocalToolRunner(ownership: .isolatedSession,limits: limits,journal: journal,workspaceAccountingRoot: work)
-            let invocation = ["-f",profile.path,check.command[0]] + arguments
+            let invocation = ["-f",profile.path,executable] + arguments
             let result = try await runner.run(executable: ProjectSandbox.executable,arguments: invocation,directory: root,environment: environment,log: work.appendingPathComponent(name),timeout: remaining,maximumOutputBytes: context.budget.maximumOutputBytes,maximumWorkspaceBytes: context.budget.maximumWorkspaceBytes)
             consumedCPU += WorkerInvocation.measurements(result)["cpuSeconds",default:0]
             return result
         }
         var arguments = Array(check.command.dropFirst()); arguments[0] = root.appendingPathComponent(check.command[1]).path
-        let result = try await run(arguments,name: "workflow",profile: sandbox)
+        let result = try await run(executable: check.command[0],arguments: arguments,name: "workflow",profile: sandbox)
         guard [0,5,6].contains(result.exitCode) else {
             throw InvarError("PROJECT_COMMAND_FAILED","Project workflow exited with status \(result.exitCode) before returning a report",exitCode: 7)
         }
@@ -70,7 +71,7 @@ public struct ProjectBackend: VerificationBackend {
         try manager.createDirectory(at: validationRoot,withIntermediateDirectories: false,attributes: [.posixPermissions:0o700])
         let rebuilt = validationRoot.appendingPathComponent("validated-report.json")
         let validationProfile = try ProjectSandbox.install(at: work,tools: toolPaths,validating: true)
-        let validation = try await run([check.reportBuilder,"--workspace",root.path,"--manifest",root.appendingPathComponent(manifest).path,"--output",rebuilt.path],name: "receipt-validation",profile: validationProfile)
+        let validation = try await run(executable: reportBuilderInterpreter,arguments: [check.reportBuilder,"--workspace",root.path,"--manifest",root.appendingPathComponent(manifest).path,"--output",rebuilt.path],name: "receipt-validation",profile: validationProfile)
         guard [0,5,6].contains(validation.exitCode) else { throw InvarError("INVALID_RESULT","Project receipt validation exited with status \(validation.exitCode)") }
         let report = try FixedInputReader.read(root.appendingPathComponent(check.report),maximum: context.budget.maximumOutputBytes)
         let validated = try FixedInputReader.read(rebuilt,maximum: context.budget.maximumOutputBytes)

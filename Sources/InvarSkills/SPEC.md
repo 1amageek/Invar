@@ -55,6 +55,15 @@ The verification daemon serves the local OS user through private Unix sockets. R
 | RI03 | Report user acceptance independently | A user acceptance record cites an explicit user decision and binds the exact current integration reviews. Show unrecorded acceptance explicitly. Acceptance does not change the technical verdict. |
 | RI04 | Publish a pending decision before checker execution | An incomplete requirements review with a recorded decision question and no checker receipts can publish to its Explorer subject and snapshot. Downstream gates remain blocked until the prerequisites pass. |
 
+## Acceptance inventory and report validation
+
+| ID | Acceptance condition |
+|---|---|
+| RV01 | A selected Markdown table contributes every ID in its first column. An ID with no requirement text rejects the inventory. Two-column requirement tables and tables with a separate acceptance column preserve their text. |
+| RV02 | An explicit empty receipt list is valid when all assessments record why they have no claims. A review with an empty input list has incomplete binding. The builder and native assessment preserve these reports as incomplete with the earliest unmet stage. Missing referenced files and inconsistent evidence reject the report. |
+| RV03 | The captured project configuration binds the report builder launcher and script digests. The backend invokes that launcher regardless of the workflow interpreter. Existing Python 3 configurations may use their already pinned Python 3 executable for both invocations. Other workflows must specify the report builder interpreter. |
+| RV04 | A successful model-check assessment requires an explicit nonblank bounds description. When a previously successful checker receipt omits bounds, preserve its original outcome and assess the claim as notVerified with a reason. An assessment with no claims or a non-success claim must explain the gap in its assessment detail or claim reason. |
+
 ## Architecture sequences
 
 The generate-sequences skill captures the ordered interactions of a selected use case in the project's root SEQUENCES.dsl. The scenario reuses the architecture's element and relationship IDs, identifies the governing requirements, and cites the exact project material where known. Review the specification and trace the implementation when available. Architecture Explorer owns snapshot resolution, diagnostics, presentation and evidence navigation. A declared or source-supported scenario does not establish an observed execution or a verified property.

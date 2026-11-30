@@ -11,13 +11,13 @@ import VerificationCore
         defer { do { try FileManager.default.removeItem(at: work) } catch { Issue.record(error) } }
         let process = try await LocalToolRunner().run(executable: URL(fileURLWithPath: "/usr/bin/python3"),arguments: [root.appendingPathComponent("Tools/project-report.test.py").path,"--write-fixtures",work.path],directory: work,environment: ["PYTHONDONTWRITEBYTECODE":"1","PATH":"/usr/bin:/bin"],log: work.appendingPathComponent("builder"),timeout: 15,maximumOutputBytes: 1048576,maximumWorkspaceBytes: 8388608)
         #expect(process.exitCode == 0)
-        for (name,expected) in [("passed","passed"),("incomplete","incomplete"),("revision","incomplete")] {
+        for (name,expected) in [("passed","passed"),("incomplete","incomplete"),("revision","incomplete"),("empty-review","incomplete"),("empty-receipts","incomplete"),("missing-bounds","incomplete")] {
             let bytes = try Data(contentsOf: work.appendingPathComponent(name + ".json"))
             #expect(try ProjectReportAssessment.outcome(bytes) == expected)
         }
         let bytes = try Data(contentsOf: work.appendingPathComponent("passed.json"))
         let original = try #require(JSONSerialization.jsonObject(with: bytes) as? [String:Any])
-        for mutation in ["workflow","claims","review","return","generation","correspondence","missingArchitecture","unboundArchitecture","missingIntent","missingReceipts","emptyReceiptsWithClaims"] {
+        for mutation in ["workflow","claims","review","return","generation","correspondence","missingArchitecture","unboundArchitecture","missingIntent","missingReceipts","emptyReceiptsWithClaims","bounds"] {
             var document = original, metadata = try #require(document["metadata"] as? [String:Any])
             var report = try #require(metadata["verificationReport"] as? [String:Any])
             switch mutation {
@@ -42,6 +42,11 @@ import VerificationCore
                     var reviews = try #require(workflow["reviews"] as? [[String:Any]]); reviews[0]["bindingComplete"] = false; workflow["reviews"] = reviews
                 }
                 report["workflow"] = workflow
+            case "bounds":
+                var claims = try #require(report["evidence"] as? [[String:Any]])
+                let index = try #require(claims.firstIndex(where: { $0["activity"] as? String == "specificationCheck" }))
+                claims[index]["method"] = "modelCheck"
+                report["evidence"] = claims
             default:
                 var claims = try #require(report["evidence"] as? [[String:Any]])
                 let index = try #require(claims.firstIndex(where: { ($0["activity"] as? String) == (mutation == "generation" ? "implementationCheck" : "correspondenceCheck") }))
