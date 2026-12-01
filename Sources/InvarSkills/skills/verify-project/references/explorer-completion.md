@@ -11,7 +11,7 @@
 
 1. Confirm publication is `committed`. Compare the original run and published binding using workspace, snapshot, subject and evidence identity. Check publication completeness and the technical verdict separately. A committed report can still describe an incomplete or failed workflow.
 2. Open the same subject on the original snapshot. Look for its **Verification reports** or **Published evidence**. If the report is absent there, use **More actions → Extensions** and locate the Invar publication by the original run or operation and snapshot. Select the matching project report by its evidence ID and use **Open in Canvas**. This opens the published contribution as a Canvas session. Return to the subject and open that report from its verification list.
-3. Verify the displayed requirement inventory, gates and verdict against the retained report. Follow a requirement to its recorded checker evidence and applicable implementation source. Record the subject, snapshot, run and publication identities and the report's display location. If the binding or display remains unavailable, record the retained verdict and the exact publication or display gap.
+3. Verify the displayed requirement inventory, gates and verdict against the retained report. Follow a requirement to its recorded checker evidence and applicable implementation source. When a requirement uses multiple checkers, follow each planned obligation to its own displayed evidence or non-success reason and compare it with the original receipt. Record the subject, snapshot, run and publication identities and the report's display location. If the binding or display remains unavailable, record the retained verdict and the exact publication or display gap.
 
 ## Resolve failures at their owner
 

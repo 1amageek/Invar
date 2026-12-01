@@ -15,6 +15,8 @@ Read the specifications from the working directory up to the project root and th
 
 Choose TLA+ for interacting operations, schedules, safety and liveness; choose Lean for quantified invariants, pre/postconditions and mathematical contracts. Use both when a requirement has both aspects and explain the correspondence between their states, operations and assumptions. Each result applies to the obligation it actually checks.
 
+Return the required checker obligations before the specification plan is submitted. When both methods apply, record each named Lean theorem and each named TLA+ property separately. The Lean proof runs at the specification gate before production edits. Its schedule follows the reviewed obligation and available inputs.
+
 ## Author and run
 
 For a project gate, configure the actual checker commands, expected named obligations, exact model inputs and bounded outputs in the host-reviewed Invar project workflow. Submit the check through the daemon and inspect the retained receipts before reviewing the gate. The direct checker commands below describe the processes that the workflow invokes and can also be used for scoped standalone diagnostics.

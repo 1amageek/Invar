@@ -3,7 +3,7 @@
 | ID | Requirement | Acceptance condition |
 |---|---|---|
 | PV01 | Complete acceptance inventory | Every identifier extracted from the exact governing specification has exactly one report requirement. Missing, additional or duplicate identifiers reject aggregation. |
-| PV02 | Specification Verification | Each requirement retains its requirements-derived TLA+/Lean obligations, actual executions, explicit bounds and uncovered reasons. |
+| PV02 | Specification Verification | Before planning, the Agent records the checker and named obligation for each applicable formal assessment. At review, each required obligation has an exact executed receipt or an explicit non-success claim on the same requirement. A TLC pass and a required Lean proof without a successful receipt leave the specification assessment incomplete. |
 | PV03 | Implementation Model Verification | Each requirement retains verification conditions checked on models derived from exact production inputs. Unsupported, unknown and failed checks remain non-success outcomes. |
 | PV04 | Source-to-Model Validation | Whole-project success requires evidence that the generated model preserves the source behavior relevant to every required claim. |
 | PV05 | Phase ownership | A claim is usable only for its declared requirements and evidence domain. Regression evidence cannot replace specification, implementation or correspondence claims. |

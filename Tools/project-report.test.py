@@ -273,6 +273,28 @@ class ProjectReportTests(unittest.TestCase):
         self.make_reviews()
         self.assertEqual(self.build()['outcome'], 'passed')
 
+    def test_executed_tlc_and_unexecuted_lean_leave_specification_incomplete(self):
+        model_check = self.receipt['claims'][0]
+        model_check.update(method='modelCheck', domain='specification.tla', bounds='Two Boolean states')
+        self.update_receipt()
+        proof = {**model_check, 'id': 'R01-lean', 'method': 'proof', 'domain': 'specification.lean',
+                 'outcome': 'notVerified', 'reason': 'Lean did not start for theorem R01.'}
+        pending = {**self.receipt, 'command': ['lean', 'Proof.lean'], 'executed': False, 'exitCode': None,
+                   'outputs': [], 'claims': [proof]}
+        self.manifest['receipts'].append(self.write('lean-pending.json', json.dumps(pending)))
+        self.manifest['requirements'][0]['specification']['claims'].append(proof['id'])
+        self.make_reviews()
+
+        result = self.build()
+        self.assertEqual(result['outcome'], 'incomplete')
+        self.assertEqual(result['workflow']['returnTo'], 'specification')
+        assessment = result['requirements'][0]['specification']
+        self.assertEqual(assessment['outcome'], 'notVerified')
+        self.assertIn('Lean did not start', assessment['detail'])
+        evidence = {entry['id']: entry['outcome'] for entry in result['evidence']}
+        self.assertEqual(evidence[model_check['id']], 'passed')
+        self.assertEqual(evidence[proof['id']], 'notVerified')
+
     def test_non_success_claim_needs_a_reason(self):
         self.receipt['claims'][0]['outcome'] = 'unsupported'
         self.update_receipt()
