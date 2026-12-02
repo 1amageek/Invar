@@ -4,7 +4,7 @@
 |---|---|
 | Plans, input references, job descriptors, scheduling metadata, evidence, associations, and runs | [Shared version 2 definitions](types.schema.json) |
 | Verification configuration | [Version 1 configuration](configuration.schema.json) |
-| Whole-project verification report | [Manifest, receipts, and report contract](../Sources/InvarSkills/skills/verify-project/references/project-verification.md) |
+| Whole-project verification report | [Manifest, receipts, and report contract](../Sources/InvarSkills/skills/invar/references/project-verification.md) |
 
 Run the read-only schema check against an existing store from the repository root.
 

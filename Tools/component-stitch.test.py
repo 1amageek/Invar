@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 
 sys.dont_write_bytecode = True
-runner = Path(__file__).resolve().parents[1] / 'Sources/InvarSkills/skills/verify-project/scripts/component_stitch.py'
+runner = Path(__file__).resolve().parents[1] / 'Sources/InvarSkills/skills/invar/scripts/component_stitch.py'
 spec = importlib.util.spec_from_file_location('component_stitch', runner)
 component_stitch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(component_stitch)

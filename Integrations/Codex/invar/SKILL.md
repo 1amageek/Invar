@@ -1,15 +1,10 @@
 ---
 name: invar
-description: Verify that a product behaves as required using Invar. Select this skill for existing products and for development starting from an empty workspace or a product idea.
+description: Start the Invar workflow when developing or verifying a product, including an empty workspace or a product idea.
 ---
 
-# Develop and verify with Invar
+# Start Invar
 
-1. Load `skill://invar/verify-project/SKILL.md` with Invar MCP `resources/read` as the workflow authority for this chat. If unavailable, read the same skill from the configured executable's adjacent `Invar_InvarSkills.bundle`, under `Contents/Resources/skills` or `skills`. Use `skill://invar/use-invar/SKILL.md` for workspace and checker setup. If the invocation contains no project request, acknowledge it and wait before touching workspace state.
-2. Resolve the requested product and inspect what exists. For an existing product, trace the governing requirements to the actual entry points and behavior. Treat observed behavior as evidence and resolve material gaps in expected behavior with the user. For a product idea, an empty workspace, or a repository without production code, establish requirements, acceptance conditions, and architecture from the user's intent. Create the target workspace and initialize Git when needed for the requested work.
-3. Confirm the target using `invar daemon identity --workspace <project-root>`. Compare its workspace ID with `invar_status` before submitting an MCP workspace operation. Reconnect or use the same installation's workspace-scoped stdio MCP server if the binding differs. Use the explicit-workspace CLI for operations it supports. Open and confirm the target in Explorer as specified by the project workflow.
-4. Before submitting a verification plan, decide what each applicable acceptance condition requires as evidence. Record the expected outcome, the relevant production path or planned boundary, and the check that can distinguish success from failure. Use independent specification checks for required invariants and tests or real product interactions for behavior at normal entry points. For a source-free project, execute the Invar specification gate before writing production code. Once the product exists, exercise the applicable product paths against the same conditions.
-5. Prepare the missing architecture declarations, runner, configuration, models, and checker tools needed by the selected checks. Use applicable `invar setup` profiles or the project's pinned toolchain and verify tool paths before planning. A verification request includes this preparation. Honor an explicit read-only scope and preserve governing requirements and production behavior during an audit. Resolve failures within scope and continue independent checks when another gate is blocked.
-6. Run and publish through the workflow's subject-bound route. Obtain the original operation, report and publication, then open that report from the same subject and snapshot in Explorer and compare the displayed verdict. Use `skill://invar/verify-project/references/explorer-completion.md` for execution, recovery and the display check.
+Read `skill://invar/invar/SKILL.md` using Invar MCP `resources/read`. If the resource is unavailable, resolve the configured Invar executable and read `invar/SKILL.md` inside the adjacent `Invar_InvarSkills.bundle` skill directory. Use the same installation for the workflow and its linked skills. If neither source exposes the workflow, report the missing entry and the configured installation.
 
-Report the product behaviors verified, their governing acceptance conditions, the original Invar results, and the remaining gaps. A source-free specification result covers the specification gate. Product verification requires checked evidence from the implementation and its relevant execution paths.
+Follow the workflow with the user's request, if supplied.

@@ -94,4 +94,4 @@ The default Agent/Explorer view is the acknowledged complete published head; [Ev
 
 The [Explorer evidence delivery contract](Documentation/EXPLORER-EVIDENCE.md) identifies the producer-owned records and publication guarantees.
 
-The [whole-project verification workflow](Sources/InvarSkills/skills/verify-project/SKILL.md) and [verification acceptance contract](Sources/InvarSkills/SPEC.md) own complete acceptance inventories and the evidence requirements for Specification Verification, Implementation Model Verification and Source-to-Model Validation. The report builder consumes receipts and derives the verification verdict.
+The [whole-project verification workflow](Sources/InvarSkills/skills/invar/SKILL.md) and [verification acceptance contract](Sources/InvarSkills/SPEC.md) own complete acceptance inventories and the evidence requirements for Specification Verification, Implementation Model Verification and Source-to-Model Validation. The report builder consumes receipts and derives the verification verdict.

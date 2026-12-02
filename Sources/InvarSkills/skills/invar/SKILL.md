@@ -1,11 +1,29 @@
 ---
-name: verify-project
-description: Use Invar before creating a new application or software project, implementing a feature or behavior change, or verifying an existing project. Start at requirements before writing production code, even in an empty workspace and when the request does not name Invar. Scoped verification uses the applicable stage skill.
+name: invar
+description: Use Invar before creating a new application or software project, implementing a feature or behavior change, or verifying an existing project. Start with the requirements, even in an empty workspace.
 ---
 
-# Verify a project
+# Develop and verify with Invar
 
 Verify that the product behaves as required. Own the workflow from the requirements baseline through the product evidence and final verdict. AGENTS.md owns global development rules. This skill owns the verification stages. Read the [manifest and evidence contract](references/project-verification.md) before producing or aggregating records.
+
+If the user only selected the skill, acknowledge that the workflow is loaded and wait for the project request before changing workspace state.
+
+## Use skills at the owning stage
+
+Read the relevant skill when its result is needed. Resolve a relative skill link against the current MCP resource and read the destination through `resources/read`. If operating from the bundled files, resolve links in that same bundle. Give the specialist the scoped request, governing inputs, and applicable evidence. Use its output to make the stage decision and resolve findings at their owning stage.
+
+| Skill | When to use it | What the workflow receives |
+|---|---|---|
+| [use-invar](../use-invar/SKILL.md) | When confirming the workspace, preparing check inputs or tools, or aligning Explorer with the chosen snapshot | Verified workspace identity, ready inputs and tools, and unresolved prerequisites |
+| [requirements-engineering](../requirements-engineering/SKILL.md) | When requirements are missing, have changed, or leave an acceptance decision unresolved | A requirements baseline and decisions that still need review |
+| [scope-analysis](../scope-analysis/SKILL.md) | When a scope or impact decision needs evidence | Findings on affected contracts, production paths, and relevant checks |
+| [scope-management](../scope-management/SKILL.md) | When establishing or revisiting the authorized boundary of changes | A scope baseline and decisions needed before expanding work |
+| [generate-architecture](../generate-architecture/SKILL.md) | When writing or reconciling the architecture contract | Reviewed declarations, source bindings, and observed discrepancies |
+| [generate-sequences](../generate-sequences/SKILL.md) | When a requested scenario needs an ordered path through the architecture | A sequence tied to requirements, participants, and source evidence |
+| [verify-spec](../verify-spec/SKILL.md) | When defining and checking independent specification obligations | Named obligations, checker receipts, and uncovered conditions for the specification gate |
+| [code-review](../code-review/SKILL.md) | When reviewing production behavior after applicable structural checks and tests | Findings and evidence tied to the exact implementation inputs |
+| [formal-verification](../formal-verification/SKILL.md) | When checking production-derived models or their correspondence to source | Checker receipts, exact input bindings, and any unresolved correspondence |
 
 ## Choose the starting path
 
@@ -26,7 +44,7 @@ If a new workspace has neither an architecture declaration nor indexed source, o
 
 Read applicable `SPEC.md` and `DESIGN.md` from cwd upward to the project root and inspect its root `ARCHITECTURE.dsl`. Fill gaps in the governing contracts before starting verification or changing production code in either a new or an existing project.
 
-Use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to inventory the workspace and identify inputs missing for the requested stage. This skill owns all subsequent routing. Give each delegated skill the requested scope, authoritative documents and available evidence. Resolve its findings at their owning stage.
+Use [use-invar](../use-invar/SKILL.md#prepare-project-verification-inputs) to inventory the workspace and identify inputs missing for the requested stage.
 
 1. Establish the requirements baseline. Use [requirements-engineering](../requirements-engineering/SKILL.md) for missing, changed or ambiguous requirements. Reuse current authorized requirements when clear. When a decision needs technical evidence, obtain [scope-analysis](../scope-analysis/SKILL.md) findings and return those to the requirements review. Preserve the existing authority and requirement IDs. Bind the chosen behavior, rationale and source of authority to each governing SPEC.md ID in the requirements review. Keep affected work at requirements while an unresolved choice changes its acceptance result. If Explorer needs a root `SPEC.md` to show an existing specification elsewhere, create a root index that preserves that authority.
 2. Before making implementation or architecture changes, use [scope-analysis](../scope-analysis/SKILL.md) to assess the authorized requirements against the affected code, contracts and tests. Pass its findings and the requirements baseline to [scope-management](../scope-management/SKILL.md) to establish the authorized work boundary. Reuse the same baseline and requirement IDs in subsequent reviews.
@@ -74,7 +92,7 @@ For each verification item, identify its owning contract, affected scope, and th
 
 While edits are provisional, prioritize the fix. Run focused reproduction or checks when their result changes the next decision. For user UI or UX feedback, open the target view and make the interaction reviewable. Present it as soon as it is ready for feedback. Treat the user's feedback as a design review and defer automated UI and regression checks until the interaction settles, unless a focused check is needed to make the preview usable.
 
-When a component's changes are ready for review, reassess the combined diff and reconcile its deferred checks. Run necessary tests and structural checks that lack applicable evidence, then review the combined change with code-review. Run the applicable implementation-model and correspondence checks on the reviewed inputs. If the project already uses STITCH++ for the affected operation-order contract, run [the bounded component check](references/component-stitch.md) at this point and bind its evidence to the implementation review. At integration, check changed cross-component contracts and the final composition, using still-applicable component evidence. A required check that remains deferred, unavailable or unresolved leaves its gate incomplete.
+When a component's changes are ready for review, reassess the combined diff and reconcile its deferred checks. Run necessary tests and structural checks that lack applicable evidence, then review the combined change with the code-review skill. Run the applicable implementation-model and correspondence checks on the reviewed inputs. If the project already uses STITCH++ for the affected operation-order contract, run [the bounded component check](references/component-stitch.md) at this point and bind its evidence to the implementation review. At integration, check changed cross-component contracts and the final composition, using still-applicable component evidence. A required check that remains deferred, unavailable or unresolved leaves its gate incomplete.
 
 ### Check implementation structure
 

@@ -5,7 +5,7 @@ description: Check scoped production-derived models with swift-formal or a revie
 
 # Implementation Model Verification
 
-Use the reviewed requirements and independent conditions for the supplied scope. Return receipts, coverage and gaps to the caller. Use the [schema-2 evidence contract](../verify-project/references/project-verification.md) for project records.
+Use the reviewed requirements and independent conditions for the supplied scope. Return receipts, coverage and gaps to the caller. Use the [schema-2 evidence contract](../invar/references/project-verification.md) for project records.
 
 | Assigned work | Start and return |
 |---|---|

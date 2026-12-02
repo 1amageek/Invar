@@ -44,7 +44,9 @@ def verify_skills(request):
     source = Path(__file__).resolve().parents[1] / 'Sources/InvarSkills/skills'
     entrypoints = {f'skill://invar/{file.relative_to(source).as_posix()}' for file in source.glob('*/SKILL.md')}
     assert len(entrypoints) == 10
-    assert {'skill://invar/use-invar/SKILL.md', 'skill://invar/code-review/SKILL.md'} <= entrypoints
+    workflow = 'skill://invar/invar/SKILL.md'
+    assert workflow in entrypoints
+    assert 'skill://invar/verify-project/SKILL.md' not in entrypoints
     listed = request('skills/list')['skills']
     assert {skill['uri'] for skill in listed} == entrypoints
     assert {item['uri'] for item in request('resources/list')['resources']} == entrypoints
@@ -69,7 +71,7 @@ def verify_skills(request):
     expected = {f'skill://invar/{file.relative_to(source).as_posix()}'
                 for file in source.rglob('*') if file.is_file()}
     assert set(contents) == expected
-    orchestration = 'verify-project'
+    orchestration = 'invar'
     delegated = set()
     for uri, data in contents.items():
         if not uri.endswith('.md'):
@@ -86,12 +88,12 @@ def verify_skills(request):
             if owner != destination and path.endswith('/SKILL.md'):
                 assert owner == orchestration, (uri, link)
                 delegated.add(urlunsplit((origin.scheme, origin.netloc, path, '', '')))
-    assert delegated == entrypoints - {'skill://invar/verify-project/SKILL.md'}
+    assert delegated == entrypoints - {workflow}
 
 
     with tempfile.TemporaryDirectory(prefix='invar-skill-helper-') as temporary:
         helper = Path(temporary) / 'project_report.py'
-        helper.write_bytes(contents['skill://invar/verify-project/scripts/project_report.py'])
+        helper.write_bytes(contents['skill://invar/invar/scripts/project_report.py'])
         result = subprocess.run(['/usr/bin/python3', helper, '--help'], capture_output=True, timeout=8, check=True)
         assert b'--manifest' in result.stdout, result.stdout
     assert request('skills/get', expect_error=True, uri='skill://invar/unknown/SKILL.md')['code'] == -32602
@@ -136,8 +138,8 @@ def mcp_status(argv, cwd, protocol='2025-11-25', *, check_skills=False):
             initialized = request('initialize', protocolVersion=protocol, capabilities={}, clientInfo=client_info)
             request('notifications/initialized', notification=True)
             assert initialized['serverInfo']['name'] == 'Invar', initialized
-        assert all(uri in initialized['instructions'] for uri in (
-            'skill://invar/use-invar/SKILL.md', 'skill://invar/verify-project/SKILL.md'))
+        assert re.findall(r'skill://[^ ]+/SKILL\.md', initialized['instructions']) == [
+            'skill://invar/invar/SKILL.md']
         capability = initialized['capabilities']
         assert 'resources' in capability
         assert capability['extensions']['io.modelcontextprotocol/skills'] == {'directoryRead': True}
