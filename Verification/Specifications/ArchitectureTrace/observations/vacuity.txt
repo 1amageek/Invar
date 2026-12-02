@@ -1,0 +1,170 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 29 and seed -5397207284619677781 with 1 worker on 14 cores with 512MB heap and 64MB offheap memory [pid: 58244] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/Naturals.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/FiniteSets.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/_TLCTrace.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/Sequences.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/TLC.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/TLCExt.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-16237521677989469710/Integers.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ArchitectureTrace
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ArchitectureTrace
+Starting... (2026-12-03 02:16:38)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Finished computing initial states: 2000 distinct states generated at 2026-12-03 02:16:38.
+Error: Invariant NeverSpecificationPass is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ reviewed = {}
+/\ phase = "open"
+/\ bindings = (runtime :> "missing" @@ boundary :> "missing" @@ relationship :> "missing")
+/\ implementationExists = FALSE
+/\ snapshot = 0
+
+State 2: <SpecificationPass line 20, col 22 to line 22, col 88 of module ArchitectureTrace>
+/\ reviewed = {}
+/\ phase = "specificationPassed"
+/\ bindings = (runtime :> "missing" @@ boundary :> "missing" @@ relationship :> "missing")
+/\ implementationExists = FALSE
+/\ snapshot = 0
+
+2004 states generated, 2001 distinct states found, 1999 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-03 02:16:38)
+Trace exploration spec path: /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace_TTrace_1796231797.tla
+
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 111 and seed 7299859670224077702 with 1 worker on 14 cores with 512MB heap and 64MB offheap memory [pid: 58246] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/Naturals.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/FiniteSets.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/_TLCTrace.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/Sequences.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/TLC.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/TLCExt.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-13592405541918946186/Integers.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ArchitectureTrace
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ArchitectureTrace
+Starting... (2026-12-03 02:16:38)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Finished computing initial states: 2000 distinct states generated at 2026-12-03 02:16:39.
+Error: Invariant NeverIntegrationPass is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ reviewed = {runtime, boundary, relationship}
+/\ phase = "open"
+/\ bindings = (runtime :> "valid" @@ boundary :> "valid" @@ relationship :> "valid")
+/\ implementationExists = TRUE
+/\ snapshot = 0
+
+State 2: <IntegrationPass line 23, col 20 to line 26, col 86 of module ArchitectureTrace>
+/\ reviewed = {runtime, boundary, relationship}
+/\ phase = "integrationPassed"
+/\ bindings = (runtime :> "valid" @@ boundary :> "valid" @@ relationship :> "valid")
+/\ implementationExists = TRUE
+/\ snapshot = 0
+
+11000 states generated, 3003 distinct states found, 1002 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-03 02:16:39)
+Trace exploration spec path: /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace_TTrace_1796231798.tla
+
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 38 and seed -363120604647109059 with 1 worker on 14 cores with 512MB heap and 64MB offheap memory [pid: 58249] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/ArchitectureTrace.tla
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/Naturals.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/FiniteSets.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/_TLCTrace.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/Sequences.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/TLC.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/TLCExt.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-6146231469455649957/Integers.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ArchitectureTrace
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ArchitectureTrace
+Starting... (2026-12-03 02:16:40)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Finished computing initial states: 2000 distinct states generated at 2026-12-03 02:16:40.
+Error: Invariant NoUncoveredIntegration is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ reviewed = {}
+/\ phase = "open"
+/\ bindings = (runtime :> "missing" @@ boundary :> "missing" @@ relationship :> "missing")
+/\ implementationExists = TRUE
+/\ snapshot = 0
+
+State 2: <IntegrationPass line 23, col 20 to line 25, col 86 of module ArchitectureTrace>
+/\ reviewed = {}
+/\ phase = "integrationPassed"
+/\ bindings = (runtime :> "missing" @@ boundary :> "missing" @@ relationship :> "missing")
+/\ implementationExists = TRUE
+/\ snapshot = 0
+
+2009 states generated, 2003 distinct states found, 2000 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-03 02:16:40)
+Trace exploration spec path: /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/ArchitectureTrace_TTrace_1796231799.tla

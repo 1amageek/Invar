@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "title": "WG15 architecture trace specification",
+  "inventory": {
+    "source": {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    "sections": [
+      {
+        "heading": "### Architecture trace coverage",
+        "kind": "table"
+      }
+    ]
+  },
+  "productionInputs": [],
+  "architectureInputs": [
+    {
+      "path": "ARCHITECTURE.dsl",
+      "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+    }
+  ],
+  "governingDocuments": [
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "WG15",
+      "specification": {
+        "claims": [
+          "wg15-tlc",
+          "wg15-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [],
+        "reason": "Pre-implementation specification gate; production model checking remains due after implementation"
+      },
+      "correspondence": {
+        "claims": [],
+        "reason": "Independent requirement models do not establish source correspondence"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/requirements-review.json",
+      "sha256": "08fd8be17ed0f0bb1ffd6b85fb5644386591a7025dcaa04910d4ec8cb89987de"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/specification-review.json",
+      "sha256": "5d402c809648ef18555196929c471db6543c7893353315896f1b46044b28e835"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+      "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+      "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+    }
+  ]
+}

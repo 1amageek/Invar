@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "subjectID": "ae-fc0fdb414c9aecd11fb6e0a4813dabb41554782a9df1ee0639c9e020089ba8e0",
+  "snapshotID": "366A8B3D-9CC3-479F-A3DF-E1699326D7DE",
+  "planID": "fb9fd2eadc830c50271f61bd561b6f18aabe0df5b44b05ce21c640ff679f34e7",
+  "operationID": "9ae972a5d246ef2f4fba9ccee82daeba0be7e5ced5c61b9e6eab2dfe9bdc2048",
+  "runID": "B2CA1EF3-FDF0-47A4-8BFE-F958DB0AA792",
+  "executionID": "9E54E267-6E31-46EF-82B3-81ED2E331974",
+  "evidenceID": "e4e9241afb9eebf690ee3a5b63b2b6f0a3726bcbe9e86b31f2704ada0c6eef4a",
+  "archiveID": "3e7efc9b6e78dedf748cc68e0233fd553ab608dfd102559d60773618a9373961",
+  "note": "Receipt files and checker logs copied byte-for-byte from retained archive after digest validation. Vacuity output copied from the same original attempt and bound below for next archive.",
+  "inputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+      "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+      "sha256": "cdccd0387bb906dd1186b922b8f18def970d88f9f02e5547f71097051cc26b12"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+      "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+      "sha256": "bc00b0fcae9e0a1e6240494fbc8eeacdaa17e8b2403baf7f82ab2e3db5c69e9f"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/vacuity.txt",
+      "sha256": "08ee5dd703d070c26e7e8e920244e8b26234cd417387579572f2449d36f6e9f1"
+    }
+  ]
+}

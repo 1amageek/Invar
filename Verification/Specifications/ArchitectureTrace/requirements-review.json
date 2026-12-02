@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "stage": "requirements",
+  "requirements": [
+    "WG15"
+  ],
+  "decision": "passed",
+  "summary": "WG15 is the scoped authority. Architecture declares the existing Invar system and typed runtime; pre-implementation obligations concern workflow coverage, not a claim that all current architecture navigation is verified. Source-free specification remains distinct from integration.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "ARCHITECTURE.dsl",
+      "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    }
+  ],
+  "findings": [],
+  "intent": [
+    {
+      "requirementID": "WG15",
+      "basis": "request",
+      "decision": "Require reviewed same-snapshot coverage for every governed architecture item and directed relationship before integration passes.",
+      "rationale": "The authorized architecture trace gate distinguishes containment from dependency and makes missing, stale, ambiguous or misclassified evidence non-success.",
+      "source": "Sources/InvarSkills/SPEC.md#architecture-trace-coverage"
+    }
+  ]
+}

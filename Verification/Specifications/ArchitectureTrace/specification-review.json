@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "stage": "specification",
+  "requirements": [
+    "WG15"
+  ],
+  "decision": "passed",
+  "summary": "Reviewed WG15 formalization and actual Invar checker receipts. TLC exhaustively checks 3045 states for three safety properties; both specification and integration passes are reachable; removing coverage guards produces a missing-evidence counterexample. Lean establishes five quantified contracts, with no axioms except propext for runtimeEntryMustBeUnique. Evidence observations are explicit assumptions; concrete index/navigation and source correspondence remain implementation/integration obligations.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+      "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+      "sha256": "a57572ed30119cbb5df3e9e359c25e130abf8ab8dc4e89d401e58f0560de08ed"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+      "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+      "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+      "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+      "sha256": "bc00b0fcae9e0a1e6240494fbc8eeacdaa17e8b2403baf7f82ab2e3db5c69e9f"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+      "sha256": "cdccd0387bb906dd1186b922b8f18def970d88f9f02e5547f71097051cc26b12"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/vacuity.txt",
+      "sha256": "08ee5dd703d070c26e7e8e920244e8b26234cd417387579572f2449d36f6e9f1"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/receipt-provenance.json",
+      "sha256": "575cc56d3cbe9252863810659fdd2434e8cccf01471b5ab023ca1c1c79118626"
+    }
+  ],
+  "findings": []
+}

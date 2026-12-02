@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "wg15-specification",
+    "subjectID": "ae-fc0fdb414c9aecd11fb6e0a4813dabb41554782a9df1ee0639c9e020089ba8e0",
+    "command": [
+      "/usr/bin/python3",
+      "Verification/Specifications/ArchitectureTrace/verify.py"
+    ],
+    "toolDigests": {
+      "/usr/bin/python3": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+      "/Users/1amageek/Desktop/Invar/Verification/Specifications/ArchitectureTrace/project_report.py": "be1cd55eff0c231571ed80f281632cc96209b2e38fbc1c08c919a22fcccc5a93",
+      "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/java/Contents/Home/bin/java": "0f642542ea1f0be6957557c0db96653ec128113bb5a4aaa7c2534d1d72ddb51f",
+      "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+      "/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469"
+    },
+    "reportBuilder": "/Users/1amageek/Desktop/Invar/Verification/Specifications/ArchitectureTrace/project_report.py",
+    "reportBuilderInterpreter": "/usr/bin/python3",
+    "report": "Verification/Specifications/ArchitectureTrace/Project/Report.json",
+    "contracts": [
+      "Sources/InvarSkills/SPEC.md",
+      "SPEC.md",
+      "ARCHITECTURE.dsl",
+      "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+      "Verification/Specifications/ArchitectureTrace/tools.json",
+      "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+      "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+      "Verification/Specifications/ArchitectureTrace/project_report.py",
+      "Verification/Specifications/ArchitectureTrace/verify.py",
+      "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "Verification/Specifications/ArchitectureTrace/requirements-review.json",
+      "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+      "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+      "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+      "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+      "Verification/Specifications/ArchitectureTrace/observations/vacuity.txt",
+      "Verification/Specifications/ArchitectureTrace/receipt-provenance.json",
+      "Verification/Specifications/ArchitectureTrace/specification-review.json"
+    ],
+    "budget": {
+      "maximumWorkers": 2,
+      "memoryMiB": 4096,
+      "runTimeoutSeconds": 300,
+      "timeoutSeconds": 120,
+      "maximumProcesses": 8,
+      "maximumCPUSeconds": 120,
+      "maximumWorkspaceBytes": 536870912,
+      "maximumOutputBytes": 8388608
+    },
+    "required": true
+  }
+}

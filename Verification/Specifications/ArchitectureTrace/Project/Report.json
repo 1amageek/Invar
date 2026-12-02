@@ -1,0 +1,672 @@
+{
+  "schemaVersion": "1",
+  "kind": "proofDependencies",
+  "title": "WG15 architecture trace specification",
+  "nodes": [
+    {
+      "id": "WG15",
+      "label": "WG15 \u00b7 Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:53",
+        "condition": "Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg15-tlc",
+            "wg15-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "notVerified",
+          "claims": [],
+          "detail": "Pre-implementation specification gate; production model checking remains due after implementation"
+        },
+        "correspondence": {
+          "outcome": "notVerified",
+          "claims": [],
+          "detail": "Independent requirement models do not establish source correspondence"
+        },
+        "overall": "notVerified"
+      }
+    },
+    {
+      "id": "specification",
+      "label": "Specification \u00b7 1/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-tlc",
+              "wg15-lean"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation \u00b7 0/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "notVerified",
+            "claims": [],
+            "detail": "Pre-implementation specification gate; production model checking remains due after implementation"
+          }
+        }
+      }
+    },
+    {
+      "id": "correspondence",
+      "label": "Correspondence \u00b7 0/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "notVerified",
+            "claims": [],
+            "detail": "Independent requirement models do not establish source correspondence"
+          }
+        }
+      }
+    },
+    {
+      "id": "user-acceptance",
+      "label": "User acceptance \u00b7 Not recorded",
+      "role": "user decision",
+      "details": {
+        "status": "notRecorded"
+      }
+    },
+    {
+      "id": "intent-WG15",
+      "label": "Intent \u00b7 WG15",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG15",
+        "basis": "request",
+        "decision": "Require reviewed same-snapshot coverage for every governed architecture item and directed relationship before integration passes.",
+        "rationale": "The authorized architecture trace gate distinguishes containment from dependency and makes missing, stale, ambiguous or misclassified evidence non-success.",
+        "source": "Sources/InvarSkills/SPEC.md#architecture-trace-coverage"
+      }
+    },
+    {
+      "id": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0",
+      "label": "wg15-tlc",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-tlc",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "specification.architectureTrace",
+        "outcome": "passed",
+        "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+        "method": "modelCheck",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "NoUncoveredIntegration"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "NoPlannedIntegration"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "CurrentReviewOnly"
+          }
+        ],
+        "bounds": "3 declared items; 5 binding statuses; all review subsets; 2 snapshots; absent/present implementation; exhaustive state exploration; no fairness or pruning",
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+          "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+        }
+      }
+    },
+    {
+      "id": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1",
+      "label": "wg15-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-lean",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "specification.architectureTrace",
+        "outcome": "passed",
+        "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+        "method": "proof",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "everyDeclaredItemCovered"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "staleBindingCannotPass"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "runtimeEntryMustBeUnique"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "dependencyCannotMasqueradeAsOwnership"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "sourceFreeCannotPassIntegration"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+          "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+        }
+      }
+    },
+    {
+      "id": "workflow-requirements",
+      "label": "Requirements \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "requirements",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-requirements",
+        "returnTo": "implementation"
+      }
+    },
+    {
+      "id": "workflow-specification",
+      "label": "Specification \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "specification",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-specification",
+        "returnTo": "implementation"
+      }
+    },
+    {
+      "id": "workflow-implementation",
+      "label": "Implementation \u00b7 Incomplete",
+      "role": "workflow gate",
+      "details": {
+        "id": "implementation",
+        "status": "incomplete",
+        "evidence": "notVerified",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG15"
+        ],
+        "reasons": [
+          "Current passed review missing for 1 requirements.",
+          "Required evidence is notVerified.",
+          "Declared production inputs are empty or not completely covered by implementation checks."
+        ],
+        "nodeID": "workflow-implementation",
+        "returnTo": "implementation"
+      }
+    },
+    {
+      "id": "workflow-correspondence",
+      "label": "Correspondence \u00b7 Blocked",
+      "role": "workflow gate",
+      "details": {
+        "id": "correspondence",
+        "status": "blocked",
+        "evidence": "notVerified",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG15"
+        ],
+        "reasons": [
+          "Current passed review missing for 1 requirements.",
+          "Required evidence is notVerified."
+        ],
+        "nodeID": "workflow-correspondence",
+        "returnTo": "implementation"
+      }
+    },
+    {
+      "id": "workflow-integration",
+      "label": "Integration \u00b7 Blocked",
+      "role": "workflow gate",
+      "details": {
+        "id": "integration",
+        "status": "blocked",
+        "evidence": "notVerified",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG15"
+        ],
+        "reasons": [
+          "Current passed review missing for 1 requirements.",
+          "Required evidence is notVerified."
+        ],
+        "nodeID": "workflow-integration",
+        "returnTo": "implementation"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "WG15-specification",
+      "source": "WG15",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG15-implementation",
+      "source": "WG15",
+      "target": "implementation",
+      "label": "notVerified",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG15-correspondence",
+      "source": "WG15",
+      "target": "correspondence",
+      "label": "notVerified",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "acceptance-integration",
+      "source": "workflow-integration",
+      "target": "user-acceptance",
+      "label": "User review",
+      "directed": true
+    },
+    {
+      "id": "intent-WG15-requirement",
+      "source": "intent-WG15",
+      "target": "WG15",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0-WG15-specification",
+      "source": "WG15",
+      "target": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1-WG15-specification",
+      "source": "WG15",
+      "target": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "workflow-specification-prerequisite",
+      "source": "workflow-requirements",
+      "target": "workflow-specification",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-implementation-prerequisite",
+      "source": "workflow-specification",
+      "target": "workflow-implementation",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-correspondence-prerequisite",
+      "source": "workflow-implementation",
+      "target": "workflow-correspondence",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-integration-prerequisite",
+      "source": "workflow-correspondence",
+      "target": "workflow-integration",
+      "label": "reviewed prerequisite",
+      "directed": true
+    }
+  ],
+  "metadata": {
+    "verificationReport": {
+      "schemaVersion": 2,
+      "inventory": [
+        "WG15"
+      ],
+      "requirements": [
+        {
+          "id": "WG15",
+          "nodeID": "WG15",
+          "title": "Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-tlc",
+              "wg15-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "notVerified",
+            "claims": [],
+            "detail": "Pre-implementation specification gate; production model checking remains due after implementation"
+          },
+          "correspondence": {
+            "outcome": "notVerified",
+            "claims": [],
+            "detail": "Independent requirement models do not establish source correspondence"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wg15-tlc",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "specification.architectureTrace",
+          "outcome": "passed",
+          "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+          "method": "modelCheck",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "NoUncoveredIntegration"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "NoPlannedIntegration"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "CurrentReviewOnly"
+            }
+          ],
+          "bounds": "3 declared items; 5 binding statuses; all review subsets; 2 snapshots; absent/present implementation; exhaustive state exploration; no fairness or pruning",
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+            "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+          }
+        },
+        {
+          "id": "wg15-lean",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "specification.architectureTrace",
+          "outcome": "passed",
+          "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+          "method": "proof",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "everyDeclaredItemCovered"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "staleBindingCannotPass"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "runtimeEntryMustBeUnique"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "dependencyCannotMasqueradeAsOwnership"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "sourceFreeCannotPassIntegration"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+            "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+          "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+          "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+        }
+      ],
+      "outcome": "incomplete",
+      "workflow": {
+        "schemaVersion": 1,
+        "stages": [
+          {
+            "id": "requirements",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-requirements"
+          },
+          {
+            "id": "specification",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-specification"
+          },
+          {
+            "id": "implementation",
+            "status": "incomplete",
+            "evidence": "notVerified",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG15"
+            ],
+            "reasons": [
+              "Current passed review missing for 1 requirements.",
+              "Required evidence is notVerified.",
+              "Declared production inputs are empty or not completely covered by implementation checks."
+            ],
+            "nodeID": "workflow-implementation"
+          },
+          {
+            "id": "correspondence",
+            "status": "blocked",
+            "evidence": "notVerified",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG15"
+            ],
+            "reasons": [
+              "Current passed review missing for 1 requirements.",
+              "Required evidence is notVerified."
+            ],
+            "nodeID": "workflow-correspondence"
+          },
+          {
+            "id": "integration",
+            "status": "blocked",
+            "evidence": "notVerified",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG15"
+            ],
+            "reasons": [
+              "Current passed review missing for 1 requirements.",
+              "Required evidence is notVerified."
+            ],
+            "nodeID": "workflow-integration"
+          }
+        ],
+        "reviews": [
+          {
+            "schemaVersion": 1,
+            "stage": "requirements",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "passed",
+            "summary": "WG15 is the scoped authority. Architecture declares the existing Invar system and typed runtime; pre-implementation obligations concern workflow coverage, not a claim that all current architecture navigation is verified. Source-free specification remains distinct from integration.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "ARCHITECTURE.dsl",
+                "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              }
+            ],
+            "findings": [],
+            "intent": [
+              {
+                "requirementID": "WG15",
+                "basis": "request",
+                "decision": "Require reviewed same-snapshot coverage for every governed architecture item and directed relationship before integration passes.",
+                "rationale": "The authorized architecture trace gate distinguishes containment from dependency and makes missing, stale, ambiguous or misclassified evidence non-success.",
+                "source": "Sources/InvarSkills/SPEC.md#architecture-trace-coverage"
+              }
+            ],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureTrace/requirements-review.json",
+              "sha256": "08fd8be17ed0f0bb1ffd6b85fb5644386591a7025dcaa04910d4ec8cb89987de"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "specification",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "passed",
+            "summary": "Reviewed WG15 formalization and actual Invar checker receipts. TLC exhaustively checks 3045 states for three safety properties; both specification and integration passes are reachable; removing coverage guards produces a missing-evidence counterexample. Lean establishes five quantified contracts, with no axioms except propext for runtimeEntryMustBeUnique. Evidence observations are explicit assumptions; concrete index/navigation and source correspondence remain implementation/integration obligations.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+                "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+                "sha256": "a57572ed30119cbb5df3e9e359c25e130abf8ab8dc4e89d401e58f0560de08ed"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+                "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+                "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+                "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+                "sha256": "bc00b0fcae9e0a1e6240494fbc8eeacdaa17e8b2403baf7f82ab2e3db5c69e9f"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+                "sha256": "cdccd0387bb906dd1186b922b8f18def970d88f9f02e5547f71097051cc26b12"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/vacuity.txt",
+                "sha256": "08ee5dd703d070c26e7e8e920244e8b26234cd417387579572f2449d36f6e9f1"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/receipt-provenance.json",
+                "sha256": "575cc56d3cbe9252863810659fdd2434e8cccf01471b5ab023ca1c1c79118626"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureTrace/specification-review.json",
+              "sha256": "5d402c809648ef18555196929c471db6543c7893353315896f1b46044b28e835"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          }
+        ],
+        "productionInputCount": 0,
+        "coveredProductionInputCount": 0,
+        "outcome": "incomplete",
+        "returnTo": "implementation"
+      },
+      "architectureInputs": [
+        {
+          "path": "ARCHITECTURE.dsl",
+          "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+        }
+      ],
+      "productionInputs": [],
+      "mapBinding": null,
+      "userAcceptance": {
+        "status": "notRecorded"
+      },
+      "openQuestions": []
+    }
+  }
+}

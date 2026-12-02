@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "activity": "specificationCheck",
+  "command": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "-DwarningAsError=true",
+    "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean"
+  ],
+  "executed": true,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+      "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419"
+    },
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+      "sha256": "cdccd0387bb906dd1186b922b8f18def970d88f9f02e5547f71097051cc26b12"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg15-lean",
+      "requirements": [
+        "WG15"
+      ],
+      "domain": "specification.architectureTrace",
+      "outcome": "passed",
+      "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+      "method": "proof",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+          "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+          "selector": "everyDeclaredItemCovered"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+          "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+          "selector": "staleBindingCannotPass"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+          "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+          "selector": "runtimeEntryMustBeUnique"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+          "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+          "selector": "dependencyCannotMasqueradeAsOwnership"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+          "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+          "selector": "sourceFreeCannotPassIntegration"
+        }
+      ]
+    }
+  ]
+}

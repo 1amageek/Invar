@@ -1,0 +1,44 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 33 and seed 2366733233462289283 with 1 worker on 14 cores with 512MB heap and 64MB offheap memory [pid: 58125] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/Naturals.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/FiniteSets.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/_TLCTrace.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/Sequences.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/TLC.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/TLCExt.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/tlc-5978334913634567614/Integers.tla (jar:file:/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ArchitectureTrace
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ArchitectureTrace
+Starting... (2026-12-03 02:16:32)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Finished computing initial states: 2000 distinct states generated at 2026-12-03 02:16:32.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.7E-12
+13124 states generated, 3045 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 4 and the 95th percentile is 1).
+Finished in 00s at (2026-12-03 02:16:32)

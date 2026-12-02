@@ -1,0 +1,5 @@
+'ArchitectureTrace.everyDeclaredItemCovered' does not depend on any axioms
+'ArchitectureTrace.staleBindingCannotPass' does not depend on any axioms
+'ArchitectureTrace.runtimeEntryMustBeUnique' depends on axioms: [propext]
+'ArchitectureTrace.dependencyCannotMasqueradeAsOwnership' does not depend on any axioms
+'ArchitectureTrace.sourceFreeCannotPassIntegration' does not depend on any axioms

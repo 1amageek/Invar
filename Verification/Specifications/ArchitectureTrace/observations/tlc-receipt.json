@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "activity": "specificationCheck",
+  "command": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/java/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-Djava.io.tmpdir=/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6",
+    "-cp",
+    "/Users/1amageek/.local/share/invar/tools/tlc-1.8.0.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-metadir",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/wg15-4utvt3y6/states",
+    "-config",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/9E54E267-6E31-46EF-82B3-81ED2E331974/native/workspace/Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla"
+  ],
+  "executed": true,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+      "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+      "sha256": "a57572ed30119cbb5df3e9e359c25e130abf8ab8dc4e89d401e58f0560de08ed"
+    },
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+      "sha256": "bc00b0fcae9e0a1e6240494fbc8eeacdaa17e8b2403baf7f82ab2e3db5c69e9f"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg15-tlc",
+      "requirements": [
+        "WG15"
+      ],
+      "domain": "specification.architectureTrace",
+      "outcome": "passed",
+      "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+      "method": "modelCheck",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+          "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+          "selector": "NoUncoveredIntegration"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+          "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+          "selector": "NoPlannedIntegration"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+          "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+          "selector": "CurrentReviewOnly"
+        }
+      ],
+      "bounds": "3 declared items; 5 binding statuses; all review subsets; 2 snapshots; absent/present implementation; exhaustive state exploration; no fairness or pruning"
+    }
+  ]
+}
