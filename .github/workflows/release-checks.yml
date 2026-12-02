@@ -21,7 +21,9 @@ defaults:
 jobs:
   checks:
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 35
+    env:
+      SWIFT_CONFIGURATION: ${{ github.event_name == 'workflow_dispatch' && 'release' || 'debug' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -48,15 +50,15 @@ jobs:
           python3 Tools/check-schemas.py
           python3 Tools/component-stitch.test.py
           python3 Tools/project-report.test.py
-      - name: Run Swift tests
+      - name: Build and run Swift tests
         run: |
           export INVAR_TEST_REPORT_PYTHON="$(python3 -c 'import sys; print(sys.executable)')"
-          swift test --configuration release --jobs 2 --force-resolved-versions
+          swift test --configuration "$SWIFT_CONFIGURATION" --jobs 2 --force-resolved-versions
       - name: Verify the packaged CLI, MCP, and Explorer
         run: |
-          swift build --configuration release --jobs 2 --force-resolved-versions --product invar
-          .build/release/invar --version
-          python3 Tools/verify-startup.py --binary .build/release/invar --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          binary=".build/$SWIFT_CONFIGURATION/invar"
+          "$binary" --version
+          python3 Tools/verify-startup.py --binary "$binary" --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
       - name: Check release inputs
         if: ${{ inputs.version != '' && github.event_name == 'workflow_dispatch' }}
         env:
