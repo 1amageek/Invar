@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "subjectID": "ae-fc0fdb414c9aecd11fb6e0a4813dabb41554782a9df1ee0639c9e020089ba8e0",
+  "snapshotID": "D39D1C60-A701-403C-A589-F43AACEA6E7B",
+  "planID": "dfc2f55efdfba3d31fa07a3fb6d5dd22078a547d5866edb3f673dce6a6f9de51",
+  "operationID": "70e0814b296428195a8d5edfd8543a309a1a34054b9b0d011caac238c71b560a",
+  "runID": "B853731D-4594-4D44-9144-2961BBB8C371",
+  "executionID": "7DD39B78-F994-45FF-92FA-F3EAC870CDA6",
+  "evidenceID": "fb0acd96f93e6155bb03354462ba7aed7381eedcfbb54392c184b25192d81769",
+  "archiveID": "8d059ca249766428b9845d1a3f9b470f015102d58d724163dab27dfd08445cb8",
+  "reportID": "c41f23575dfb24540193a6e5dc20ab67fba3c102be741f712154493c46bdeeeb",
+  "publication": {
+    "state": "committed",
+    "completion": "complete",
+    "generation": 11,
+    "viewID": "4a10e261aece0ae3addbc8df9a5f98d67e5220591a34833b03223f7d4ac346cb"
+  },
+  "outcome": "incomplete",
+  "returnTo": "correspondence",
+  "stages": [
+    {
+      "id": "requirements",
+      "status": "passed",
+      "evidence": "passed",
+      "review": "passed"
+    },
+    {
+      "id": "specification",
+      "status": "passed",
+      "evidence": "passed",
+      "review": "passed"
+    },
+    {
+      "id": "implementation",
+      "status": "passed",
+      "evidence": "passed",
+      "review": "passed"
+    },
+    {
+      "id": "correspondence",
+      "status": "incomplete",
+      "evidence": "notVerified",
+      "review": "incomplete"
+    },
+    {
+      "id": "integration",
+      "status": "blocked",
+      "evidence": "notVerified",
+      "review": "incomplete"
+    }
+  ],
+  "note": "Final reviewed aggregation reuses unchanged original checker receipts. Bounded translation.validated claim passed; broader correspondence claim deliberately remains notVerified."
+}

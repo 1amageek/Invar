@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-vectors.json",
+      "sha256": "35049284dd9a67dd4d965b4c0f372ff8452ac624a6e7fb50d61a9bf21a3e0cee",
+      "byteCount": 586752,
+      "compressed": {
+        "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-vectors.json.gz",
+        "sha256": "97e07da3888d717eee59e191d51e251fb51d7857968992ffb4b39d995c22cd99"
+      }
+    }
+  ]
+}

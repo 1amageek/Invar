@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "snapshotID": "D7208C08-5B98-40DE-A8D9-174515ADEECE",
+  "planID": "5a14b6c01e20248d6129f90db05df7ed7d64a3d01b5a1b3dcdfc5a35a4448e03",
+  "operationID": "431f197dc5c9134af86cc9dd2f3e5e6be03180faf0697ea202d0e1e5e5a81f7e",
+  "runID": "2220A596-CBF5-4F01-BA48-5E1DEAB3D70A",
+  "executionID": "3571BB69-FB24-450F-8C87-EE0FE4789472",
+  "evidenceID": "37ed3e1696f40c66815d0bcc68bd65a474c724051a2e0e5e0af2d045816897b9",
+  "archiveID": "53948d140357bbb94bcba3cd4e3c1060e5e885499ae85884fd226c251fdc21af",
+  "reportID": "91c2bbc7d16dbf10672bcf28f225d6e9621a229c2152d216dbaefa4640fccfcf",
+  "publication": {
+    "state": "committed",
+    "completion": "complete",
+    "generation": 10,
+    "viewID": "260e3225f8e74dd37e97367bd4cd85f1f019d17b39c9fd3d3ee5f18eb26ed4c8"
+  },
+  "scope": "Passed only for the declared 6144-vector normalized eligibility projection. A separate original claim retains the broader correspondence gap."
+}

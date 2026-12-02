@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "activity": "implementationCheck",
+  "command": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "-DwarningAsError=true",
+    "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean"
+  ],
+  "executed": true,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+      "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+    },
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "00ee173451b5a7c0e3dff781fb147e4b5d423ec6c70bc298602a61b0960742fc"
+    },
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current.txt",
+      "sha256": "1333c007e0e753bbfb77700bcb3d37ba71eaf0f9c26aa74c967df864e1c0f451"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg15-implementation-lean",
+      "requirements": [
+        "WG15"
+      ],
+      "domain": "generatedModel.lean.architectureEligibility",
+      "outcome": "passed",
+      "scope": "Manually source-derived normalized Python/native architecture-integration eligibility guards; input decoding, owner truthfulness, navigation and semantic translation validation are outside this model",
+      "method": "proof",
+      "sourceInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+        },
+        {
+          "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+          "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+        }
+      ],
+      "modelInputs": [
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+        }
+      ],
+      "obligations": [
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "everyIndexedSubjectCovered"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "staleReviewCannotContribute"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "mismatchedWorkspaceCannotContribute"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "runtimeRequiresResolvedEntry"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "dependencyCannotBecomeOwnership"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "relationshipRequiresDirectionAndImplementation"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "missingSubjectPreventsIntegration"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "everyGoverningRequirementObserved"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+          "selector": "unsealedTraceCannotContribute"
+        }
+      ]
+    }
+  ]
+}

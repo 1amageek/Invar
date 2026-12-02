@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "snapshotID": "DD720EF0-5910-4BD9-A15A-9364E8CEF417",
+  "planID": "78d25436bae07097e36b7d8b266f3034d9d08ed9c237f2b2b76df17f6c65705f",
+  "operationID": "cdf64f3e0b8eebe0e155a7d098b5934187a3ded3dad9b0a8f9b8c725bc20b237",
+  "runID": "F02EECC1-43A5-408B-A5AA-DF301EBD1A67",
+  "executionID": "E6A894E9-D1C4-4DD6-B77F-E0ADBAE7BEC7",
+  "evidenceID": "a3ef6d63ef6d0a7956966fc1cf67ee2f1fc1602507060a9e4fcb2bf43de89447",
+  "archiveID": "b931acb950ef139a85d17e8fe6e6388334bd2b7a28a0d36587120129daebac21",
+  "reportID": "bff084957255765b5053a97d14ab0d8d9f4521fb164d6e7277307d3763dcdcca",
+  "publication": {
+    "state": "committed",
+    "completion": "complete",
+    "generation": 6,
+    "viewID": "ec16accaca53353a13326d3dda75f41efef56edb669a8e1d02c3af1d2ff9990a"
+  },
+  "note": "Nine Lean obligations executed inside Invar. Receipt/log/report/manifest copied exactly from the retained digest-checked archive. Model source inputs match the final production guard bytes. Source-to-Model Validation remains incomplete."
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 6144,
+  "kindCount": 3,
+  "booleanDimensions": [
+    "workspace",
+    "snapshot",
+    "owned",
+    "dependencies",
+    "typedOrDirected",
+    "nonemptyRequirements",
+    "scopedRequirements",
+    "boundLocation",
+    "positiveLine",
+    "subjectCoverage",
+    "requirementCoverage"
+  ],
+  "mismatchCount": 0,
+  "mismatchIndexes": [],
+  "passingCases": 3,
+  "compiler": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+  "compilerVersion": "Apple Swift version 6.4.1 (swift-6.4.1-RELEASE)\nTarget: arm64-apple-macosx27.2.0",
+  "compileCommand": [
+    "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-parse-as-library",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/Canonical.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/InvarError.swift",
+    "/Users/1amageek/Desktop/Invar/Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+    "-o",
+    "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-trace-differential-8idflw_3/native-check"
+  ],
+  "compileExitCode": 0,
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+      "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/differential.py",
+      "sha256": "408a4dad4475e0430c24c691a46ed6c6a531a7a4e2888a8b32fb029f9b5d4413"
+    }
+  ],
+  "scope": "Exhaustive combinations of eleven independent guard variations over three concrete one-subject normalized record shapes; actual Python function and unmodified Swift production source are executed.",
+  "limits": "This is finite differential regression evidence, not a semantic translation certificate. Arbitrary strings/JSON shapes, multi-review aggregation, hashing attacks, source capture and UI navigation are outside this comparison."
+}

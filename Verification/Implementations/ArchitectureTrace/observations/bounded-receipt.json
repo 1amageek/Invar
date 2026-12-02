@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 2,
+  "activity": "correspondenceCheck",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "Verification/Implementations/ArchitectureTrace/validate-bounded.py"
+  ],
+  "executed": true,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+      "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+      "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+      "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/bounded-tools.json",
+      "sha256": "63177396d106a8d941fa7c645082f743c6a1e78e9a6d092c2c8e23f6fa6a698f"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/native-tool-provenance.json",
+      "sha256": "02ed7d1a8197b70680828b475cca38af861328db2ff623022af32a2b75a9713a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/prepare-native.py",
+      "sha256": "c555c6e528e0f3bed35e3130d674276366def83135713fb1d88592fe3c71e1c2"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/validate-bounded.py",
+      "sha256": "17eed1a1490bef5574609305f667e38c647ca59307a6e8b60c44681a1dc8a7c9"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-validation.json",
+      "sha256": "52d23216cf59b1be8ae86bb09096caa57d99fcba0ba7eed06ef78cf24c64a9a8"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-vectors.json",
+      "sha256": "35049284dd9a67dd4d965b4c0f372ff8452ac624a6e7fb50d61a9bf21a3e0cee"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-compile.txt",
+      "sha256": "1333c007e0e753bbfb77700bcb3d37ba71eaf0f9c26aa74c967df864e1c0f451"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-run.txt",
+      "sha256": "fdc8ecc1acdecd2f35d974a8f0f0b5140a5da3f4034fe7cb104064eeea760496"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-native-run.txt",
+      "sha256": "702f62c85e7d0c221993b2512eec61f376305d2a8c824ef5f00cf750e105f221"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-workflow.txt",
+      "sha256": "a9ab1e4f139d6df01ba00136801ed93660429e7f511ba09dd03874c06f26c160"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg15-bounded-correspondence",
+      "requirements": [
+        "WG15"
+      ],
+      "domain": "translation.validated",
+      "outcome": "passed",
+      "method": "translationValidation",
+      "scope": "All 6144 normalized one-subject vectors are evaluated by the actual Python guard, unmodified native predicate, and an executable Lean evaluator machine-proved equivalent to the source-derived model. Exact finite projection only. Assumptions: exact normalized projection, trusted source/citation and pre-run sealed-reference preprocessing held valid; no broader input-language claim.",
+      "bounds": "6144 vectors: three concrete one-subject shapes times all 2^11 independent guard combinations; source/model equality only in this declared projection.",
+      "sourceInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+        },
+        {
+          "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+          "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+        }
+      ],
+      "modelInputs": [
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+        }
+      ],
+      "obligations": [
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+          "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786",
+          "selector": "FiniteEligibility.evaluatorMatchesModel"
+        }
+      ]
+    },
+    {
+      "id": "wg15-broader-correspondence-gap",
+      "requirements": [
+        "WG15"
+      ],
+      "domain": "translation.unvalidated",
+      "outcome": "notVerified",
+      "method": "translationValidation",
+      "sourceInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+        },
+        {
+          "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+          "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+        }
+      ],
+      "modelInputs": [
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+          "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+        }
+      ],
+      "scope": "WG15 behavior outside the explicitly validated finite normalized projection",
+      "reason": "Correspondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim."
+    }
+  ]
+}

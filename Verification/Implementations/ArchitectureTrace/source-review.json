@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "comparison": {
+    "baseCommit": "fcf1563a9e2d904cbe4596d3cba492fe8656f702",
+    "scope": "The final four production guards listed in the original implementation-check receipt"
+  },
+  "inspectedInputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    }
+  ],
+  "requirements": [
+    "WG15"
+  ],
+  "coverage": [
+    "Python exact reference expansion, location validation and coverage aggregation",
+    "Native independent coverage, type/ownership/direction/reference checks",
+    "Project gate progression and original sealed trace re-read in the backend",
+    "Actual positive and missing/stale/ownership/runner-generated negative normal paths",
+    "Actual typed-entry component/code navigation before the positive trace was authored"
+  ],
+  "checks": [
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+      "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/differential.json",
+      "sha256": "3675a2a2bcaabde8c9480719ef8aa0e0d1009fc5e2f1d3eca56b70cfdc545fb0"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/normal-path.json",
+      "sha256": "be9a115270c06fd8cd8c7bb1e3b06b23efbede7ed5d9cfc774694264cd29ccbb"
+    }
+  ],
+  "verdict": "passedWithinRecordedScope",
+  "findings": [],
+  "limits": "This review and runtime evidence do not prove language-level source-to-model equivalence, arbitrary JSON/file behavior, source-index semantic truthfulness or all navigation states."
+}

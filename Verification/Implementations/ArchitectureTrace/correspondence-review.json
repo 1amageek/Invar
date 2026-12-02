@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "stage": "correspondence",
+  "requirements": [
+    "WG15"
+  ],
+  "decision": "incomplete",
+  "summary": "Actual Invar-owned translation validation passed for the named bounded normalized eligibility contract: identical6144 vectors execute the real Python predicate, source-bound admitted native checker and Lean evaluator. evaluatorMatchesModel is machine-proved equivalent to the original source-derived model. Assumptions and bounds are explicit: three well-formed one-subject shapes, eleven guard variations, trusted location and pre-run trace preprocessing, and native errors classified as rejection. This establishes only the acceptance decision in that projection. It does not establish multi-subject/multi-review aggregation or the owner/source-to-index mapping across the broader WG15 contract. Parser, OS and UI semantics are outside this bounded claim; no global proof of them is asserted or required by this review.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    },
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+      "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/differential-receipt.json",
+      "sha256": "3ab54c1e158bc41eb711457e6f60b289d01093699a724dc8b68809a125268eaf"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/differential.json",
+      "sha256": "3675a2a2bcaabde8c9480719ef8aa0e0d1009fc5e2f1d3eca56b70cfdc545fb0"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/differential.py",
+      "sha256": "408a4dad4475e0430c24c691a46ed6c6a531a7a4e2888a8b32fb029f9b5d4413"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+      "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/normal-path.json",
+      "sha256": "be9a115270c06fd8cd8c7bb1e3b06b23efbede7ed5d9cfc774694264cd29ccbb"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/source-review.json",
+      "sha256": "23f5a48248337e375d4dd4d4e84ee7eafa2ec6740247996cd91bd0cad0945a23"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+      "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-validation.json",
+      "sha256": "52d23216cf59b1be8ae86bb09096caa57d99fcba0ba7eed06ef78cf24c64a9a8"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-vectors.json",
+      "sha256": "35049284dd9a67dd4d965b4c0f372ff8452ac624a6e7fb50d61a9bf21a3e0cee"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-compile.txt",
+      "sha256": "1333c007e0e753bbfb77700bcb3d37ba71eaf0f9c26aa74c967df864e1c0f451"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-run.txt",
+      "sha256": "fdc8ecc1acdecd2f35d974a8f0f0b5140a5da3f4034fe7cb104064eeea760496"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-native-run.txt",
+      "sha256": "702f62c85e7d0c221993b2512eec61f376305d2a8c824ef5f00cf750e105f221"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+      "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/native-tool-provenance.json",
+      "sha256": "02ed7d1a8197b70680828b475cca38af861328db2ff623022af32a2b75a9713a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/bounded-tools.json",
+      "sha256": "63177396d106a8d941fa7c645082f743c6a1e78e9a6d092c2c8e23f6fa6a698f"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/validate-bounded.py",
+      "sha256": "17eed1a1490bef5574609305f667e38c647ca59307a6e8b60c44681a1dc8a7c9"
+    }
+  ],
+  "findings": [],
+  "sourceModelEvidence": {
+    "method": "translationValidation",
+    "decision": "passedWithinBounds",
+    "claim": "wg15-bounded-correspondence",
+    "receipt": {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+      "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+    },
+    "caseCount": 6144,
+    "bounds": "3 one-subject shapes x all2^11 boolean variations; fixed current source/citation bytes; normalized preprocessed input; acceptance decision only",
+    "equivalenceTheorem": "FiniteEligibility.evaluatorMatchesModel",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "remaining": "Broader WG15 multi-subject/multi-review composition and owner/source-to-index mapping remain notVerified."
+  }
+}

@@ -1,0 +1,1397 @@
+{
+  "schemaVersion": "1",
+  "kind": "proofDependencies",
+  "title": "WG15 scoped implementation model",
+  "nodes": [
+    {
+      "id": "WG15",
+      "label": "WG15 \u00b7 Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:53",
+        "condition": "Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg15-tlc",
+            "wg15-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "passed",
+          "claims": [
+            "wg15-implementation-lean"
+          ],
+          "detail": ""
+        },
+        "correspondence": {
+          "outcome": "notVerified",
+          "claims": [
+            "wg15-bounded-correspondence",
+            "wg15-broader-correspondence-gap"
+          ],
+          "detail": "The declared finite normalized projection is validated; broader WG15 source/model preservation remains unproved.\nCorrespondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim."
+        },
+        "overall": "notVerified"
+      }
+    },
+    {
+      "id": "specification",
+      "label": "Specification \u00b7 1/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-tlc",
+              "wg15-lean"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation \u00b7 1/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-implementation-lean"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "correspondence",
+      "label": "Correspondence \u00b7 0/1",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG15": {
+            "outcome": "notVerified",
+            "claims": [
+              "wg15-bounded-correspondence",
+              "wg15-broader-correspondence-gap"
+            ],
+            "detail": "The declared finite normalized projection is validated; broader WG15 source/model preservation remains unproved.\nCorrespondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim."
+          }
+        }
+      }
+    },
+    {
+      "id": "user-acceptance",
+      "label": "User acceptance \u00b7 Not recorded",
+      "role": "user decision",
+      "details": {
+        "status": "notRecorded"
+      }
+    },
+    {
+      "id": "intent-WG15",
+      "label": "Intent \u00b7 WG15",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG15",
+        "basis": "request",
+        "decision": "Require reviewed same-snapshot coverage for every governed architecture item and directed relationship before integration passes.",
+        "rationale": "The authorized architecture trace gate distinguishes containment from dependency and makes missing, stale, ambiguous or misclassified evidence non-success.",
+        "source": "Sources/InvarSkills/SPEC.md#architecture-trace-coverage"
+      }
+    },
+    {
+      "id": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0",
+      "label": "wg15-tlc",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-tlc",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "specification.architectureTrace",
+        "outcome": "passed",
+        "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+        "method": "modelCheck",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "NoUncoveredIntegration"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "NoPlannedIntegration"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+            "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+            "selector": "CurrentReviewOnly"
+          }
+        ],
+        "bounds": "3 declared items; 5 binding statuses; all review subsets; 2 snapshots; absent/present implementation; exhaustive state exploration; no fairness or pruning",
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+          "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+        }
+      }
+    },
+    {
+      "id": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1",
+      "label": "wg15-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-lean",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "specification.architectureTrace",
+        "outcome": "passed",
+        "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+        "method": "proof",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "everyDeclaredItemCovered"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "staleBindingCannotPass"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "runtimeEntryMustBeUnique"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "dependencyCannotMasqueradeAsOwnership"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+            "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+            "selector": "sourceFreeCannotPassIntegration"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+          "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+        }
+      }
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "label": "wg15-implementation-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-implementation-lean",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "generatedModel.lean.architectureEligibility",
+        "outcome": "passed",
+        "scope": "Manually source-derived normalized Python/native architecture-integration eligibility guards; input decoding, owner truthfulness, navigation and semantic translation validation are outside this model",
+        "method": "proof",
+        "sourceInputs": [
+          {
+            "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+            "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+            "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+            "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+          },
+          {
+            "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+            "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+          }
+        ],
+        "modelInputs": [
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+          }
+        ],
+        "obligations": [
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "everyIndexedSubjectCovered"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "staleReviewCannotContribute"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "mismatchedWorkspaceCannotContribute"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "runtimeRequiresResolvedEntry"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "dependencyCannotBecomeOwnership"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "relationshipRequiresDirectionAndImplementation"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "missingSubjectPreventsIntegration"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "everyGoverningRequirementObserved"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+            "selector": "unsealedTraceCannotContribute"
+          }
+        ],
+        "activity": "implementationCheck",
+        "receipt": {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+          "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+        }
+      }
+    },
+    {
+      "id": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "project_report.py",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+        "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+      }
+    },
+    {
+      "id": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "ProjectArchitectureAssessment.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+        "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+      }
+    },
+    {
+      "id": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "ProjectWorkflowAssessment.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+        "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+      }
+    },
+    {
+      "id": "source-bef7e70d890ca2a3761301501b2866b4bcb25349d6331a8cb3ed7ca920e79bdf",
+      "label": "ProjectBackend.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+        "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+      }
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "label": "wg15-bounded-correspondence",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-bounded-correspondence",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "translation.validated",
+        "outcome": "passed",
+        "method": "translationValidation",
+        "scope": "All 6144 normalized one-subject vectors are evaluated by the actual Python guard, unmodified native predicate, and an executable Lean evaluator machine-proved equivalent to the source-derived model. Exact finite projection only. Assumptions: exact normalized projection, trusted source/citation and pre-run sealed-reference preprocessing held valid; no broader input-language claim.",
+        "bounds": "6144 vectors: three concrete one-subject shapes times all 2^11 independent guard combinations; source/model equality only in this declared projection.",
+        "sourceInputs": [
+          {
+            "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+            "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+            "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+            "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+          },
+          {
+            "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+            "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+          }
+        ],
+        "modelInputs": [
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+          }
+        ],
+        "obligations": [
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+            "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786",
+            "selector": "FiniteEligibility.evaluatorMatchesModel"
+          }
+        ],
+        "activity": "correspondenceCheck",
+        "receipt": {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+          "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+        }
+      }
+    },
+    {
+      "id": "evidence-7681cf2435274ece502f7a0b2ee52209317d473b205c316d4cdccfb8ab74a74e",
+      "label": "wg15-broader-correspondence-gap",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg15-broader-correspondence-gap",
+        "requirements": [
+          "WG15"
+        ],
+        "domain": "translation.unvalidated",
+        "outcome": "notVerified",
+        "method": "translationValidation",
+        "sourceInputs": [
+          {
+            "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+            "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+            "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+            "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+          },
+          {
+            "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+            "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+          }
+        ],
+        "modelInputs": [
+          {
+            "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+            "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+          }
+        ],
+        "scope": "WG15 behavior outside the explicitly validated finite normalized projection",
+        "reason": "Correspondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim.",
+        "activity": "correspondenceCheck",
+        "receipt": {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+          "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+        }
+      }
+    },
+    {
+      "id": "workflow-requirements",
+      "label": "Requirements \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "requirements",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-requirements",
+        "returnTo": "correspondence"
+      }
+    },
+    {
+      "id": "workflow-specification",
+      "label": "Specification \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "specification",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-specification",
+        "returnTo": "correspondence"
+      }
+    },
+    {
+      "id": "workflow-implementation",
+      "label": "Implementation \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "implementation",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-implementation",
+        "returnTo": "correspondence"
+      }
+    },
+    {
+      "id": "workflow-correspondence",
+      "label": "Correspondence \u00b7 Incomplete",
+      "role": "workflow gate",
+      "details": {
+        "id": "correspondence",
+        "status": "incomplete",
+        "evidence": "notVerified",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG15"
+        ],
+        "reasons": [
+          "Actual Invar-owned translation validation passed for the named bounded normalized eligibility contract: identical6144 vectors execute the real Python predicate, source-bound admitted native checker and Lean evaluator. evaluatorMatchesModel is machine-proved equivalent to the original source-derived model. Assumptions and bounds are explicit: three well-formed one-subject shapes, eleven guard variations, trusted location and pre-run trace preprocessing, and native errors classified as rejection. This establishes only the acceptance decision in that projection. It does not establish multi-subject/multi-review aggregation or the owner/source-to-index mapping across the broader WG15 contract. Parser, OS and UI semantics are outside this bounded claim; no global proof of them is asserted or required by this review.",
+          "Current passed review missing for 1 requirements.",
+          "Required evidence is notVerified."
+        ],
+        "nodeID": "workflow-correspondence",
+        "returnTo": "correspondence"
+      }
+    },
+    {
+      "id": "workflow-integration",
+      "label": "Integration \u00b7 Blocked",
+      "role": "workflow gate",
+      "details": {
+        "id": "integration",
+        "status": "blocked",
+        "evidence": "notVerified",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG15"
+        ],
+        "reasons": [
+          "Current passed review missing for 1 requirements.",
+          "Required evidence is notVerified."
+        ],
+        "nodeID": "workflow-integration",
+        "returnTo": "correspondence"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "WG15-specification",
+      "source": "WG15",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG15-implementation",
+      "source": "WG15",
+      "target": "implementation",
+      "label": "passed",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG15-correspondence",
+      "source": "WG15",
+      "target": "correspondence",
+      "label": "notVerified",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "acceptance-integration",
+      "source": "workflow-integration",
+      "target": "user-acceptance",
+      "label": "User review",
+      "directed": true
+    },
+    {
+      "id": "intent-WG15-requirement",
+      "source": "intent-WG15",
+      "target": "WG15",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0-WG15-specification",
+      "source": "WG15",
+      "target": "evidence-e3e1cf71fb5280fa43d1dafd417a7a8c7b383539e84052df0deb8fcf0f5525e0",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1-WG15-specification",
+      "source": "WG15",
+      "target": "evidence-3d84de26c2ad019b82fff4e43b45d0b9720e438521fe5d0e59ed9b711182f6b1",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9-WG15-implementation",
+      "source": "WG15",
+      "target": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "label": "Implementation",
+      "directed": true
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9-source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "source": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "target": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9-source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "source": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "target": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9-source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "source": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "target": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9-source-bef7e70d890ca2a3761301501b2866b4bcb25349d6331a8cb3ed7ca920e79bdf",
+      "source": "evidence-00404f73225dbe915b527003ff7e54c6971e69191ed0aa82655e7e4465c2eaf9",
+      "target": "source-bef7e70d890ca2a3761301501b2866b4bcb25349d6331a8cb3ed7ca920e79bdf",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c-WG15-correspondence",
+      "source": "WG15",
+      "target": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c-source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "source": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "target": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c-source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "source": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "target": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c-source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "source": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "target": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c-source-bef7e70d890ca2a3761301501b2866b4bcb25349d6331a8cb3ed7ca920e79bdf",
+      "source": "evidence-92e53aaa9f5ae9700078e37d7cf7139f6a9c210bcf527823bfd4015ad765224c",
+      "target": "source-bef7e70d890ca2a3761301501b2866b4bcb25349d6331a8cb3ed7ca920e79bdf",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-7681cf2435274ece502f7a0b2ee52209317d473b205c316d4cdccfb8ab74a74e-WG15-correspondence",
+      "source": "WG15",
+      "target": "evidence-7681cf2435274ece502f7a0b2ee52209317d473b205c316d4cdccfb8ab74a74e",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "workflow-specification-prerequisite",
+      "source": "workflow-requirements",
+      "target": "workflow-specification",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-implementation-prerequisite",
+      "source": "workflow-specification",
+      "target": "workflow-implementation",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-correspondence-prerequisite",
+      "source": "workflow-implementation",
+      "target": "workflow-correspondence",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-integration-prerequisite",
+      "source": "workflow-correspondence",
+      "target": "workflow-integration",
+      "label": "reviewed prerequisite",
+      "directed": true
+    }
+  ],
+  "metadata": {
+    "verificationReport": {
+      "schemaVersion": 2,
+      "inventory": [
+        "WG15"
+      ],
+      "requirements": [
+        {
+          "id": "WG15",
+          "nodeID": "WG15",
+          "title": "Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-tlc",
+              "wg15-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "passed",
+            "claims": [
+              "wg15-implementation-lean"
+            ],
+            "detail": ""
+          },
+          "correspondence": {
+            "outcome": "notVerified",
+            "claims": [
+              "wg15-bounded-correspondence",
+              "wg15-broader-correspondence-gap"
+            ],
+            "detail": "The declared finite normalized projection is validated; broader WG15 source/model preservation remains unproved.\nCorrespondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wg15-tlc",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "specification.architectureTrace",
+          "outcome": "passed",
+          "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+          "method": "modelCheck",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "NoUncoveredIntegration"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "NoPlannedIntegration"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+              "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca",
+              "selector": "CurrentReviewOnly"
+            }
+          ],
+          "bounds": "3 declared items; 5 binding statuses; all review subsets; 2 snapshots; absent/present implementation; exhaustive state exploration; no fairness or pruning",
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+            "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+          }
+        },
+        {
+          "id": "wg15-lean",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "specification.architectureTrace",
+          "outcome": "passed",
+          "scope": "WG15 independent architecture coverage contract; concrete source correspondence is not claimed",
+          "method": "proof",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "everyDeclaredItemCovered"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "staleBindingCannotPass"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "runtimeEntryMustBeUnique"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "dependencyCannotMasqueradeAsOwnership"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+              "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419",
+              "selector": "sourceFreeCannotPassIntegration"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+            "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+          }
+        },
+        {
+          "id": "wg15-implementation-lean",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "generatedModel.lean.architectureEligibility",
+          "outcome": "passed",
+          "scope": "Manually source-derived normalized Python/native architecture-integration eligibility guards; input decoding, owner truthfulness, navigation and semantic translation validation are outside this model",
+          "method": "proof",
+          "sourceInputs": [
+            {
+              "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+              "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+              "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+              "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+            },
+            {
+              "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+              "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+            }
+          ],
+          "modelInputs": [
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+            }
+          ],
+          "obligations": [
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "everyIndexedSubjectCovered"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "staleReviewCannotContribute"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "mismatchedWorkspaceCannotContribute"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "runtimeRequiresResolvedEntry"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "dependencyCannotBecomeOwnership"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "relationshipRequiresDirectionAndImplementation"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "missingSubjectPreventsIntegration"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "everyGoverningRequirementObserved"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954",
+              "selector": "unsealedTraceCannotContribute"
+            }
+          ],
+          "activity": "implementationCheck",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+            "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+          }
+        },
+        {
+          "id": "wg15-finite-differential",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "regression.architectureNormalized",
+          "outcome": "passed",
+          "scope": "Exhaustive combinations of eleven independent guard variations over three concrete one-subject normalized record shapes; actual Python function and unmodified Swift production source are executed.",
+          "method": "test",
+          "bounds": "6144 cases = 3 normalized one-subject shapes times all 2^11 guard combinations; no arbitrary parser/producer/navigation equivalence claim",
+          "activity": "regression",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureTrace/observations/differential-receipt.json",
+            "sha256": "3ab54c1e158bc41eb711457e6f60b289d01093699a724dc8b68809a125268eaf"
+          }
+        },
+        {
+          "id": "wg15-bounded-correspondence",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "translation.validated",
+          "outcome": "passed",
+          "method": "translationValidation",
+          "scope": "All 6144 normalized one-subject vectors are evaluated by the actual Python guard, unmodified native predicate, and an executable Lean evaluator machine-proved equivalent to the source-derived model. Exact finite projection only. Assumptions: exact normalized projection, trusted source/citation and pre-run sealed-reference preprocessing held valid; no broader input-language claim.",
+          "bounds": "6144 vectors: three concrete one-subject shapes times all 2^11 independent guard combinations; source/model equality only in this declared projection.",
+          "sourceInputs": [
+            {
+              "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+              "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+              "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+              "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+            },
+            {
+              "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+              "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+            }
+          ],
+          "modelInputs": [
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+            }
+          ],
+          "obligations": [
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+              "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786",
+              "selector": "FiniteEligibility.evaluatorMatchesModel"
+            }
+          ],
+          "activity": "correspondenceCheck",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+            "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+          }
+        },
+        {
+          "id": "wg15-broader-correspondence-gap",
+          "requirements": [
+            "WG15"
+          ],
+          "domain": "translation.unvalidated",
+          "outcome": "notVerified",
+          "method": "translationValidation",
+          "sourceInputs": [
+            {
+              "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+              "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+              "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+              "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+            },
+            {
+              "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+              "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+            }
+          ],
+          "modelInputs": [
+            {
+              "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+              "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+            }
+          ],
+          "scope": "WG15 behavior outside the explicitly validated finite normalized projection",
+          "reason": "Correspondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim.",
+          "activity": "correspondenceCheck",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+            "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+          "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+          "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+          "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/differential-receipt.json",
+          "sha256": "3ab54c1e158bc41eb711457e6f60b289d01093699a724dc8b68809a125268eaf"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+          "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+        }
+      ],
+      "outcome": "incomplete",
+      "workflow": {
+        "schemaVersion": 1,
+        "stages": [
+          {
+            "id": "requirements",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-requirements"
+          },
+          {
+            "id": "specification",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-specification"
+          },
+          {
+            "id": "implementation",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-implementation"
+          },
+          {
+            "id": "correspondence",
+            "status": "incomplete",
+            "evidence": "notVerified",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG15"
+            ],
+            "reasons": [
+              "Actual Invar-owned translation validation passed for the named bounded normalized eligibility contract: identical6144 vectors execute the real Python predicate, source-bound admitted native checker and Lean evaluator. evaluatorMatchesModel is machine-proved equivalent to the original source-derived model. Assumptions and bounds are explicit: three well-formed one-subject shapes, eleven guard variations, trusted location and pre-run trace preprocessing, and native errors classified as rejection. This establishes only the acceptance decision in that projection. It does not establish multi-subject/multi-review aggregation or the owner/source-to-index mapping across the broader WG15 contract. Parser, OS and UI semantics are outside this bounded claim; no global proof of them is asserted or required by this review.",
+              "Current passed review missing for 1 requirements.",
+              "Required evidence is notVerified."
+            ],
+            "nodeID": "workflow-correspondence"
+          },
+          {
+            "id": "integration",
+            "status": "blocked",
+            "evidence": "notVerified",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG15"
+            ],
+            "reasons": [
+              "Current passed review missing for 1 requirements.",
+              "Required evidence is notVerified."
+            ],
+            "nodeID": "workflow-integration"
+          }
+        ],
+        "reviews": [
+          {
+            "schemaVersion": 1,
+            "stage": "requirements",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "passed",
+            "summary": "WG15 is the scoped authority. Architecture declares the existing Invar system and typed runtime; pre-implementation obligations concern workflow coverage, not a claim that all current architecture navigation is verified. Source-free specification remains distinct from integration.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "ARCHITECTURE.dsl",
+                "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              }
+            ],
+            "findings": [],
+            "intent": [
+              {
+                "requirementID": "WG15",
+                "basis": "request",
+                "decision": "Require reviewed same-snapshot coverage for every governed architecture item and directed relationship before integration passes.",
+                "rationale": "The authorized architecture trace gate distinguishes containment from dependency and makes missing, stale, ambiguous or misclassified evidence non-success.",
+                "source": "Sources/InvarSkills/SPEC.md#architecture-trace-coverage"
+              }
+            ],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureTrace/requirements-review.json",
+              "sha256": "08fd8be17ed0f0bb1ffd6b85fb5644386591a7025dcaa04910d4ec8cb89987de"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "specification",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "passed",
+            "summary": "Reviewed WG15 formalization and actual Invar checker receipts. TLC exhaustively checks 3045 states for three safety properties; both specification and integration passes are reachable; removing coverage guards produces a missing-evidence counterexample. Lean establishes five quantified contracts, with no axioms except propext for runtimeEntryMustBeUnique. Evidence observations are explicit assumptions; concrete index/navigation and source correspondence remain implementation/integration obligations.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.tla",
+                "sha256": "e112c706e7e920e75b99c1d7bd671cb9fc1648d56d18372795d99365a87a60ca"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.cfg",
+                "sha256": "a57572ed30119cbb5df3e9e359c25e130abf8ab8dc4e89d401e58f0560de08ed"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/ArchitectureTrace.lean",
+                "sha256": "c10be2cd2b9677e5aa05a211d707167f3542051839d3bacb59ec7d9cd0fbd419"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+                "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+                "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/tlc.txt",
+                "sha256": "bc00b0fcae9e0a1e6240494fbc8eeacdaa17e8b2403baf7f82ab2e3db5c69e9f"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/lean.txt",
+                "sha256": "cdccd0387bb906dd1186b922b8f18def970d88f9f02e5547f71097051cc26b12"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/observations/vacuity.txt",
+                "sha256": "08ee5dd703d070c26e7e8e920244e8b26234cd417387579572f2449d36f6e9f1"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/receipt-provenance.json",
+                "sha256": "575cc56d3cbe9252863810659fdd2434e8cccf01471b5ab023ca1c1c79118626"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureTrace/specification-review.json",
+              "sha256": "5d402c809648ef18555196929c471db6543c7893353315896f1b46044b28e835"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "implementation",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "passed",
+            "summary": "Reviewed the exact normalized architecture eligibility guards and original Invar Lean9 receipt; all nine quantified model obligations hold. Real CLI/backend/native/Explorer fixture paths accept the sealed reviewed trace, return missing/stale/misclassified evidence to integration and reject runner-only generated trace. A pinned Swift6.4.1 comparison executes the unmodified native sources and actual Python guard over all 6144 finite cases with zero mismatches. The model scope and owner assumptions remain explicit; semantic correspondence is reviewed separately.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              },
+              {
+                "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+                "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+                "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+                "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+              },
+              {
+                "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+                "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+                "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+                "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "00ee173451b5a7c0e3dff781fb147e4b5d423ec6c70bc298602a61b0960742fc"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/source-review.json",
+                "sha256": "23f5a48248337e375d4dd4d4e84ee7eafa2ec6740247996cd91bd0cad0945a23"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/differential.json",
+                "sha256": "3675a2a2bcaabde8c9480719ef8aa0e0d1009fc5e2f1d3eca56b70cfdc545fb0"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/normal-path.json",
+                "sha256": "be9a115270c06fd8cd8c7bb1e3b06b23efbede7ed5d9cfc774694264cd29ccbb"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Implementations/ArchitectureTrace/implementation-review.json",
+              "sha256": "942fd2222e1cadd744287269611c841ef59f0a8df57db75584eaa664c5412359"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "correspondence",
+            "requirements": [
+              "WG15"
+            ],
+            "decision": "incomplete",
+            "summary": "Actual Invar-owned translation validation passed for the named bounded normalized eligibility contract: identical6144 vectors execute the real Python predicate, source-bound admitted native checker and Lean evaluator. evaluatorMatchesModel is machine-proved equivalent to the original source-derived model. Assumptions and bounds are explicit: three well-formed one-subject shapes, eleven guard variations, trusted location and pre-run trace preprocessing, and native errors classified as rejection. This establishes only the acceptance decision in that projection. It does not establish multi-subject/multi-review aggregation or the owner/source-to-index mapping across the broader WG15 contract. Parser, OS and UI semantics are outside this bounded claim; no global proof of them is asserted or required by this review.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+                "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+              },
+              {
+                "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+                "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+                "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+                "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+              },
+              {
+                "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+                "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+                "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/differential-receipt.json",
+                "sha256": "3ab54c1e158bc41eb711457e6f60b289d01093699a724dc8b68809a125268eaf"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/differential.json",
+                "sha256": "3675a2a2bcaabde8c9480719ef8aa0e0d1009fc5e2f1d3eca56b70cfdc545fb0"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/differential.py",
+                "sha256": "408a4dad4475e0430c24c691a46ed6c6a531a7a4e2888a8b32fb029f9b5d4413"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+                "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/normal-path.json",
+                "sha256": "be9a115270c06fd8cd8c7bb1e3b06b23efbede7ed5d9cfc774694264cd29ccbb"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/source-review.json",
+                "sha256": "23f5a48248337e375d4dd4d4e84ee7eafa2ec6740247996cd91bd0cad0945a23"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+                "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-validation.json",
+                "sha256": "52d23216cf59b1be8ae86bb09096caa57d99fcba0ba7eed06ef78cf24c64a9a8"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-vectors.json",
+                "sha256": "35049284dd9a67dd4d965b4c0f372ff8452ac624a6e7fb50d61a9bf21a3e0cee"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-compile.txt",
+                "sha256": "1333c007e0e753bbfb77700bcb3d37ba71eaf0f9c26aa74c967df864e1c0f451"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-model-run.txt",
+                "sha256": "fdc8ecc1acdecd2f35d974a8f0f0b5140a5da3f4034fe7cb104064eeea760496"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-native-run.txt",
+                "sha256": "702f62c85e7d0c221993b2512eec61f376305d2a8c824ef5f00cf750e105f221"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+                "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/native-tool-provenance.json",
+                "sha256": "02ed7d1a8197b70680828b475cca38af861328db2ff623022af32a2b75a9713a"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/bounded-tools.json",
+                "sha256": "63177396d106a8d941fa7c645082f743c6a1e78e9a6d092c2c8e23f6fa6a698f"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureTrace/validate-bounded.py",
+                "sha256": "17eed1a1490bef5574609305f667e38c647ca59307a6e8b60c44681a1dc8a7c9"
+              }
+            ],
+            "findings": [],
+            "sourceModelEvidence": {
+              "method": "translationValidation",
+              "decision": "passedWithinBounds",
+              "claim": "wg15-bounded-correspondence",
+              "receipt": {
+                "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+                "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+              },
+              "caseCount": 6144,
+              "bounds": "3 one-subject shapes x all2^11 boolean variations; fixed current source/citation bytes; normalized preprocessed input; acceptance decision only",
+              "equivalenceTheorem": "FiniteEligibility.evaluatorMatchesModel",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "remaining": "Broader WG15 multi-subject/multi-review composition and owner/source-to-index mapping remain notVerified."
+            },
+            "reference": {
+              "path": "Verification/Implementations/ArchitectureTrace/correspondence-review.json",
+              "sha256": "35e3a24705bb4234186bc5d820296962a39219de27f2e45ff2ee4a14db3c5a6e"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          }
+        ],
+        "productionInputCount": 4,
+        "coveredProductionInputCount": 4,
+        "outcome": "incomplete",
+        "returnTo": "correspondence"
+      },
+      "architectureInputs": [
+        {
+          "path": "ARCHITECTURE.dsl",
+          "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+        }
+      ],
+      "productionInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+        },
+        {
+          "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+          "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+        }
+      ],
+      "mapBinding": null,
+      "userAcceptance": {
+        "status": "notRecorded"
+      },
+      "openQuestions": []
+    }
+  }
+}

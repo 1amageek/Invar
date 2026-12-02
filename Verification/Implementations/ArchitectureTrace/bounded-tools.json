@@ -1,0 +1,9 @@
+{
+  "lean": "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+  "swiftc": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "frontend": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swift-frontend",
+  "frontendSHA256": "ffebe538a7cfc15bace5596208405a9e5e7a6920108a29867f5371fd175a8e7c",
+  "nativeValidator": "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-bounded-checker-7enlmudf/native-check",
+  "nativeValidatorSHA256": "d4c12aabc0aabba00605187686ed45bba6c3e8c435c59bd33084d3791247e21b"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "stage": "implementation",
+  "requirements": [
+    "WG15"
+  ],
+  "decision": "passed",
+  "summary": "Reviewed the exact normalized architecture eligibility guards and original Invar Lean9 receipt; all nine quantified model obligations hold. Real CLI/backend/native/Explorer fixture paths accept the sealed reviewed trace, return missing/stale/misclassified evidence to integration and reject runner-only generated trace. A pinned Swift6.4.1 comparison executes the unmodified native sources and actual Python guard over all 6144 finite cases with zero mismatches. The model scope and owner assumptions remain explicit; semantic correspondence is reviewed separately.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    },
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+      "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+      "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "00ee173451b5a7c0e3dff781fb147e4b5d423ec6c70bc298602a61b0960742fc"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/source-review.json",
+      "sha256": "23f5a48248337e375d4dd4d4e84ee7eafa2ec6740247996cd91bd0cad0945a23"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/differential.json",
+      "sha256": "3675a2a2bcaabde8c9480719ef8aa0e0d1009fc5e2f1d3eca56b70cfdc545fb0"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/normal-path.json",
+      "sha256": "be9a115270c06fd8cd8c7bb1e3b06b23efbede7ed5d9cfc774694264cd29ccbb"
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "case": "valid",
+      "workspace": "/tmp/invar-wg15-normal-path/valid-1796233371745545000",
+      "workspaceID": "ae-d4faad99f58689ff06719138190c4a394ab8627e55b0f40b2b8b49b27ad96ce8",
+      "snapshotID": "E50D7846-9982-4F16-A64A-359396995491",
+      "planID": "9878e6e4277c5af969c9edb9d45f23507be01cc2fcea0f47cd6ddeda01baa09b",
+      "runID": "60F1DE0E-1266-4490-BC17-C290F901B2F6",
+      "outcome": "passed",
+      "publication": {
+        "completion": "complete",
+        "generation": 2,
+        "id": "6d89e6aa2eec0fbd006002da54e9751ffc7b378f1c72879fe212fe0afe504328",
+        "payloadDigest": "f67be6d8f9bac0aa69b4ee25c6ed73650c5bb0037c90246e4ee2d74954e166e9",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "2EFB5B20-710C-4059-8DE4-FFA519B6ACE8",
+          "id": "256449f60f97a59fb4e69cee43132b1b7413cf0afbd64f39932f5e81a913c75a",
+          "inputID": "0f326ef98acc71be47a5ca86b01b215f9f9fc18bbd3578c763d8ce521df6e8ec",
+          "sequence": 3,
+          "sha256": "256449f60f97a59fb4e69cee43132b1b7413cf0afbd64f39932f5e81a913c75a",
+          "workspaceID": "ae-d4faad99f58689ff06719138190c4a394ab8627e55b0f40b2b8b49b27ad96ce8"
+        }
+      },
+      "attempts": [
+        {
+          "adequacy": "completeWithinScope",
+          "applicability": "matchesInputs",
+          "artifactIDs": [
+            "1039794ed3e8966e14a8172da18d5010175c96c820c948fdb5afa8068de9d64f",
+            "979d16e60b151d9ba15186e6e93328178049a7343a697cdd63ea2c56fc0cb8af"
+          ],
+          "domain": "projectContract",
+          "evidenceID": "00994aecb5a5f2e9387126d7d15553f0014978cbf6bb4c9ac6821f65ab23cb56",
+          "execution": "completed",
+          "executionID": "2EB36D3F-A399-4EAD-A226-0E9CCD815898",
+          "finishedAt": "2026-12-02T17:44:04Z",
+          "inputID": "0f326ef98acc71be47a5ca86b01b215f9f9fc18bbd3578c763d8ce521df6e8ec",
+          "jobID": "wg15-controlled-normal-path",
+          "outcome": "holdsWithinScope",
+          "resources": {
+            "cpuSeconds": 0.489123
+          },
+          "scopeDigest": "907f6d9c97110ee490e776173dea7a27c819ea6d5d0063ac97b9324e2f7fb356",
+          "startedAt": "2026-12-02T17:44:00Z",
+          "translation": "notApplicable"
+        }
+      ],
+      "observationDirectory": "/tmp/invar-wg15-normal-path/valid-1796233371745545000-observations"
+    },
+    {
+      "case": "missing",
+      "workspace": "/tmp/invar-wg15-normal-path/missing-1796233477504996000",
+      "workspaceID": "ae-d85535728a6845351be7c4f0743716809a563fa414dbc6a03d7e7d083330db95",
+      "snapshotID": "0B41DBDB-5950-442F-A207-E6A9E07A8ACD",
+      "planID": "b2d3f060da71228b36e4dbafd523a55f639ff183cbbc62dae84b8b5129d00c0a",
+      "runID": "14287FCE-7F15-4755-B84E-E350CC67A3A2",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 2,
+        "id": "3044730e5dcc79ebec7315631e552970ccbbc64cbed33eb90d59f4f325418f3a",
+        "payloadDigest": "ede611e38e2ed39429878919e85904c2525d72a8bc9f0835e8d4bd39e62e114e",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "5189E413-A758-454D-AFA7-159BEF18D635",
+          "id": "00e31019d00d8ae06a83ea35f03f9ce9ca230ca8106088b675939600aaaded6a",
+          "inputID": "7025a29564cf718656955fb4b8822b0689dfcda4ac7ac0c6cf1d9501d968a5be",
+          "sequence": 3,
+          "sha256": "00e31019d00d8ae06a83ea35f03f9ce9ca230ca8106088b675939600aaaded6a",
+          "workspaceID": "ae-d85535728a6845351be7c4f0743716809a563fa414dbc6a03d7e7d083330db95"
+        }
+      },
+      "attempts": [
+        {
+          "adequacy": "unknown",
+          "applicability": "matchesInputs",
+          "artifactIDs": [
+            "303aa3e7d22de7f7c2bc61c99459a1a6d66c5bcdc73acd8c2a7e819e14ed1e15",
+            "978a8765463e749c3197a648091f4f33186167be3c918847fcb4d4236b8ea6d9"
+          ],
+          "domain": "projectContract",
+          "evidenceID": "c5562653cc0c6d1e48eddccbfae278fbadd0041ad6a2a7548b071b9f897ba8e4",
+          "execution": "completed",
+          "executionID": "B6D8A5E7-9DA6-4210-B0D1-47C8A6167E7E",
+          "finishedAt": "2026-12-02T17:45:05Z",
+          "inputID": "7025a29564cf718656955fb4b8822b0689dfcda4ac7ac0c6cf1d9501d968a5be",
+          "jobID": "wg15-controlled-normal-path",
+          "outcome": "unknown",
+          "resources": {
+            "cpuSeconds": 0.219559
+          },
+          "scopeDigest": "45e36007e6a9b9b989033aaf4c7d4861c69e1178e6910798ca16114d325817f4",
+          "startedAt": "2026-12-02T17:45:03Z",
+          "translation": "notApplicable"
+        }
+      ],
+      "observationDirectory": "/tmp/invar-wg15-normal-path/missing-1796233477504996000-observations"
+    },
+    {
+      "case": "stale",
+      "workspace": "/tmp/invar-wg15-normal-path/stale-1796233521980359000",
+      "workspaceID": "ae-4d3b1fc88ece687ac9725c5278c7c9936335a4bdcaef764f7f1ca51f4b308031",
+      "snapshotID": "C84E8834-5040-4E39-A98A-B870835FB4E3",
+      "planID": "efa66ab4917bd23d5ca8041aef5c1f7dd6037df78dd2838449b1475a3f6f341a",
+      "runID": "154B0951-45C5-4BBD-9ABF-B93F19B6C47A",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 2,
+        "id": "cf7fcb3dc37725ac0c1dc5fb5e2a91cf073413a403c2543b3d9056fcaa2663ef",
+        "payloadDigest": "779780cfc44b7d549f231249919403e82f466ede290f964a8cec94d08111bd2e",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "DA842884-2DA0-4045-AE7B-8049597A00F3",
+          "id": "f1da1c97627f1898a1a1b4b2736072c39ee8925ec5f0063a318a78fe4a5ec0be",
+          "inputID": "3b5a80d9a5ebe0d234cd42b8f43b2319928a7431329c3edc7dbf919c95d15e5c",
+          "sequence": 3,
+          "sha256": "f1da1c97627f1898a1a1b4b2736072c39ee8925ec5f0063a318a78fe4a5ec0be",
+          "workspaceID": "ae-4d3b1fc88ece687ac9725c5278c7c9936335a4bdcaef764f7f1ca51f4b308031"
+        }
+      },
+      "attempts": [
+        {
+          "adequacy": "unknown",
+          "applicability": "matchesInputs",
+          "artifactIDs": [
+            "383e53b51784ea3611acc19b5cbf6ba63747cac3ba30f969f78ad6be44a84558",
+            "b0f37f9bb1f9b6002c85d3b0cf99bdcd2c7b197aab2c68fd89c159f5fc55298f"
+          ],
+          "domain": "projectContract",
+          "evidenceID": "d41bb8fa683b2ee8a53557191742ef1960b4ac7bccc768900c0e993be5f8f033",
+          "execution": "completed",
+          "executionID": "ADC82AD6-DB5F-44A1-BC01-7FD17F345A62",
+          "finishedAt": "2026-12-02T17:45:53Z",
+          "inputID": "3b5a80d9a5ebe0d234cd42b8f43b2319928a7431329c3edc7dbf919c95d15e5c",
+          "jobID": "wg15-controlled-normal-path",
+          "outcome": "unknown",
+          "resources": {
+            "cpuSeconds": 0.216234
+          },
+          "scopeDigest": "869e377866405646d0b3b59904e04f7a6f62eb95a158952f8e13f1dbda766b4a",
+          "startedAt": "2026-12-02T17:45:52Z",
+          "translation": "notApplicable"
+        }
+      ],
+      "observationDirectory": "/tmp/invar-wg15-normal-path/stale-1796233521980359000-observations"
+    },
+    {
+      "case": "ownership",
+      "workspace": "/tmp/invar-wg15-normal-path/ownership-1796233558009976000",
+      "workspaceID": "ae-fb5b1b9068688e988e3a8347bde5ec4c44dc5a8810dbf1a513fbdce8ce5670e6",
+      "snapshotID": "54041F16-9FFB-4561-A0F0-2CBBD9A0CB27",
+      "planID": "683138831fe13f301939684ec8a14dbaf6f43734beaaa3bca948e79f1657ff9b",
+      "runID": "0E907E0B-5187-405D-834D-DAFDD74E052F",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 2,
+        "id": "36011122c54bfa24bcd89cc2e9f2671e64d8490f0e324e86e3d20bae9cc107ad",
+        "payloadDigest": "4246200a6c21c20597dbaaccc046dfd8e1a01f38db5b67a85e64b61e4a5f34cc",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "6537F47C-8EBF-4618-BAD3-F60A144F2737",
+          "id": "ff2e612bd7740c4d045b0d8bed697095ac7bf29058a5ec6a745814befb975a4b",
+          "inputID": "c2d06a24a1059a4c27cb132d6fbe8f36d71668a61464de4b95ba900043d6e41c",
+          "sequence": 3,
+          "sha256": "ff2e612bd7740c4d045b0d8bed697095ac7bf29058a5ec6a745814befb975a4b",
+          "workspaceID": "ae-fb5b1b9068688e988e3a8347bde5ec4c44dc5a8810dbf1a513fbdce8ce5670e6"
+        }
+      },
+      "attempts": [
+        {
+          "adequacy": "unknown",
+          "applicability": "matchesInputs",
+          "artifactIDs": [
+            "9b75cdac9be27a4a053ecd0802425ed4044a51d0131c06224329989a89070144",
+            "9c09944f64a9e66cdb6a2b44a90a7a07756951fc9df8b0d3be694239857ef5f1"
+          ],
+          "domain": "projectContract",
+          "evidenceID": "65c1e81d891a25db982226fc3da0992c846771b29cbcc257e71da52a47771999",
+          "execution": "completed",
+          "executionID": "64F8CEE9-ED42-4AA4-AC68-B4779C8D56A7",
+          "finishedAt": "2026-12-02T17:46:11Z",
+          "inputID": "c2d06a24a1059a4c27cb132d6fbe8f36d71668a61464de4b95ba900043d6e41c",
+          "jobID": "wg15-controlled-normal-path",
+          "outcome": "unknown",
+          "resources": {
+            "cpuSeconds": 0.19741599999999998
+          },
+          "scopeDigest": "3a5f09a3b804d76e9a609857ee5994593719ad76820f1a82ca18b57ba405c575",
+          "startedAt": "2026-12-02T17:46:10Z",
+          "translation": "notApplicable"
+        }
+      ],
+      "observationDirectory": "/tmp/invar-wg15-normal-path/ownership-1796233558009976000-observations"
+    },
+    {
+      "case": "generated",
+      "workspace": "/private/tmp/invar-wg15-checked-regression/generated-1796233626330316000",
+      "workspaceID": "ae-f98fffc3792304017c32f42c8d934f29f79dc7179cf75ae332fbe6e83fdfdfb6",
+      "snapshotID": "25823D4D-7D82-47C4-BF94-E4DF9727E1AD",
+      "planID": "0f2524953e6ee43a3f687e5ba8f91cd70d67b34362329ecaae3c103b1b858759",
+      "runID": "4E341E4D-E206-48D9-8FEE-0E410989058F",
+      "outcome": "rejected-unsealed-trace",
+      "publication": {
+        "completion": "partial",
+        "generation": 2,
+        "id": "06b6f44e206c22c0019b1554d99600c579e6797ae98f375fa2a874590aea0558",
+        "payloadDigest": "36a67955f0e7bb3759d3e5ec3a3c88c0103798a668b252f2701a124c716902b3",
+        "revision": 4,
+        "state": "delivered",
+        "view": {
+          "daemonEpoch": "F42A51FA-9080-4F8A-9FDC-D755A1669C58",
+          "id": "550f866bcb1463af77f5ff1391f536791e3bc7816292817e4e282a8b861df429",
+          "inputID": "2b36c45be383e9dc2305d580219cd7afb434793bcb299c34e5a920bac63610b2",
+          "sequence": 3,
+          "sha256": "550f866bcb1463af77f5ff1391f536791e3bc7816292817e4e282a8b861df429",
+          "workspaceID": "ae-f98fffc3792304017c32f42c8d934f29f79dc7179cf75ae332fbe6e83fdfdfb6"
+        }
+      },
+      "attempts": [
+        {
+          "adequacy": "unknown",
+          "applicability": "matchesInputs",
+          "artifactIDs": [],
+          "diagnosticCode": "INPUT_MISMATCH",
+          "domain": "projectContract",
+          "evidenceID": "847e95d1c5f775efea5d00ad2ace882551e9671c228cd9fad50fb0e31fb33b2a",
+          "execution": "toolError",
+          "executionID": "7CC9964C-B7FF-446F-833A-6B0823252F89",
+          "finishedAt": "2026-12-02T17:47:18Z",
+          "inputID": "2b36c45be383e9dc2305d580219cd7afb434793bcb299c34e5a920bac63610b2",
+          "jobID": "wg15-controlled-normal-path",
+          "outcome": "notEvaluated",
+          "resources": {},
+          "scopeDigest": "4b11cc18f825848e2d034580b095b7a5fdc346cf2b79af987b1369b48bb10e5d",
+          "startedAt": "2026-12-02T17:47:18Z",
+          "translation": "notApplicable"
+        }
+      ],
+      "observationDirectory": "/private/tmp/invar-wg15-checked-regression/generated-1796233626330316000-observations"
+    }
+  ],
+  "scope": "Actual CLI/daemon/capture/backend/native/publication and source component/code paths with controlled phase-shaped test records. Fixture formal claims do not prove this repository correct."
+}

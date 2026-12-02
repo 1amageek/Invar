@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "title": "WG15 scoped implementation model",
+  "inventory": {
+    "source": {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "9a482091d31bf20b83aeaa5b6bc2b846c9c8b7daf1603c0c8f83e3a8d562c8e5"
+    },
+    "sections": [
+      {
+        "heading": "### Architecture trace coverage",
+        "kind": "table"
+      }
+    ]
+  },
+  "productionInputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationBackends/Project/ProjectBackend.swift",
+      "sha256": "3ae884f44a304c40db15d5483ef030903d8028add9062f744585c9676faf99c0"
+    }
+  ],
+  "architectureInputs": [
+    {
+      "path": "ARCHITECTURE.dsl",
+      "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+    }
+  ],
+  "governingDocuments": [
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/OBLIGATIONS.md",
+      "sha256": "4e936d05dd5bffcdac1644a80ab5dc3bcdcd4c6ee770bc0afd31aff58edaa882"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "WG15",
+      "specification": {
+        "claims": [
+          "wg15-tlc",
+          "wg15-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [
+          "wg15-implementation-lean"
+        ]
+      },
+      "correspondence": {
+        "claims": [
+          "wg15-bounded-correspondence",
+          "wg15-broader-correspondence-gap"
+        ],
+        "reason": "The declared finite normalized projection is validated; broader WG15 source/model preservation remains unproved."
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/tlc-receipt.json",
+      "sha256": "a99beb15c623d1915256bccda818bcb9016bc09caad3d2c84b44b123f71a9e55"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/observations/lean-receipt.json",
+      "sha256": "20970bc757d36d4cd1f5c7d3e4a84efd3281c3c1a02e3dd317e6b20023cb8292"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/lean-current-receipt.json",
+      "sha256": "86f1044f8b1b4768d2781fe1685e80141761a7e868d526c7aaa4a1a162e0f78e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/differential-receipt.json",
+      "sha256": "3ab54c1e158bc41eb711457e6f60b289d01093699a724dc8b68809a125268eaf"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/observations/bounded-receipt.json",
+      "sha256": "ad595b7a1cea995d3d93203ecdee58b4bbc941473a9347fc3c0e5a5bac518723"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/requirements-review.json",
+      "sha256": "08fd8be17ed0f0bb1ffd6b85fb5644386591a7025dcaa04910d4ec8cb89987de"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureTrace/specification-review.json",
+      "sha256": "5d402c809648ef18555196929c471db6543c7893353315896f1b46044b28e835"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/implementation-review.json",
+      "sha256": "942fd2222e1cadd744287269611c841ef59f0a8df57db75584eaa664c5412359"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/correspondence-review.json",
+      "sha256": "35e3a24705bb4234186bc5d820296962a39219de27f2e45ff2ee4a14db3c5a6e"
+    }
+  ]
+}

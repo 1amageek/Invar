@@ -1,0 +1,9 @@
+'ImplementationTrace.unsealedTraceCannotContribute' does not depend on any axioms
+'ImplementationTrace.everyGoverningRequirementObserved' does not depend on any axioms
+'ImplementationTrace.everyIndexedSubjectCovered' does not depend on any axioms
+'ImplementationTrace.staleReviewCannotContribute' does not depend on any axioms
+'ImplementationTrace.mismatchedWorkspaceCannotContribute' does not depend on any axioms
+'ImplementationTrace.runtimeRequiresResolvedEntry' does not depend on any axioms
+'ImplementationTrace.dependencyCannotBecomeOwnership' does not depend on any axioms
+'ImplementationTrace.relationshipRequiresDirectionAndImplementation' does not depend on any axioms
+'ImplementationTrace.missingSubjectPreventsIntegration' does not depend on any axioms

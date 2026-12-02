@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 6144,
+  "kindCount": 3,
+  "booleanDimensions": [
+    "workspace",
+    "snapshot",
+    "owned",
+    "dependencies",
+    "typedOrDirected",
+    "nonemptyRequirements",
+    "scopedRequirements",
+    "boundLocation",
+    "positiveLine",
+    "subjectCoverage",
+    "requirementCoverage"
+  ],
+  "mismatchCount": 0,
+  "mismatchIndexes": [],
+  "passingCases": 3,
+  "compiler": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+  "compilerFrontendSHA256": "ffebe538a7cfc15bace5596208405a9e5e7a6920108a29867f5371fd175a8e7c",
+  "compilerVersion": "Apple Swift version 6.4.1 (swift-6.4.1-RELEASE)\nTarget: arm64-apple-macosx27.2.0",
+  "compileCommand": [
+    "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-whole-module-optimization",
+    "-parse-as-library",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/Canonical.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/InvarError.swift",
+    "/Users/1amageek/Desktop/Invar/Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+    "-o",
+    "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-bounded-checker-7enlmudf/native-check"
+  ],
+  "compileExitCode": 0,
+  "compileOwner": "reviewed preparation before Invar admission",
+  "nativeValidator": "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-bounded-checker-7enlmudf/native-check",
+  "nativeValidatorSHA256": "d4c12aabc0aabba00605187686ed45bba6c3e8c435c59bd33084d3791247e21b",
+  "modelCompileCommand": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "-o",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/3571BB69-FB24-450F-8C87-EE0FE4789472/native/tmpdir/invar-trace-differential-f9wca18n/ImplementationTrace.olean",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/3571BB69-FB24-450F-8C87-EE0FE4789472/native/workspace/Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean"
+  ],
+  "modelRunCommand": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "--run",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/3571BB69-FB24-450F-8C87-EE0FE4789472/native/workspace/Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+    "/Users/1amageek/Library/Application Support/Invar/ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547/runs/3571BB69-FB24-450F-8C87-EE0FE4789472/native/tmpdir/invar-trace-differential-f9wca18n/vectors.json"
+  ],
+  "modelRunExitCode": 0,
+  "modelEquivalenceTheorem": "FiniteEligibility.evaluatorMatchesModel",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "0040afe81c3c46f57e8448d5035276556396936979e06f90f93e29d14abb42ec"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+      "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/ImplementationTrace.lean",
+      "sha256": "507c732dfca0163a030a0da28bb6cd3c89354a8c0347d51fca16c0704dffd954"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/FiniteEligibility.lean",
+      "sha256": "17a9e6ad3782e817c0f4a554d7edbf3a779cbc47fd2b7e0b6a3d1215e87bb786"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/bounded-tools.json",
+      "sha256": "63177396d106a8d941fa7c645082f743c6a1e78e9a6d092c2c8e23f6fa6a698f"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/native-tool-provenance.json",
+      "sha256": "02ed7d1a8197b70680828b475cca38af861328db2ff623022af32a2b75a9713a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/prepare-native.py",
+      "sha256": "c555c6e528e0f3bed35e3130d674276366def83135713fb1d88592fe3c71e1c2"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/validate-bounded.py",
+      "sha256": "17eed1a1490bef5574609305f667e38c647ca59307a6e8b60c44681a1dc8a7c9"
+    }
+  ],
+  "scope": "All 6144 normalized one-subject vectors are evaluated by the actual Python guard, unmodified native predicate, and an executable Lean evaluator machine-proved equivalent to the source-derived model. Exact finite projection only.",
+  "limits": "Correspondence is established only for the declared 6144-vector projection: normalized well-formed single-subject records, trusted source/citation and sealed-reference preprocessing held valid, exact fixture bytes and independent boolean guard variations. Arbitrary JSON/string/list shapes, multi-review aggregation, parser/hash/line implementation, source capture and UI navigation remain outside this claim."
+}

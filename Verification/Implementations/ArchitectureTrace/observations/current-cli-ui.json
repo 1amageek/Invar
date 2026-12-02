@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "summaryPath": "/tmp/invar-wg15-bound-cases/valid-summary.json",
+      "summarySHA256": "27e595a2842a72c197295173b838bff47c69e67bcbe0446c39417912b43dcd2b",
+      "case": "valid",
+      "workspace": "/private/tmp/invar-wg15-bound-cases/valid-1796234085110047000",
+      "planID": "b72f921fc0ec641bbc91a5cb1546b634df9144382ce1788b9ed21695fb1ab959",
+      "runID": "793D353D-0F4E-4F90-BBE9-FDEFA5F16E54",
+      "outcome": "passed",
+      "publication": {
+        "completion": "complete",
+        "generation": 1,
+        "id": "c7548540ef0e85e40451f6583589a4dd9a0341155eaf098fed53b0da9bf349af",
+        "payloadDigest": "c0ede4a0a0e70781ca0e4837ba051707dfe005a1ebb908d3151f79e657bb230f",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "DED4D4D5-D8E2-4A6A-86AF-FD550C64858A",
+          "id": "89190b0f8ccb7baac7e92c14dacf087d4fb9ef274c148ad8a8a1168a35f26ba4",
+          "inputID": "ac7bedf3f7fcba95e80d7d44fe671e8c0882609d8845f0ddf80c3d44637e6b0a",
+          "sequence": 3,
+          "sha256": "89190b0f8ccb7baac7e92c14dacf087d4fb9ef274c148ad8a8a1168a35f26ba4",
+          "workspaceID": "ae-52f9655bfb5942d27d4be15a28cf1d18918eabcd16892207342b1680ebfa673d"
+        }
+      }
+    },
+    {
+      "summaryPath": "/tmp/invar-wg15-final-cases/generated-summary.json",
+      "summarySHA256": "38eb63beaaf2e30baf89d435bbb5aeaf71d7215b1f743ab84f96f40143d58479",
+      "case": "generated",
+      "workspace": "/private/tmp/invar-wg15-final-cases/generated-1796234336067815000",
+      "planID": "d314f03cb11eaffebad0861974458f3a7ea87ad29636ada0e33faf76655fb2b0",
+      "runID": "3C366E29-AC3B-4D03-A438-065A26A2E2C3",
+      "outcome": "rejected-unsealed-trace",
+      "publication": {
+        "completion": "partial",
+        "generation": 1,
+        "id": "64adf38992a42109f2ffff1323c0fdb153699d4730f17dbac2072ec855b2b372",
+        "payloadDigest": "c37be2e4c05b67e143c701808826c57e8537b448fd26702f603a6e1239298840",
+        "revision": 4,
+        "state": "delivered",
+        "view": {
+          "daemonEpoch": "7BAC9F30-32EE-48A3-A14E-915F88D3142F",
+          "id": "ff6c76e4dc637a562f685b18315accb90d51ec3ce9758fec957d76f67eebe2fc",
+          "inputID": "8020158c0c126c84a756828d220218e07b9fc35d373b40edf65d81dc8e1033a6",
+          "sequence": 3,
+          "sha256": "ff6c76e4dc637a562f685b18315accb90d51ec3ce9758fec957d76f67eebe2fc",
+          "workspaceID": "ae-2570f9eea6adc0a1041ea2172c54af6a3eedc08774f6165f526c3b7160685129"
+        }
+      }
+    },
+    {
+      "summaryPath": "/tmp/invar-wg15-final-cases/missing-summary.json",
+      "summarySHA256": "1ac925c0566704719e22a738125a02d073c90bcd292ff371f32bc93b9eca27ff",
+      "case": "missing",
+      "workspace": "/private/tmp/invar-wg15-final-cases/missing-1796234194769226000",
+      "planID": "5306dfb5d96c0ff63a92e64762b13850ec79a75e030bf259ec04df7aade185de",
+      "runID": "B5D097F6-7A78-4EEC-92A2-294C4039D500",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 1,
+        "id": "2ebf5ff5bddef22cc3153554fe388a0addb98e71218c371d8fe8486056b7b11e",
+        "payloadDigest": "ac69829e9a81b0e178a6cad2393d0102b5979051b382a22a50ddc59af928c4a8",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "6231A9B3-E5C7-4143-B93D-2679A057550C",
+          "id": "874659f500cf2c88fdacc69cb27a12216dd9e4e9b5d04e26c4e5c7643334c1c3",
+          "inputID": "37a5de52ca691ef19e15f2dfe51d08679869f3808351b8d60b0810638f06a969",
+          "sequence": 3,
+          "sha256": "874659f500cf2c88fdacc69cb27a12216dd9e4e9b5d04e26c4e5c7643334c1c3",
+          "workspaceID": "ae-3ce51a24637b24a7fab3b2957ecb4dd9d0e26e478e06dd4dfa71d489049439d2"
+        }
+      }
+    },
+    {
+      "summaryPath": "/tmp/invar-wg15-final-cases/ownership-summary.json",
+      "summarySHA256": "1bac841438753b75d4d99bf18ba513015f6010a5c835e6363b8a78db05424cfd",
+      "case": "ownership",
+      "workspace": "/private/tmp/invar-wg15-final-cases/ownership-1796234290509346000",
+      "planID": "4ec67175a23cfeeebdfef6661ee8d90d764250d69696e71af550638d6cb017ca",
+      "runID": "F4774FF9-3DF8-4455-96B0-5C8361BEDC45",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 1,
+        "id": "ab4200601d383e8a6b0b8bdeba93e17af209a523d43258959a5d6e95fc86e27d",
+        "payloadDigest": "ce355350e868529a7889437c7b7eb6b20ed89d9f2e8c563caeb153cd8746e98d",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "CFF3FBA1-F182-4D33-87A8-3383E873F5BC",
+          "id": "66bbae22fa7aaf018fbc72e0edf4fef4433cc05988eedcf09f174dc189bba6c6",
+          "inputID": "6986970229ad69465f94e9b1779962750cf08bf4e9cd4c5a90bbe358100f840e",
+          "sequence": 3,
+          "sha256": "66bbae22fa7aaf018fbc72e0edf4fef4433cc05988eedcf09f174dc189bba6c6",
+          "workspaceID": "ae-fdc7056ee8cd643f9bcff6c99ace195b0f24da452c9a45cbc3729df98fa0db08"
+        }
+      }
+    },
+    {
+      "summaryPath": "/tmp/invar-wg15-final-cases/stale-summary.json",
+      "summarySHA256": "d4882dd7bafac6251f108af177eebc49663ad9cef959f981a0efded14bf157b5",
+      "case": "stale",
+      "workspace": "/private/tmp/invar-wg15-final-cases/stale-1796234234310529000",
+      "planID": "c2118e1c0da9daa5123509f63a8847466d05f6496726fd76a1b28c663cbe02a3",
+      "runID": "18BB99C2-2BDA-4D09-9E5C-191CD9B2214A",
+      "outcome": "incomplete",
+      "publication": {
+        "completion": "complete",
+        "generation": 1,
+        "id": "330a609525ea32c0934d8ce3142de7660a6f372aa3c8c6ca10511d3402545e30",
+        "payloadDigest": "51ac7437dd4012e2d9b43fbcd5fcca5fcf0c390c51069a6ba2b2dcbb74372dbe",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "F2C3280E-73B3-48D4-B423-C8528A937C18",
+          "id": "e084765bb8936366c762aeeb42b7a2b4b64372da14c8cc038f1ff2dcc4652da2",
+          "inputID": "a27dd1e72da485ea35c5d373609fbfc5d78896d010218e9dd299f19bef60c242",
+          "sequence": 3,
+          "sha256": "e084765bb8936366c762aeeb42b7a2b4b64372da14c8cc038f1ff2dcc4652da2",
+          "workspaceID": "ae-5b932ba3ef71b692a105721b41318c663b4c43b4a1f7d803da22796dc86da531"
+        }
+      }
+    },
+    {
+      "summaryPath": "/tmp/invar-wg15-final-cases/valid-summary.json",
+      "summarySHA256": "f8e7b08ffb6ce2ea5c7cc94f34a88bfe6e6798ab54f3c26d3415a42889dbe90b",
+      "case": "valid",
+      "workspace": "/private/tmp/invar-wg15-final-cases/valid-1796234182491645000",
+      "planID": "fefc43d743cc21401a0df290b28243479c271c253a3b680a476e570d3206b09b",
+      "runID": "A8614C73-65AF-43F0-897B-A0FB46F67404",
+      "outcome": "passed",
+      "publication": {
+        "completion": "complete",
+        "generation": 1,
+        "id": "400a716bbb6ace9a6a65b8327db971b288af1a88f63fa2fc243f01c3e658d741",
+        "payloadDigest": "07c5bd549790e2972428480172fb2fed8485f8873b44625d7e79cf251cc3d8b2",
+        "revision": 4,
+        "state": "committed",
+        "view": {
+          "daemonEpoch": "FF92D850-09C8-4378-8FCA-5599FD5C4B52",
+          "id": "21dc8a060402efc3fe55131df55fe4da01e035bdcd074550ef5be660e87f39fb",
+          "inputID": "84aa4cee74f59388f624acba42339b22a950699b2e4583324d2df2d928225942",
+          "sequence": 3,
+          "sha256": "21dc8a060402efc3fe55131df55fe4da01e035bdcd074550ef5be660e87f39fb",
+          "workspaceID": "ae-a9a8813fc68cccdf48885cdc176dd6eeee4010e4957461fecfb4ef717f5f9e2d"
+        }
+      }
+    }
+  ],
+  "browserObservation": {
+    "reviewer": "parent workflow agent",
+    "client": "Actual Chromium with official pinned0.1.7 source host pairing",
+    "path": "Fixture -> verified original report -> Worker -> Runner.swift at the same snapshot; reopened from Fixture Verification reports",
+    "runID": "793D353D-0F4E-4F90-BBE9-FDEFA5F16E54"
+  },
+  "scope": "Separate actual CLI/UI integration evidence, not part of the bounded semantic translation claim."
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "preparedNativePredicate",
+  "command": [
+    "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-whole-module-optimization",
+    "-parse-as-library",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/Canonical.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/InvarError.swift",
+    "/Users/1amageek/Desktop/Invar/Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+    "-o",
+    "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-bounded-checker-7enlmudf/native-check"
+  ],
+  "exitCode": 0,
+  "compiler": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+  "compilerSHA256": "146ec69292cf88255896ef605b11e6ef73742fd21481902d8862dde3ea158cd9",
+  "compilerFrontend": "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swift-frontend",
+  "compilerFrontendSHA256": "ffebe538a7cfc15bace5596208405a9e5e7a6920108a29867f5371fd175a8e7c",
+  "compilerVersion": "Apple Swift version 6.4.1 (swift-6.4.1-RELEASE)\nTarget: arm64-apple-macosx27.2.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "inputs": [
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "7746215676e7d7e4df3d66309cb5efbc30acd74a9cb007979a7202ddada9d3f6"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "42990b73b43a23d620b7aadfb93a1979ea74b88620216766aa7843f513955fef"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureTrace/DifferentialMain.swift",
+      "sha256": "3e14d4f06bc574bf9f72968f3fe4b8bcd7005ace0273ec1bcac2f4db1cded420"
+    }
+  ],
+  "binary": "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-bounded-checker-7enlmudf/native-check",
+  "binarySHA256": "d4c12aabc0aabba00605187686ed45bba6c3e8c435c59bd33084d3791247e21b",
+  "scope": "Unmodified production architecture predicate and its original supporting helpers, linked with the finite-vector entry point; prepared before Invar admission."
+}
