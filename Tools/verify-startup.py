@@ -22,6 +22,7 @@ from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--binary', type=Path, default=Path(__file__).resolve().parents[1] / '.build/debug/invar')
+parser.add_argument('--chromium', type=Path, help='Exercise C4 icon roles in a real browser')
 args = parser.parse_args()
 binary = str(args.binary.resolve())
 resources = Path(binary).parent / 'Invar_invar.bundle'
@@ -171,7 +172,8 @@ def verify_browser(nested, state, workspace_id):
         assert parts.hostname == '127.0.0.1'
         origin = f'{parts.scheme}://{parts.netloc}'
         endpoint = origin + '/api?method=workspace.status'
-        opener = build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        cookies = http.cookiejar.CookieJar()
+        opener = build_opener(HTTPCookieProcessor(cookies))
         with opener.open(origin + '/', timeout=5) as response:
             assert b'Architecture Explorer' in response.read()
         with opener.open(origin + '/assets/explorer.js', timeout=5) as response:
@@ -197,6 +199,13 @@ def verify_browser(nested, state, workspace_id):
         invar_status = invoke([binary, 'status', *state], nested)
         assert invar_status['workspaceID'] == workspace_id
         assert invar_status['protocolVersion'] == 3 and 'policyRevision' not in invar_status
+        if args.chromium:
+            session, = (cookie for cookie in cookies if cookie.name.startswith('architecture-session-'))
+            credential = json.dumps({'name': session.name, 'value': session.value, 'path': session.path})
+            with tempfile.TemporaryDirectory(prefix='invar-chromium-') as profile:
+                subprocess.run(['node', str(Path(__file__).with_name('verify-map-roles.mjs')),
+                                 str(args.chromium), origin, profile], input=credential, text=True,
+                               check=True, timeout=35)
         return invar_status['epoch']
     finally:
         process.terminate()
@@ -215,6 +224,9 @@ with tempfile.TemporaryDirectory(prefix='invar-startup-') as temporary:
     nested.mkdir(parents=True)
     subprocess.run(['/usr/bin/git', 'init', '--quiet', str(workspace)], check=True, timeout=8)
     (nested / 'Fixture.swift').write_text('public func answer() -> Int { 42 }\n')
+    if args.chromium:
+        shutil.copyfile(Path(__file__).with_name('Fixtures') / 'map-roles' / 'ARCHITECTURE.dsl',
+                        workspace / 'ARCHITECTURE.dsl')
     workspace_skill = workspace / 'skills/workspace-only/SKILL.md'
     workspace_skill.parent.mkdir(parents=True)
     workspace_skill.write_text('---\nname: workspace-only\ndescription: Must stay in this workspace.\n---\n')
