@@ -70,12 +70,15 @@ import VerificationStore
         if sourceFree {
             if !writeArchitectureDuringExecution { files["ARCHITECTURE.dsl"] = Data("workspace {\nmodel {\nfixture = softwareSystem \"Fixture\"\n}\n}\n".utf8) }
         } else { files["Code.swift"] = Data("func add() -> Int { 1 + 1 }\n".utf8) }
-        if shell { files["check.sh"] = Data("exec /usr/bin/python3 check.py\n".utf8) }
+        let python = ProcessInfo.processInfo.environment["INVAR_TEST_REPORT_PYTHON"] ?? "/usr/bin/python3"
+        if shell {
+            let quotedPython = "'" + python.replacingOccurrences(of: "'", with: "'\\''") + "'"
+            files["check.sh"] = Data("exec \(quotedPython) check.py\n".utf8)
+        }
         for (path,bytes) in files { try bytes.write(to: input.appendingPathComponent(path)) }
         let entries = files.map { InputEntry(path: $0.key,digest: Canonical.digest($0.value),byteCount: $0.value.count) }.sorted { $0.path < $1.path }
         let budget = RunBudget(memoryMiB: 1024,timeoutSeconds: delay ? 0.2 : 15,runTimeoutSeconds: 30,maximumCPUSeconds: 15)
         let validBudget = RunBudget(memoryMiB: 1024,timeoutSeconds: 15,runTimeoutSeconds: 30,maximumCPUSeconds: 15)
-        let python = "/usr/bin/python3"
         var tools = [python:Canonical.digest(try Data(contentsOf: URL(fileURLWithPath: python))),builder.path:Canonical.digest(try Data(contentsOf: builder))]
         if shell { tools["/bin/bash"] = Canonical.digest(try Data(contentsOf: URL(fileURLWithPath: "/bin/bash"))) }
         let command = shell ? ["/bin/bash","check.sh"] : [python,"check.py"]
@@ -108,7 +111,17 @@ import VerificationStore
     }
     @Test func realWorkflowRetainsIncompleteReportAndDoesNotUseLiveSources() async throws {
         let (root,context) = try fixture(); defer { do { try FileManager.default.removeItem(at: root) } catch { Issue.record(error) } }
-        let evidence = try await ProjectBackend().execute(context)
+        let evidence: VerificationEvidence
+        do {
+            evidence = try await ProjectBackend().execute(context)
+        } catch {
+            let log = context.outputRoot.appendingPathComponent("native/workflow.stderr")
+            if FileManager.default.fileExists(atPath: log.path) {
+                let diagnostic = try String(contentsOf: log, encoding: .utf8)
+                if !diagnostic.isEmpty { Issue.record(Comment(rawValue: diagnostic)) }
+            }
+            throw error
+        }
         #expect(evidence.execution == "completed" && evidence.outcome == "unknown" && evidence.domain == "projectContract")
         #expect(evidence.artifacts.count == 2 && Set(evidence.artifacts.map(\.profile)) == ["project-report/1","project-evidence/1"])
         try PlanValidation.evidence(evidence,job: context.job)

@@ -49,7 +49,9 @@ jobs:
           python3 Tools/component-stitch.test.py
           python3 Tools/project-report.test.py
       - name: Run Swift tests
-        run: swift test --configuration release --jobs 2 --force-resolved-versions
+        run: |
+          export INVAR_TEST_REPORT_PYTHON="$(python3 -c 'import sys; print(sys.executable)')"
+          swift test --configuration release --jobs 2 --force-resolved-versions
       - name: Verify the packaged CLI, MCP, and Explorer
         run: |
           swift build --configuration release --jobs 2 --force-resolved-versions --product invar
