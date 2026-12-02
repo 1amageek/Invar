@@ -18,6 +18,8 @@ Validated input -> Commands -> immutable result or typed failure
 ```
 
 ## Contracts and Invariants
+
+A subject-scoped CLI run carries the entity and snapshot together through the same verification operation as MCP. Admission checks both against the sealed plan. The caller selects workspace scope by omitting both options. Reading or reopening a publication retains its original binding.
 Implemented SDK revision. Commands use VerificationClient only for live workspace operations. Move source/config capture, tool inventory, plan building, Store writes and current assessment into daemon owners. Provide daemon start/serve/status/stop, change lifecycle, durable watch registration, run/replay/status and bounded evidence queries through the same typed operations. Offline export reading is explicitly offline; it is not a direct live-DB fallback.
 
 Preserve exact input identity, separate execution/property/domain/translation/applicability, and propagate typed failures. Public API is protocol-based; concrete state does not escape its owner.

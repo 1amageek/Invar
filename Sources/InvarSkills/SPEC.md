@@ -46,6 +46,12 @@ The verification daemon serves the local OS user through private Unix sockets. R
 | WG13 | When a reviewed project-local STITCH++ harness is applicable, invar runs its bounded component check after the affected changes are ready. Run on an isolated copy with a local Docker runtime. Retain the command, tool and image identity, execution counters and required Endpoint reachability. Findings or unavailable evidence keep the applicable review open. |
 | WG14 | Agent preparation calls the installed Invar setup entry point for the applicable verification tools and resolves the returned absolute paths before planning. Preserve explicitly pinned project versions and report unavailable prerequisites. Tool preparation and user previews can advance independently of check execution. |
 
+### Architecture trace coverage
+
+| ID | Requirement |
+|---|---|
+| WG15 | Integration verifies the architecture against the implementation in the reviewed workspace and snapshot. Every declared system, actor, runtime, resource and directed relationship in scope has a reviewed path to its implementation or an evidenced boundary. Owned structure is distinct from outgoing dependencies. An implemented runtime resolves its typed entry to a unique indexed source and exposes its internal structure on selection. Missing, ambiguous, stale or misclassified evidence keeps integration incomplete. A source-free project can verify a planned specification before these implementation obligations become due. |
+
 ### Requirements intent and user acceptance
 
 | ID | Requirement | Acceptance condition |

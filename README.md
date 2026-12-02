@@ -72,6 +72,8 @@ Review each gate before proceeding. Run Specification Verification on requiremen
 3. On the original snapshot, open the report from the subject's **Verification reports** or **Published evidence**. If the report is missing from the subject's list, find the matching Invar publication under **More actions**, then **Extensions**. Choose **Open in Canvas**, return to the subject, and reopen the report from its list. [Explorer completion and recovery](Sources/InvarSkills/skills/invar/references/explorer-completion.md)
 4. Check the requirement results and the five gates. A completed run can publish an `incomplete` verdict. Follow the report's earliest unmet gate to see which evidence or review is still needed.
 
+Select a Map object to inspect its **Owned elements** and **Outgoing dependencies**. Open an owned declaration to inspect the indexed source. During integration, the agent records those observations against the same workspace, snapshot and requirements. Missing entries and stale or incomplete traces leave integration open. [Architecture trace contract](Sources/InvarSkills/skills/invar/references/project-verification.md#architecture-trace-coverage)
+
 ## Generate the Map
 
 Run `invar map` with the CLI on your `PATH`. Supply workspace-relative paths and repeat `--package` for each additional package. [Map generator design](Sources/InvarMap/DESIGN.md)

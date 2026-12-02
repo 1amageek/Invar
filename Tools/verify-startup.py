@@ -238,6 +238,8 @@ with tempfile.TemporaryDirectory(prefix='invar-startup-') as temporary:
     assert invoke([*setup, '--tools', 'formal', '--stitch-language', 'swift'], nested, 2)['code'] == 'INVALID_ARGUMENT'
     assert not setup_root.exists()
     assert invoke([binary, 'status', *state], root, 2)['code'] == 'WORKSPACE_REQUIRED'
+    for option in ['--snapshot-id', '--entity-id']:
+        assert invoke([binary, 'run', '--plan', 'fixture', option, 'incomplete', *state], nested, 2)['code'] == 'INVALID_ARGUMENT'
     assert invoke([binary, 'daemon', 'approve', *state], nested, 2)['code'] == 'INVALID_ARGUMENT'
     assert invoke([*mcp, '--client-profile', 'legacy'], nested, 2)['code'] == 'INVALID_ARGUMENT'
     incomplete_install = root / 'invar-without-bundle'
@@ -273,8 +275,8 @@ with tempfile.TemporaryDirectory(prefix='invar-startup-') as temporary:
         assert modern['workspaceID'] == cold['workspaceID'] and modern['epoch'] == cold['epoch']
         browser_epoch = verify_browser(nested, state, identity['workspaceID'])
         deadline = time.monotonic() + 8
-        while invoke([binary, 'status', *state], nested)['state'] != 'ready':
-            assert time.monotonic() < deadline, 'The bundled Provider did not register'
+        while (provider_status := invoke([binary, 'status', *state], nested))['state'] != 'ready':
+            assert time.monotonic() < deadline, ('The bundled Provider did not register', provider_status)
             time.sleep(0.05)
         assert legacy_resume.read_bytes() != legacy_record
         assert invoke([binary, 'status', *state], nested)['epoch'] == browser_epoch == cold['epoch']

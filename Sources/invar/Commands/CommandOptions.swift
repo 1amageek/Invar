@@ -9,7 +9,7 @@ struct CommandOptions: Sendable {
         let commands: Set<String> = ["capabilities","change-open","change-seal","change","change-revision","plan","plan-info","run","ci","report","replay","operation","receipt","cancel","watch","watch-stop","watch-status","watches","current","source-status","view","evidence","publication","provider-action","mcp"]
         guard let command = arguments.first, commands.contains(command) else { throw InvarError("INVALID_ARGUMENT","Unknown daemon SDK command",exitCode: 2) }
         self.command = command
-        let allowed: Set<String> = ["workspace","state","contracts","plan","run","change","change-revision","operation-id","action-id","envelope-id","watch-id","view-id","evidence-id","key","wait","out","workers","memory-mib","timeout","run-timeout","processes","cpu-seconds","scratch-mib"]
+        let allowed: Set<String> = ["workspace","state","contracts","plan","run","snapshot-id","entity-id","change","change-revision","operation-id","action-id","envelope-id","watch-id","view-id","evidence-id","key","wait","out","workers","memory-mib","timeout","run-timeout","processes","cpu-seconds","scratch-mib"]
         var values: [String:String] = [:], index = 1
         while index < arguments.count {
             let argument = arguments[index], key = String(argument.dropFirst(2))
@@ -17,6 +17,11 @@ struct CommandOptions: Sendable {
             values[key] = arguments[index+1]; index += 2
         }
         if let wait = values["wait"], !["true","false"].contains(wait) { throw InvarError("INVALID_ARGUMENT","--wait expects true or false",exitCode: 2) }
+        if values["snapshot-id"] != nil || values["entity-id"] != nil {
+            guard command == "run", values["snapshot-id"] != nil, values["entity-id"] != nil else {
+                throw InvarError("INVALID_ARGUMENT", "Use --snapshot-id and --entity-id together with run", exitCode: 2)
+            }
+        }
         self.values = values
         if command == "capabilities", values["workspace"] == nil {
             workspace = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)

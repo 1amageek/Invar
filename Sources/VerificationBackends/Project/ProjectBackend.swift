@@ -43,6 +43,15 @@ public struct ProjectBackend: VerificationBackend {
             let directory = work.appendingPathComponent(key.lowercased())
             try manager.createDirectory(at: directory,withIntermediateDirectories: true,attributes: [.posixPermissions:0o700]); environment[key] = directory.path
         }
+        let inventory = try FixedInputReader.inventory(context)
+        let subjects = try inventory.originalRecords["architectureSubjects", default: []].map {
+            try JSONDecoder().decode(JSONValue.self, from: $0)
+        }
+        let architectureIndex = JSONValue.object(["workspaceID": .string(inventory.workspaceID),
+            "snapshotID": .string(inventory.snapshotID), "subjects": .array(subjects)])
+        let indexPath = work.appendingPathComponent("architecture-index.json")
+        try CanonicalJSON.encode(architectureIndex).write(to: indexPath, options: .withoutOverwriting)
+        environment["INVAR_ARCHITECTURE_INDEX"] = indexPath.path
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         let journal = try ToolLaunchJournal(directory: context.outputRoot.appendingPathComponent("native-processes"),artifactRoot: work)
         var consumedCPU = 0.0
@@ -89,6 +98,29 @@ public struct ProjectBackend: VerificationBackend {
         for reference in verificationReport["architectureInputs"].array {
             guard let path = reference["path"].string, let digest = reference["sha256"].string, capturedDigests[path] == digest else {
                 throw InvarError("INPUT_MISMATCH", "Architecture declarations must belong to the captured workspace")
+            }
+        }
+        let reportedIndex = verificationReport["architectureIndex"]
+        guard reportedIndex == architectureIndex || (reportedIndex == .null && outcome != "passed") else {
+            throw InvarError("INPUT_MISMATCH", "Project architecture inventory differs from the pinned Explorer capture")
+        }
+        for review in verificationReport["workflow"]["reviews"].array where !review["validatedSubjectIDs"].array.isEmpty {
+            let reference = review["architectureTraceReference"]
+            guard let path = reference["path"].string, let digest = reference["sha256"].string,
+                  capturedDigests[path] == digest else {
+                throw InvarError("INPUT_MISMATCH", "Architecture observations must be captured before project execution")
+            }
+            let data = try FixedInputReader.read(context.inputRoot.appendingPathComponent(path), maximum: 5 * 1024 * 1024)
+            let observation = try JSONDecoder().decode(JSONValue.self, from: data)
+            guard observation == review["architectureTrace"] else {
+                throw InvarError("INPUT_MISMATCH", "Reviewed architecture observations differ from the sealed record")
+            }
+            for row in observation["observations"].array {
+                let location = row["location"]
+                guard let source = location["path"].string, let digest = location["sha256"].string,
+                      capturedDigests[source] == digest else {
+                    throw InvarError("INPUT_MISMATCH", "Observed architecture location is outside the captured inputs")
+                }
             }
         }
         let acceptanceReference = verificationReport["userAcceptance"]["reference"]

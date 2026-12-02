@@ -42,3 +42,5 @@ Replay compares two retained runs of the same sealed plan. A previous violation 
 Native replay requires an opaque backend reproductionKey. A changed counterexample input/classification is not a reproduced original violation. Missing historical keys yield inconclusive; a new completed non-violation leaves the previous violation unreproduced. Structural replay additionally preserves exact witness fact IDs.
 
 [SDK transition](../../../Documentation/SDK-TRANSITION.md) owns current implementation facts, exact removal order and acceptance gates.
+
+Architecture trace coverage is an integration prerequisite. The native assessment reconciles subject coverage and reviewed bindings; the execution boundary compares the inventory to the independently captured projection. Specification verification can proceed without production architecture observations.

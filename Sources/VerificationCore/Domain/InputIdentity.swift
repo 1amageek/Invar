@@ -11,10 +11,11 @@ public enum InputIdentity {
             let entities: [EntityRecord]
             let facts: [FactRecord]
             let coverage: [String]
+            let architecture: [String]?
             let evidence: [String]
         }
         return try Canonical.identity(Identity(workspaceID: inventory.workspaceID, contextDigest: inventory.contextDigest,
-            metadata: inventory.metadata, inputs: inventory.inputs.sorted { $0.path < $1.path }, entities: inventory.entities.sorted { $0.id < $1.id }, facts: inventory.facts.sorted { $0.id < $1.id }, coverage: try inventory.coverage.map(Canonical.identity).sorted(), evidence: inventory.originalRecords["evidence", default: []].map(Canonical.digest).sorted()))
+            metadata: inventory.metadata, inputs: inventory.inputs.sorted { $0.path < $1.path }, entities: inventory.entities.sorted { $0.id < $1.id }, facts: inventory.facts.sorted { $0.id < $1.id }, coverage: try inventory.coverage.map(Canonical.identity).sorted(), architecture: inventory.originalRecords["architectureSubjects"]?.map(Canonical.digest).sorted(), evidence: inventory.originalRecords["evidence", default: []].map(Canonical.digest).sorted()))
     }
     public static func graphDigest(_ inventory: ScopeInventory) throws -> String {
         struct Graph: Encodable {
@@ -23,10 +24,11 @@ public enum InputIdentity {
             let entities: [EntityRecord]
             let facts: [FactRecord]
             let coverage: [String]
+            let architecture: [String]?
             let evidence: [String]
         }
         let coverage = try inventory.coverage.map(Canonical.identity).sorted()
-        let value = Graph(workspaceID: inventory.workspaceID,contextDigest: inventory.contextDigest,entities: inventory.entities.sorted { $0.id < $1.id },facts: inventory.facts.sorted { $0.id < $1.id },coverage: coverage,evidence: inventory.originalRecords["evidence",default: []].map(Canonical.digest).sorted())
+        let value = Graph(workspaceID: inventory.workspaceID,contextDigest: inventory.contextDigest,entities: inventory.entities.sorted { $0.id < $1.id },facts: inventory.facts.sorted { $0.id < $1.id },coverage: coverage,architecture: inventory.originalRecords["architectureSubjects"]?.map(Canonical.digest).sorted(), evidence: inventory.originalRecords["evidence",default: []].map(Canonical.digest).sorted())
         return try Canonical.identity(value)
     }
 }

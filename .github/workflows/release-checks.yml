@@ -90,6 +90,7 @@ jobs:
           binary=".build/$SWIFT_CONFIGURATION/invar"
           "$binary" --version
           python3 Tools/verify-startup.py --binary "$binary" --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          python3 Tools/verify-architecture-trace.py --binary "$binary" --case valid --case missing --case generated
       - name: Check release inputs
         if: ${{ inputs.version != '' && github.event_name == 'workflow_dispatch' }}
         env:

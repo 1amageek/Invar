@@ -107,6 +107,7 @@ import VerificationStore
         let forged = JobDescriptor(planID: plan.id,input: plan.body.input,job: plan.body.jobs[0],executorIdentity: plan.body.executorIdentity,budget: expandedBudget)
         #expect(throws: InvarError.self) { try PlanValidation.descriptor(forged) }
         let descriptor = ExecutionBinding.descriptor(plan: plan,job: plan.body.jobs[0])
+        try JSONEncoder().encode(inventory).write(to: root.appendingPathComponent("inventory.json"))
         let context = BackendContext(descriptor: descriptor,descriptorID: try descriptor.identity(),inputRoot: input,outputRoot: output,timeoutSeconds: budget.timeoutSeconds,ownerPID: ProcessInfo.processInfo.processIdentifier)
         return (root,context)
     }

@@ -41,9 +41,39 @@ public struct ExplorerProjectReader: Sendable {
         }
         guard files.count == lease.fileCount, total == lease.totalBytes else { throw InvarError("INCOMPLETE_INPUT","Project capture omitted manifest inputs") }
         let subject = EntityRecord(id: entity.id,kind: entity.kind,language: entity.language,name: entity.name,path: entity.anchor?.path,sourceDigest: entity.anchor?.digest,startByte: entity.anchor?.startByte,endByte: entity.anchor?.endByte)
-        let originals = ["inputManifest":[try CanonicalJSON.encode(manifest)],"entities":[try CanonicalJSON.encode(entity)]]
+        var originals = ["inputManifest":[try CanonicalJSON.encode(manifest)],"entities":[try CanonicalJSON.encode(entity)]]
+        if manifest.files["ARCHITECTURE.dsl"] != nil {
+            originals["architectureSubjects"] = try await architectureSubjects(lease)
+        }
         let coverage = CoverageRecord(producer: "invar.project-inputs",scope: ".",freshness: "current",completeness: "partial",exclusions: ["Structural graph is not scanned; complete original file inputs and one subject are captured."])
         let inventory = ScopeInventory(workspaceID: lease.workspaceID,snapshotID: lease.snapshotID,contextDigest: lease.contextDigest,metadata: lease.metadata,entities: [subject],facts: [],coverage: [coverage],inputs: entries,originalRecords: originals)
         return CapturedWorkspace(inventory: inventory,files: files)
     }
+    private func architectureSubjects(_ lease: InputLease) async throws -> [Data] {
+        var cursor: String?, seen = Set<String>(), records: [Data] = [], bytes = 0
+        var count: Int?
+        repeat {
+            try Task.checkCancellation()
+            let page = try await client.scanSnapshot(snapshotID: lease.snapshotID, leaseID: lease.id,
+                collection: "architectureSubjects", cursor: cursor, limit: 500)
+            guard page.workspaceID == lease.workspaceID, page.snapshotID == lease.snapshotID,
+                  page.collection == "architectureSubjects", count == nil || count == page.total else {
+                throw InvarError("INPUT_MISMATCH", "Architecture subject page differs from the pinned lease")
+            }
+            count = page.total
+            for value in page.records {
+                let data = try CanonicalJSON.encode(value)
+                bytes += data.count
+                guard records.count < 4096, bytes <= 4 * 1024 * 1024 else {
+                    throw InvarError("RESOURCE_LIMIT", "Architecture subject inventory exceeds capture limits", exitCode: 6)
+                }
+                records.append(data)
+            }
+            cursor = page.nextCursor
+            if let cursor, !seen.insert(cursor).inserted { throw InvarError("INVALID_GRAPH", "Repeated architecture subject cursor") }
+        } while cursor != nil
+        guard records.count == count else { throw InvarError("INCOMPLETE_INPUT", "Missing architecture subject records") }
+        return records
+    }
+
 }

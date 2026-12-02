@@ -92,7 +92,23 @@ try {
     rendered.add(roles[name].faces);
   }
   assert.equal(rendered.size, Object.keys(expected).length);
-  console.log('Verified six distinct role icons and Navigator labels in the bundled Explorer');
+  async function selectObject(label) {
+    await evaluate(mapObjects + ".find(node => node.getAttribute('aria-label') === " +
+      JSON.stringify(label) + ").dispatchEvent(new MouseEvent('click', {bubbles:true}))");
+    return waitFor(() => evaluate("document.querySelector('#inspector h2')?.textContent === " +
+      JSON.stringify(label) + " && document.querySelector('#inspector').innerText"), label + ' Inspector');
+  }
+  const schedule = await selectObject('Schedule');
+  assert.match(schedule, /Owned elements[\s\S]*answer/);
+  assert.match(schedule, /Outgoing dependencies[\s\S]*Events/);
+  assert.match(schedule, /Sources\/Core\/Fixture.swift/);
+  const missing = await selectObject('Sign-in');
+  assert.match(missing, /Implementation entry unresolved/);
+  assert.doesNotMatch(missing, /Fixture.swift/);
+  await selectObject('Schedule');
+  await evaluate("[...document.querySelectorAll('#inspector button')].find(item => item.textContent === 'answer').click()");
+  await waitFor(() => evaluate("document.querySelector('#view-title').textContent !== 'Containers' && document.body.innerText.includes('answer')"), 'the recorded source declaration');
+  console.log('Verified six role icons, owned declarations, outgoing dependencies, unresolved entries and source navigation in the bundled Explorer');
 } finally {
   socket?.close();
   if (browser.exitCode === null && browser.signalCode === null) {

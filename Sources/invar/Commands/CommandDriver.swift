@@ -97,7 +97,13 @@ struct CommandDriver {
             return .preparePlan(configurationPath: path,changeRevisionID: options.values["change-revision"],budget: budget)
         case "run":
             let id = try options.required("plan")
-            return .verify(planID: id,changeRevisionID: options.values["change-revision"],replayOfRunID: nil)
+            var node: VerificationNode?
+            if options.values["entity-id"] != nil {
+                let snapshot = try options.required("snapshot-id")
+                let entity = try options.required("entity-id")
+                node = VerificationNode(snapshotID: snapshot, entityID: entity)
+            }
+            return .verify(planID: id,changeRevisionID: options.values["change-revision"],replayOfRunID: nil,node: node)
         case "replay":
             let runID = try options.required("run"), run = try await client.run(runID)
             return .verify(planID: run.planID,changeRevisionID: nil,replayOfRunID: runID)

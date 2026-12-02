@@ -49,10 +49,11 @@ enum ProjectWorkflowAssessment {
         if production.isEmpty || !production.isSubset(of: covered) {
             for id in ["implementation","integration"] where evidence[id] == "passed" { evidence[id] = "unknown" }
         }
+        let architectureComplete = try ProjectArchitectureAssessment.complete(index: report["architectureIndex"] as? [String: Any], reviews: reviews, requirements: inventory)
         var blocked = false, returns = requested, allPassed = true
         for (index,id) in order.enumerated() {
             let review = accepted[id] == inventory ? "passed" : "incomplete"
-            let own = evidence[id] == "failed" ? "failed" : evidence[id] == "passed" && review == "passed" && !requested.contains(id) ? "passed" : "incomplete"
+            let own = evidence[id] == "failed" ? "failed" : evidence[id] == "passed" && review == "passed" && !requested.contains(id) && (id != "integration" || architectureComplete) ? "passed" : "incomplete"
             let expected = blocked ? "blocked" : own
             guard stages[index]["status"] as? String == expected, stages[index]["evidence"] as? String == evidence[id],
                 stages[index]["review"] as? String == review else { throw ProjectReportAssessment.invalid("Workflow gate disagrees with evidence, reviews or prerequisites") }

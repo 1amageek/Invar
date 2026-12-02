@@ -12,8 +12,9 @@ import VerificationExplorer
         let mode: String
         var acquires = 0, releases = 0, reads = 0, scans = 0
         init(mode: String = "valid") { self.mode = mode }
+        var inputPath: String { mode.hasPrefix("architecture") ? "ARCHITECTURE.dsl" : "Code.swift" }
         func snapshot() -> Snapshot {
-            Snapshot(id: "snapshot",workspaceID: "workspace",generation: 1,contextDigest: "context",inputs: ["Code.swift":Canonical.digest(bytes),"@build":"debug"],entities: [],facts: [],evidence: [],coverage: [])
+            Snapshot(id: "snapshot",workspaceID: "workspace",generation: 1,contextDigest: "context",inputs: [inputPath:Canonical.digest(bytes),"@build":"debug"],entities: [],facts: [],evidence: [],coverage: [])
         }
         func acquireInputs(snapshotID: String?,maximumBytes: Int,ttl: Int) throws -> InputLease {
             guard snapshotID == nil, maximumBytes == 64 * 1024 * 1024 else { throw InvarError("TEST_BINDING","Unexpected lease request") }
@@ -25,6 +26,13 @@ import VerificationExplorer
         }
         func scanSnapshot(snapshotID: String,leaseID: String,collection: String,cursor: String?,limit: Int) throws -> SnapshotPage {
             try check(leaseID); scans += 1
+            if collection == "architectureSubjects" {
+                let second = cursor == "next"
+                let value = JSONValue.object(["id": .string(second ? "child" : "parent")])
+                return SnapshotPage(workspaceID: "workspace",snapshotID: mode == "architectureStale" ? "old" : snapshotID,
+                    collection: collection,records: [value],total: mode == "architectureMissing" ? 3 : 2,
+                    nextCursor: second && mode != "architectureRepeated" ? nil : "next")
+            }
             guard snapshotID == "snapshot", cursor == nil else { throw InvarError("TEST_BINDING","Scan changed snapshot/cursor") }
             let records: [JSONValue]
             if collection == "inputs" {
@@ -82,6 +90,23 @@ import VerificationExplorer
 }
 
 extension ExplorerCaptureTests {
+    @Test(arguments: ["architecturePaged", "architectureStale", "architectureMissing", "architectureRepeated"])
+    func projectSubjectsUseOneCompleteSnapshotAcrossPages(_ mode: String) async throws {
+        let source = Source(mode: mode)
+        let reader = ExplorerProjectReader(client: source) { _ in
+            Entity(id: "system", kind: "softwareSystem", language: "none", name: "System", identityKey: "system", entityRevision: "revision")
+        }
+        if mode == "architecturePaged" {
+            let capture = try await reader.capture(snapshotID: nil)
+            let rows = try #require(capture.inventory.originalRecords["architectureSubjects"])
+            let ids = try rows.map { try JSONDecoder().decode(JSONValue.self, from: $0)["id"].string }
+            #expect(ids == ["parent", "child"])
+        } else {
+            await #expect(throws: (any Error).self) { try await reader.capture(snapshotID: nil) }
+        }
+        #expect(await source.releases == 1)
+    }
+
     @Test(arguments: ["valid","wrongManifest","wrongBytes","readFailure","releaseFailure"])
     func projectCaptureKeepsAllInputsAndLeaseCleanupWithoutScanningTheStructuralGraph(_ mode: String) async throws {
         let source = Source(mode: mode)

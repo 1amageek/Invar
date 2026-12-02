@@ -4,6 +4,8 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
@@ -43,6 +45,14 @@ class ProjectReportTests(unittest.TestCase):
                          'sections': [{'heading': '## Acceptance', 'kind': 'table'}]}, 'receipts': [], 'architectureInputs': [self.architecture], 'productionInputs': [self.source],
                          'requirements': [{'id': identity, **{phase: {'claims': [phase + identity]} for phase in module.PHASES}} for identity in ['R01', 'R02']]}
         self.manifest['receipts'] = [self.save_receipt(phase) for phase in module.PHASES]
+        self.index_path = self.root / 'trace-index.json'
+        self.subject = {'id': 'sample', 'kind': 'system', 'name': 'Sample', 'owned': [], 'dependencies': [],
+                        'citations': [{'path': 'SPEC.md', 'line': 2, 'digest': self.specification['sha256']}]}
+        self.trace_index = {'workspaceID': 'test-workspace', 'snapshotID': 'test-snapshot', 'subjects': [self.subject]}
+        self.index_path.write_text(json.dumps(self.trace_index))
+        env = patch.dict(os.environ, {'INVAR_ARCHITECTURE_INDEX': str(self.index_path)})
+        env.start()
+        self.addCleanup(env.stop)
         self.make_reviews()
 
     def write(self, path, data):
@@ -57,12 +67,21 @@ class ProjectReportTests(unittest.TestCase):
                  'rationale': 'The governing requirement defines this result', 'source': 'SPEC.md#acceptance'}
                 for identity in ['R01', 'R02']]
 
+    def trace(self):
+        return {'workspaceID': 'test-workspace', 'snapshotID': 'test-snapshot', 'observations': [
+            {'id': 'sample', 'requirements': ['R01', 'R02'], 'owned': [], 'dependencies': [],
+             'location': {**self.specification, 'line': 2}}]}
+
     def make_reviews(self):
         self.manifest['reviews'] = []
         for stage in module.STAGES:
             architecture = self.manifest.get('architectureInputs', []) if stage in {'requirements', 'integration'} else []
             review = {'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'], 'decision': 'passed', 'summary': 'Reviewed controlled fixture scope',
                       'findings': [], 'inputs': [self.specification, *architecture, *self.manifest['productionInputs'], *self.manifest['receipts'], *self.manifest['reviews']]}
+            if stage == 'integration':
+                trace_ref = self.write('review.trace', json.dumps(self.trace()))
+                review['architectureTrace'] = trace_ref
+                review['inputs'].append(trace_ref)
             if stage == 'requirements':
                 review['intent'] = self.intent()
             self.manifest['reviews'].append(self.write(stage + '-review.json', json.dumps(review)))
@@ -84,6 +103,38 @@ class ProjectReportTests(unittest.TestCase):
         self.assertEqual(value['inventory'], ['R01', 'R02'])
         self.assertEqual(value['outcome'], 'passed')
         self.assertTrue(all(row[phase]['outcome'] == 'passed' for row in value['requirements'] for phase in module.PHASES))
+
+    def test_architecture_coverage_requires_the_original_snapshot_and_classification(self):
+        def outcome(index, trace):
+            self.index_path.write_text(json.dumps(index))
+            self.make_reviews()
+            def update(review):
+                reference = self.write('observed.trace', json.dumps(trace))
+                review['architectureTrace'] = reference
+                review['inputs'].append(reference)
+            self.update_review('integration', update)
+            result = self.build()['workflow']
+            return result['outcome'], result['returnTo']
+
+        self.assertEqual(outcome(self.trace_index, self.trace()), ('passed', None))
+        for mutation in ('absent', 'stale', 'missingSubject', 'ownership', 'unresolvedEntry', 'wrongLine'):
+            trace = self.trace()
+            index = copy.deepcopy(self.trace_index)
+            if mutation == 'absent':
+                trace = {}
+            elif mutation == 'stale':
+                trace['snapshotID'] = 'older'
+            elif mutation == 'missingSubject':
+                index['subjects'].append({**self.subject, 'id': 'omitted'})
+            elif mutation == 'ownership':
+                index['subjects'][0]['dependencies'] = ['peer']
+                trace['observations'][0]['owned'] = ['peer']
+            elif mutation == 'unresolvedEntry':
+                index['subjects'][0]['kind'] = 'runtime'
+            else:
+                trace['observations'][0]['location']['line'] = 1
+            with self.subTest(mutation):
+                self.assertEqual(outcome(index, trace), ('incomplete', 'integration'))
 
     def test_unanswered_intent_blocks_even_successful_checker_evidence(self):
         def mark_pending(review):
@@ -172,14 +223,16 @@ class ProjectReportTests(unittest.TestCase):
         self.assertEqual([stage['status'] for stage in deferred['stages']],
                          ['passed', 'passed', 'incomplete', 'blocked', 'blocked'])
 
+        trace_ref = self.write('review.trace', json.dumps(self.trace()))
         current_model = self.write('model.json', '{"model":"revised"}')
         self.manifest['receipts'].extend(record_component('R01', revised_source, current_model))
         for stage in ('implementation', 'correspondence', 'integration'):
             self.manifest['reviews'].append(self.write(stage + '-review.json', json.dumps({
                 'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'],
                 'decision': 'passed', 'summary': 'Reviewed fixed inputs and retained evidence',
+                **({'architectureTrace': trace_ref} if stage == 'integration' else {}),
                 'inputs': [self.specification, self.architecture, *self.manifest['productionInputs'],
-                           *self.manifest['receipts'], *self.manifest['reviews']], 'findings': [],
+                           *self.manifest['receipts'], *self.manifest['reviews'], *([trace_ref] if stage == 'integration' else [])], 'findings': [],
             })))
         current = self.build()['workflow']
         self.assertEqual(current['outcome'], 'passed')
