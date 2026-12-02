@@ -38,8 +38,12 @@ jobs:
           echo "/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin" >> "$GITHUB_PATH"
       - name: Check the toolchain
         run: swift --version | grep -F swift-6.4.1-RELEASE
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Test the manifest and packaged skills
         run: |
+          python3 -m pip install jsonschema==4.26.0
           python3 Tools/check-design.py
           python3 Tools/check-schemas.py
           python3 Tools/component-stitch.test.py
