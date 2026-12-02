@@ -75,8 +75,15 @@ jobs:
       - name: Build and run Swift tests
         working-directory: ${{ env.INVAR_CI_WORKSPACE }}
         run: |
-          export INVAR_TEST_REPORT_PYTHON="$(python3 -c 'import sys; print(sys.executable)')"
-          swift test --configuration "$SWIFT_CONFIGURATION" --jobs 2 --force-resolved-versions
+          report_python="$(python3 -c 'import sys; print(sys.executable)')"
+          swift_temp="$RUNNER_TEMP/invar-swift-tmp"
+          mkdir -p "$swift_temp"
+          # SwiftPM includes the process environment when keying its manifest cache.
+          env -i HOME="$HOME" USER="$USER" PATH="$PATH" TMPDIR="$swift_temp" \
+            LANG=en_US.UTF-8 TOOLCHAINS="$TOOLCHAINS" DEVELOPER_DIR="$(xcode-select -p)" \
+            INVAR_TEST_REPORT_PYTHON="$report_python" \
+            swift test --configuration "$SWIFT_CONFIGURATION" --jobs 2 \
+              --force-resolved-versions --manifest-cache local
       - name: Verify the packaged CLI, MCP, and Explorer
         working-directory: ${{ env.INVAR_CI_WORKSPACE }}
         run: |
