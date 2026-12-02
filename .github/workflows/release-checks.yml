@@ -2,6 +2,8 @@ name: Release checks
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
@@ -28,6 +30,26 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Identify compatible build state
+        id: build-state
+        run: |
+          echo "INVAR_CI_WORKSPACE=$RUNNER_TEMP/invar-build" >> "$GITHUB_ENV"
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          sdk_identity="$(xcrun --sdk macosx --show-sdk-build-version)"
+          xcode_identity="$(xcodebuild -version)"
+          host_identity="$(printf '%s\n' "$ImageOS" "$ImageVersion" "$xcode_identity" "$sdk_identity" | shasum -a 256 | cut -d ' ' -f1)"
+          echo "prefix=invar-build-v1-swift-6.4.1-$SWIFT_CONFIGURATION-$(uname -m)-$host_identity-${{ hashFiles('Package.resolved') }}" >> "$GITHUB_OUTPUT"
+      - name: Restore build workspace
+        uses: actions/cache/restore@v5
+        id: build-cache
+        with:
+          path: ${{ env.INVAR_CI_WORKSPACE }}
+          key: ${{ steps.build-state.outputs.prefix }}-${{ github.sha }}
+          restore-keys: ${{ steps.build-state.outputs.prefix }}-
+      - name: Synchronize checked-out inputs
+        run: |
+          mkdir -p "$INVAR_CI_WORKSPACE"
+          rsync -rlpc --delete --exclude='/.git/' --exclude='/.build/' "$GITHUB_WORKSPACE/" "$INVAR_CI_WORKSPACE/"
       - name: Install Swift 6.4.1
         run: |
           test "$(uname -m)" = arm64
@@ -51,10 +73,12 @@ jobs:
           python3 Tools/component-stitch.test.py
           python3 Tools/project-report.test.py
       - name: Build and run Swift tests
+        working-directory: ${{ env.INVAR_CI_WORKSPACE }}
         run: |
           export INVAR_TEST_REPORT_PYTHON="$(python3 -c 'import sys; print(sys.executable)')"
           swift test --configuration "$SWIFT_CONFIGURATION" --jobs 2 --force-resolved-versions
       - name: Verify the packaged CLI, MCP, and Explorer
+        working-directory: ${{ env.INVAR_CI_WORKSPACE }}
         run: |
           binary=".build/$SWIFT_CONFIGURATION/invar"
           "$binary" --version
@@ -64,10 +88,24 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          test "$(.build/release/invar --version)" = "invar $RELEASE_VERSION"
+          test "$("$INVAR_CI_WORKSPACE/.build/release/invar" --version)" = "invar $RELEASE_VERSION"
           if git grep -n -E '\.package\([[:space:]]*path:' -- '*Package.swift'; then
             exit 1
           fi
+      - name: Save build workspace
+        if: ${{ github.ref == 'refs/heads/main' && steps.build-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ env.INVAR_CI_WORKSPACE }}
+          key: ${{ steps.build-state.outputs.prefix }}-${{ github.sha }}
+      - name: Record check time
+        if: ${{ always() && steps.build-state.outputs.started != '' }}
+        env:
+          STARTED: ${{ steps.build-state.outputs.started }}
+          CACHE_KEY: ${{ steps.build-cache.outputs.cache-matched-key }}
+        run: |
+          elapsed=$(($(date +%s) - STARTED))
+          printf 'Build cache: %s\n\nChecks including cache transfer: %s seconds\n' "${CACHE_KEY:-cold}" "$elapsed" >> "$GITHUB_STEP_SUMMARY"
 
   release:
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.version != '' }}
