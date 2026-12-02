@@ -70,7 +70,8 @@ import VerificationStore
         if sourceFree {
             if !writeArchitectureDuringExecution { files["ARCHITECTURE.dsl"] = Data("workspace {\nmodel {\nfixture = softwareSystem \"Fixture\"\n}\n}\n".utf8) }
         } else { files["Code.swift"] = Data("func add() -> Int { 1 + 1 }\n".utf8) }
-        let python = ProcessInfo.processInfo.environment["INVAR_TEST_REPORT_PYTHON"] ?? "/usr/bin/python3"
+        let pythonLauncher = ProcessInfo.processInfo.environment["INVAR_TEST_REPORT_PYTHON"] ?? "/usr/bin/python3"
+        let python = URL(fileURLWithPath: pythonLauncher).resolvingSymlinksInPath().path
         if shell {
             let quotedPython = "'" + python.replacingOccurrences(of: "'", with: "'\\''") + "'"
             files["check.sh"] = Data("exec \(quotedPython) check.py\n".utf8)
