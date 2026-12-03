@@ -6,10 +6,10 @@ Invar captures workspace inputs, runs verification, and publishes the evidence t
 
 Use macOS 27 or later on Apple Silicon, Swift 6.4.1, and [Mint](https://github.com/yonaskolb/Mint). Add Mint's bin directory, normally `~/.mint/bin`, to your `PATH`.
 
-Run the same commands to install Invar for the first time or update an existing Mint installation. The second command should print `invar 0.1.10`.
+Run the same commands to install Invar for the first time or update an existing Mint installation. The second command should print `invar 0.1.11`.
 
 ```sh
-mint install 1amageek/Invar@0.1.10 invar
+mint install 1amageek/Invar@0.1.11 invar
 invar --version
 ```
 
