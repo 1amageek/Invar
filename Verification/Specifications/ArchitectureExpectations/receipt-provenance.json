@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "snapshotID": "CF9EE5EA-C373-4AF6-A60F-A76167FC5EB1",
+  "planID": "9a64d0e524f4baa000c6681d15e579ed6ea376b9d8d7b0269a8fc95ca90f3260",
+  "operationID": "bfdd468aa0731f8be36de76db9052446da3298b84ebe7ba247219c0f100ee6d8",
+  "runID": "DEA4D18B-69A7-4132-A55D-9705DCA3E496",
+  "executionID": "BB6017CA-1690-4393-9252-C02908D6A084",
+  "evidenceID": "504ca47723c069571f4e9c42a2b72b230c36d5dc0fa2f4eb4158523ebcf01ddb",
+  "archiveID": "f9fcb321fe2d59e4d0e7ca5c07d6acbccb6777270e7fb81375af63f7e4779803",
+  "note": "Receipt and checker output copied byte-for-byte from the hash-validated original Invar archive. Concurrent test edits made current whole-project applicability unknown; the exact requirement/model/obligation closure still matches. The reviewed aggregation captures new project inputs and reuses only that unchanged specification evidence."
+}

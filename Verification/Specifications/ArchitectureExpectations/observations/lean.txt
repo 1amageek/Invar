@@ -1,0 +1,13 @@
+'Expectations.missingBaselineReturnsRequirements' does not depend on any axioms
+'Expectations.readyRequiresIndependentComparisons' depends on axioms: [propext]
+'Expectations.everyExpectedEdgeIsExact' depends on axioms: [propext, Quot.sound]
+'Expectations.missingExpectedEdgeReturnsRequirements' depends on axioms: [propext, Quot.sound]
+'Expectations.wrongOperationAnchorReturnsRequirements' depends on axioms: [propext, Quot.sound]
+'Expectations.wrongObservedPairReturnsIntegration' depends on axioms: [propext]
+'Expectations.missingSubordinateSpecificationReturnsRequirements' depends on axioms: [propext, Quot.sound]
+'Expectations.sourceFreeSpecificationUnaffected' does not depend on any axioms
+'Expectations.validIndependentInputsCanPass' does not depend on any axioms
+'Expectations.omittedSendWitness' does not depend on any axioms
+'Expectations.unrelatedOperationAtValidAnchorWitness' does not depend on any axioms
+'Expectations.wrongPairWitness' does not depend on any axioms
+'Expectations.omittedSubordinateSpecificationWitness' does not depend on any axioms

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "activity": "specificationCheck",
+  "command": [
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "-DwarningAsError=true",
+    "Verification/Specifications/ArchitectureExpectations/Expectations.lean"
+  ],
+  "executed": true,
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+      "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35"
+    },
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/observations/lean.txt",
+      "sha256": "7d3609fd481683fc5c81e735d138d16cd56161bdff19d757a6195a6411de07c7"
+    }
+  ],
+  "claims": [
+    {
+      "id": "wg16-lean",
+      "requirements": [
+        "WG16"
+      ],
+      "domain": "specification.independentExpectations",
+      "method": "proof",
+      "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+      "outcome": "passed",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "missingBaselineReturnsRequirements"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "readyRequiresIndependentComparisons"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "everyExpectedEdgeIsExact"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "missingExpectedEdgeReturnsRequirements"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "validIndependentInputsCanPass"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "omittedSendWitness"
+        }
+      ]
+    },
+    {
+      "id": "wg17-lean",
+      "requirements": [
+        "WG17"
+      ],
+      "domain": "specification.independentExpectations",
+      "method": "proof",
+      "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+      "outcome": "passed",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "wrongOperationAnchorReturnsRequirements"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "everyExpectedEdgeIsExact"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "unrelatedOperationAtValidAnchorWitness"
+        }
+      ]
+    },
+    {
+      "id": "wg18-lean",
+      "requirements": [
+        "WG18"
+      ],
+      "domain": "specification.independentExpectations",
+      "method": "proof",
+      "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+      "outcome": "passed",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "wrongObservedPairReturnsIntegration"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "readyRequiresIndependentComparisons"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "wrongPairWitness"
+        }
+      ]
+    },
+    {
+      "id": "wg19-lean",
+      "requirements": [
+        "WG19"
+      ],
+      "domain": "specification.independentExpectations",
+      "method": "proof",
+      "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+      "outcome": "passed",
+      "obligations": [
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "missingSubordinateSpecificationReturnsRequirements"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "sourceFreeSpecificationUnaffected"
+        },
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+          "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+          "selector": "omittedSubordinateSpecificationWitness"
+        }
+      ]
+    }
+  ]
+}

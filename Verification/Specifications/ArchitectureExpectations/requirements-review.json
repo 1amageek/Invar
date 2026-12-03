@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "stage": "requirements",
+  "requirements": [
+    "WG16",
+    "WG17",
+    "WG18",
+    "WG19"
+  ],
+  "decision": "passed",
+  "summary": "The four authorized criteria have distinct observable comparisons and return owners. Baseline, source index, declared architecture, observation rows and normalized specification closure remain separate. These requirement models introduce no production implementation claim.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "ARCHITECTURE.dsl",
+      "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+    }
+  ],
+  "findings": [],
+  "intent": [
+    {
+      "requirementID": "WG16",
+      "basis": "request",
+      "decision": "Require an independent requirements-reviewed architecture expectation baseline and reject omitted expected send edges. Legacy missing baselines remain incomplete, while source-free specification remains available.",
+      "rationale": "Caller explicitly requests missing-edge detection using independent authority rather than agreement among observed rows.",
+      "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+    },
+    {
+      "requirementID": "WG17",
+      "basis": "request",
+      "decision": "Reject a relationship anchored to a different operation and return to requirements/generate-architecture.",
+      "rationale": "A structurally valid declaration is insufficient when it identifies the wrong behavior.",
+      "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+    },
+    {
+      "requirementID": "WG18",
+      "basis": "request",
+      "decision": "Compare observed subject/requirement pairs to independent expectations and the normalized inventory, returning a wrong pair to integration.",
+      "rationale": "The baseline owns the expected association; observation does not create its own oracle.",
+      "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+    },
+    {
+      "requirementID": "WG19",
+      "basis": "request",
+      "decision": "Require the complete applicable governing-specification closure, including subordinate documents and selected sections; omission returns to requirements/requirements-engineering.",
+      "rationale": "The report inventory alone cannot detect its own omitted governing authority.",
+      "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+    }
+  ]
+}

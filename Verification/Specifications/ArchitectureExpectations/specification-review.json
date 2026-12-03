@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "stage": "specification",
+  "requirements": [
+    "WG16",
+    "WG17",
+    "WG18",
+    "WG19"
+  ],
+  "decision": "passed",
+  "summary": "Reviewed the exact independent baseline, separate observation inputs, deterministic return-owner semantics and successful original Invar Lean receipt. All thirteen named theorems elaborate; axiom output contains only propext/Quot.sound or no axioms. A satisfiable nonempty baseline passes, each requested mutation returns to the required owner, missing legacy authority remains incomplete, and source-free specification remains possible. These are requirement models; concrete baseline review authenticity, parser/capture correctness and source correspondence remain implementation obligations. TLA+ is not required because this scope adds no concurrency or temporal obligation.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+      "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/requirements-review.json",
+      "sha256": "7ad69daad8728175c0de6dd9235544f0dd94bf7eca0158ca50fde7710aa82665"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+      "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/observations/lean.txt",
+      "sha256": "7d3609fd481683fc5c81e735d138d16cd56161bdff19d757a6195a6411de07c7"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/receipt-provenance.json",
+      "sha256": "ca2e5bfc563bc6dc53ae4be4cd8b449a9006102e9f65f1b1cf12d4b2e70147ac"
+    }
+  ],
+  "findings": []
+}
