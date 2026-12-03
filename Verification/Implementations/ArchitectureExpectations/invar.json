@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "wg16-19-bounded-routing",
+    "subjectID": "ae-fc0fdb414c9aecd11fb6e0a4813dabb41554782a9df1ee0639c9e020089ba8e0",
+    "command": [
+      "/usr/bin/python3",
+      "Verification/Implementations/ArchitectureExpectations/verify.py"
+    ],
+    "toolDigests": {
+      "/usr/bin/python3": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+      "/Users/1amageek/Desktop/Invar/Verification/Specifications/ArchitectureTrace/project_report.py": "be1cd55eff0c231571ed80f281632cc96209b2e38fbc1c08c919a22fcccc5a93",
+      "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+      "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-routing-checker-smrnehdc/routing-checker": "024647241e9fed3289bd8d3eef274ac3528a4c1001cbe182ab4269a7ac2d5100"
+    },
+    "reportBuilder": "/Users/1amageek/Desktop/Invar/Verification/Specifications/ArchitectureTrace/project_report.py",
+    "reportBuilderInterpreter": "/usr/bin/python3",
+    "report": "Verification/Implementations/ArchitectureExpectations/Project/Report.json",
+    "contracts": [
+      "Sources/InvarSkills/SPEC.md",
+      "SPEC.md",
+      "ARCHITECTURE.dsl",
+      "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+      "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "Verification/Specifications/ArchitectureExpectations/requirements-review.json",
+      "Verification/Specifications/ArchitectureExpectations/verify.py",
+      "Verification/Specifications/ArchitectureTrace/tools.json",
+      "Verification/Specifications/ArchitectureTrace/project_report.py",
+      "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+      "Verification/Specifications/ArchitectureExpectations/observations/lean.txt",
+      "Verification/Specifications/ArchitectureExpectations/receipt-provenance.json",
+      "Verification/Specifications/ArchitectureExpectations/specification-review.json",
+      "Verification/Implementations/ArchitectureExpectations/tools.json",
+      "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+      "Verification/Implementations/ArchitectureExpectations/RoutingChecker.swift",
+      "Verification/Implementations/ArchitectureExpectations/native-provenance.json",
+      "Verification/Implementations/ArchitectureExpectations/verify.py",
+      "Verification/Implementations/ArchitectureExpectations/OBLIGATIONS.md",
+      "Verification/Implementations/ArchitectureExpectations/compare.py",
+      "Verification/Implementations/ArchitectureExpectations/prepare.py",
+      "Tools/project-report.test.py",
+      "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "Sources/VerificationCore/Domain/Canonical.swift",
+      "Sources/VerificationCore/Domain/InvarError.swift",
+      "Verification/Implementations/ArchitectureExpectations/observations/checker.txt",
+      "Verification/Implementations/ArchitectureExpectations/observations/lean.txt",
+      "Verification/Implementations/ArchitectureExpectations/observations/results.json",
+      "Verification/Implementations/ArchitectureExpectations/observations/comparison.json",
+      "Verification/Implementations/ArchitectureExpectations/observations/vectors.json",
+      "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+      "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+      "Verification/Implementations/ArchitectureExpectations/implementation-review.json",
+      "Verification/Implementations/ArchitectureExpectations/correspondence-review.json"
+    ],
+    "budget": {
+      "maximumWorkers": 2,
+      "memoryMiB": 4096,
+      "runTimeoutSeconds": 300,
+      "timeoutSeconds": 120,
+      "maximumProcesses": 8,
+      "maximumCPUSeconds": 120,
+      "maximumWorkspaceBytes": 536870912,
+      "maximumOutputBytes": 8388608
+    },
+    "required": true
+  }
+}

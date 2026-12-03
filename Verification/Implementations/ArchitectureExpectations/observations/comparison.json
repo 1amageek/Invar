@@ -1,0 +1,18 @@
+{
+  "caseCount": 256,
+  "mismatchCount": 0,
+  "mismatchIndexes": [],
+  "counts": {
+    "requirements": 240,
+    "integration": 15,
+    "ready": 1
+  },
+  "checkedPaths": [
+    "oracle",
+    "python",
+    "native",
+    "model"
+  ],
+  "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+  "assumptions": "Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized."
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "stage": "implementation",
+  "requirements": [
+    "WG16",
+    "WG17",
+    "WG18",
+    "WG19"
+  ],
+  "decision": "passed",
+  "summary": "Reviewed source-derived requirement-first routing against the actual production entry points and the original Invar implementationCheck receipt from run F2F22834-5C00-4FFC-8762-BAAAB47F70F4. Eight named Lean theorems establish the manual projected model; original successful execution covers all256 concrete vectors. Missing independent authority, producer edge, exact operation anchor or lower specification routes to requirements; wrong association routes to integration. Other receipt/source/capture checks are fixed valid. This review covers the bounded classifier, with broader behavior reserved for integration.",
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+    },
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+      "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "5337cfde02a7f0555e5a4d998f855afcb7a5a01aa3654c1d61cf3e01126ee005"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/native-provenance.json",
+      "sha256": "10d7e5bb2c1ddce033efd2798a8fcbf969e6bba2d82fd67895ebeafc0d87c7ad"
+    },
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/checker.txt",
+      "sha256": "cc1c0d2f376accff70dd2960d394d989a2070128447ebed15ce75de8587a5631"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/comparison.json",
+      "sha256": "08c310e298dd974aff84bdf96bbb23fb1f7a9bce31f4d319517f34c3bc07321a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+      "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+      "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/lean.txt",
+      "sha256": "aa06d5ad1de302ea78d6326dad1ff0676e2902b37b0c899105349f0c029bef37"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/results.json",
+      "sha256": "e791ac0ab823e9efc583646480f05cb83fda8061ec8def913616185188a8182b"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/vectors.json",
+      "sha256": "fb8894665316fcc2083105bcf8131f37a793176f46782cb85b45f3a70707eacd"
+    }
+  ],
+  "findings": []
+}

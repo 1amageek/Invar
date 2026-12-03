@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "subjectID": "ae-fc0fdb414c9aecd11fb6e0a4813dabb41554782a9df1ee0639c9e020089ba8e0",
+  "snapshotID": "0C93FC89-787B-4215-9D0C-81DC3683A641",
+  "planID": "7eabe6e089fcddb3a056ea89f76d46cd52b75326a391f7947b310b8f4b57814c",
+  "operationID": "1a746c1330092fa4c8e36d9c3d7f84db94000257239f73ac3eebe640f5fd55ec",
+  "runID": "7306FAF5-FE3C-492E-B2DF-86AA62CADF12",
+  "executionID": "1E504B6C-96CB-4BB5-AD69-096C8FF943A2",
+  "evidenceID": "10b49bea5f4ede6978507cbcc357e920f215aba019d1cbef32c722fcf4cb6580",
+  "archiveID": "7e362ba7fc70e6160e68edb224c90b0b00ef4fe4d7756005f4fd2b018a52e0da",
+  "reportID": "01a42ce64ef50c55e0d7e532fec46c82f751eec343b05e55df1151873e53ac79",
+  "publication": {
+    "state": "committed",
+    "completion": "complete",
+    "generation": 15,
+    "viewID": "4c23ffaaa4c84528e2297b3e5bd4ef0e25ce57a7715a8cfa74f13d5ecd885df1"
+  },
+  "host": {
+    "version": "0.1.9",
+    "engineIdentity": "9200f3a410fb1f8ef1bd1a73b82d4ec28d0a0b3b4866ddb1a6a9c5d148baa09f",
+    "daemonEpoch": "9351A8DB-012C-400C-91FA-C6CB074E586A",
+    "protocolVersion": 3
+  },
+  "bootstrap": {
+    "path": "Verification/Specifications/ArchitectureTrace/project_report.py",
+    "sha256": "be1cd55eff0c231571ed80f281632cc96209b2e38fbc1c08c919a22fcccc5a93",
+    "scope": "Admit, execute, retain and aggregate checker receipts. The historical host/bootstrap is not evidence of new architecture routing behavior; comparison executes the captured current Python and newly prepared native checker directly."
+  },
+  "outcome": "incomplete",
+  "returnTo": "integration",
+  "passedStages": [
+    "requirements",
+    "specification",
+    "implementation",
+    "correspondence"
+  ],
+  "limits": "Finite first-return-owner contract only; no global project verdict and no arbitrary parser, filesystem, UI or multi-review equivalence claim."
+}

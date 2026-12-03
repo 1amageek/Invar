@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "title": "WG16-WG19 bounded architecture routing verification",
+  "inventory": {
+    "source": {
+      "path": "Sources/InvarSkills/SPEC.md",
+      "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+    },
+    "sections": [
+      {
+        "heading": "### Independent architecture expectations",
+        "kind": "table"
+      }
+    ]
+  },
+  "productionInputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    }
+  ],
+  "architectureInputs": [
+    {
+      "path": "ARCHITECTURE.dsl",
+      "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+    }
+  ],
+  "governingDocuments": [
+    {
+      "path": "SPEC.md",
+      "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "WG16",
+      "specification": {
+        "claims": [
+          "wg16-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [
+          "routing-model"
+        ]
+      },
+      "correspondence": {
+        "claims": [
+          "routing-bounded-correspondence"
+        ]
+      }
+    },
+    {
+      "id": "WG17",
+      "specification": {
+        "claims": [
+          "wg17-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [
+          "routing-model"
+        ]
+      },
+      "correspondence": {
+        "claims": [
+          "routing-bounded-correspondence"
+        ]
+      }
+    },
+    {
+      "id": "WG18",
+      "specification": {
+        "claims": [
+          "wg18-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [
+          "routing-model"
+        ]
+      },
+      "correspondence": {
+        "claims": [
+          "routing-bounded-correspondence"
+        ]
+      }
+    },
+    {
+      "id": "WG19",
+      "specification": {
+        "claims": [
+          "wg19-lean"
+        ]
+      },
+      "implementation": {
+        "claims": [
+          "routing-model"
+        ]
+      },
+      "correspondence": {
+        "claims": [
+          "routing-bounded-correspondence"
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/requirements-review.json",
+      "sha256": "7ad69daad8728175c0de6dd9235544f0dd94bf7eca0158ca50fde7710aa82665"
+    },
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/specification-review.json",
+      "sha256": "7c8ea11b333e4941ee8db4090bff48562bd283de0fb49e5414ad80839ef4028e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/implementation-review.json",
+      "sha256": "151f013fd80970a96cf902e2a752453f3415c742b03110126dc3453882765dec"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/correspondence-review.json",
+      "sha256": "ad0f71c7c0d359641ebb534f651166a6e48adda2e4de1579af7de8946f372d40"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+      "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+      "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+      "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+    }
+  ]
+}

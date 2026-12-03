@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": "1",
+  "kind": "proofDependencies",
+  "title": "WG16-WG19 bounded architecture routing verification",
+  "nodes": [
+    {
+      "id": "WG16",
+      "label": "WG16 \u00b7 Requirements review establishes an independent baseline of the subjects and directed relationships required by the selected specification scope. Each expected subject names its requirement IDs. Each expected relationship names its source, target, operation and exact implementation anchor when implemented. The baseline is reviewed independently of the architecture declarations and integration observations being checked, and is bound to the governing inputs. Compare the declared architecture against this baseline and an independently captured source index on the reviewed workspace and snapshot. An expected send relationship absent from the architecture keeps the project incomplete and returns to requirements for architecture correction through generate-architecture. An absent or unresolved baseline on existing implementation inputs keeps the applicable gates incomplete and returns to requirements. These implementation comparisons do not block source-free Specification Verification.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:59",
+        "condition": "Requirements review establishes an independent baseline of the subjects and directed relationships required by the selected specification scope. Each expected subject names its requirement IDs. Each expected relationship names its source, target, operation and exact implementation anchor when implemented. The baseline is reviewed independently of the architecture declarations and integration observations being checked, and is bound to the governing inputs. Compare the declared architecture against this baseline and an independently captured source index on the reviewed workspace and snapshot. An expected send relationship absent from the architecture keeps the project incomplete and returns to requirements for architecture correction through generate-architecture. An absent or unresolved baseline on existing implementation inputs keeps the applicable gates incomplete and returns to requirements. These implementation comparisons do not block source-free Specification Verification.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg16-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "passed",
+          "claims": [
+            "routing-model"
+          ],
+          "detail": ""
+        },
+        "correspondence": {
+          "outcome": "passed",
+          "claims": [
+            "routing-bounded-correspondence"
+          ],
+          "detail": ""
+        },
+        "overall": "passed"
+      }
+    },
+    {
+      "id": "WG17",
+      "label": "WG17 \u00b7 An implemented architecture relationship must identify the baseline's expected operation through its exact implementation anchor, resolved against the independently captured index. An anchor for a different operation cannot satisfy the relationship even when the file, digest and declaration are otherwise valid. A mismatched operation or anchor keeps the project incomplete and returns to requirements for architecture correction through generate-architecture.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:60",
+        "condition": "An implemented architecture relationship must identify the baseline's expected operation through its exact implementation anchor, resolved against the independently captured index. An anchor for a different operation cannot satisfy the relationship even when the file, digest and declaration are otherwise valid. A mismatched operation or anchor keeps the project incomplete and returns to requirements for architecture correction through generate-architecture.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg17-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "passed",
+          "claims": [
+            "routing-model"
+          ],
+          "detail": ""
+        },
+        "correspondence": {
+          "outcome": "passed",
+          "claims": [
+            "routing-bounded-correspondence"
+          ],
+          "detail": ""
+        },
+        "overall": "passed"
+      }
+    },
+    {
+      "id": "WG18",
+      "label": "WG18 \u00b7 Integration compares every observed subject-to-requirement association with the independent baseline's expected requirement IDs and the normalized specification inventory. An observed association to a different requirement, an absent expected association or an out-of-scope requirement cannot satisfy coverage. An incorrect observed requirement pair keeps integration incomplete and returns to integration; matching observed rows to one another does not establish the expected association.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:61",
+        "condition": "Integration compares every observed subject-to-requirement association with the independent baseline's expected requirement IDs and the normalized specification inventory. An observed association to a different requirement, an absent expected association or an out-of-scope requirement cannot satisfy coverage. An incorrect observed requirement pair keeps integration incomplete and returns to integration; matching observed rows to one another does not establish the expected association.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg18-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "passed",
+          "claims": [
+            "routing-model"
+          ],
+          "detail": ""
+        },
+        "correspondence": {
+          "outcome": "passed",
+          "claims": [
+            "routing-bounded-correspondence"
+          ],
+          "detail": ""
+        },
+        "overall": "passed"
+      }
+    },
+    {
+      "id": "WG19",
+      "label": "WG19 \u00b7 Requirements review establishes the complete applicable governing-specification closure for the selected scope, including subordinate specifications and their selected acceptance sections. Normalize that independently reviewed closure into the requirement inventory and compare it with the captured governing documents and selected sections. An omitted in-scope subordinate specification or selected acceptance section keeps the project incomplete and returns to requirements through requirements-engineering. An unavailable or unresolved closure remains incomplete; the current report's own inventory cannot serve as the independent completeness baseline.",
+      "role": "requirement",
+      "details": {
+        "requirement": "Sources/InvarSkills/SPEC.md:62",
+        "condition": "Requirements review establishes the complete applicable governing-specification closure for the selected scope, including subordinate specifications and their selected acceptance sections. Normalize that independently reviewed closure into the requirement inventory and compare it with the captured governing documents and selected sections. An omitted in-scope subordinate specification or selected acceptance section keeps the project incomplete and returns to requirements through requirements-engineering. An unavailable or unresolved closure remains incomplete; the current report's own inventory cannot serve as the independent completeness baseline.",
+        "specification": {
+          "outcome": "passed",
+          "claims": [
+            "wg19-lean"
+          ],
+          "detail": ""
+        },
+        "implementation": {
+          "outcome": "passed",
+          "claims": [
+            "routing-model"
+          ],
+          "detail": ""
+        },
+        "correspondence": {
+          "outcome": "passed",
+          "claims": [
+            "routing-bounded-correspondence"
+          ],
+          "detail": ""
+        },
+        "overall": "passed"
+      }
+    },
+    {
+      "id": "specification",
+      "label": "Specification \u00b7 4/4",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG16": {
+            "outcome": "passed",
+            "claims": [
+              "wg16-lean"
+            ],
+            "detail": ""
+          },
+          "WG17": {
+            "outcome": "passed",
+            "claims": [
+              "wg17-lean"
+            ],
+            "detail": ""
+          },
+          "WG18": {
+            "outcome": "passed",
+            "claims": [
+              "wg18-lean"
+            ],
+            "detail": ""
+          },
+          "WG19": {
+            "outcome": "passed",
+            "claims": [
+              "wg19-lean"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation \u00b7 4/4",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG16": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "WG17": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "WG18": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "WG19": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "correspondence",
+      "label": "Correspondence \u00b7 4/4",
+      "role": "verification phase",
+      "details": {
+        "outcomes": {
+          "WG16": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          },
+          "WG17": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          },
+          "WG18": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          },
+          "WG19": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "user-acceptance",
+      "label": "User acceptance \u00b7 Not recorded",
+      "role": "user decision",
+      "details": {
+        "status": "notRecorded"
+      }
+    },
+    {
+      "id": "intent-WG16",
+      "label": "Intent \u00b7 WG16",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG16",
+        "basis": "request",
+        "decision": "Require an independent requirements-reviewed architecture expectation baseline and reject omitted expected send edges. Legacy missing baselines remain incomplete, while source-free specification remains available.",
+        "rationale": "Caller explicitly requests missing-edge detection using independent authority rather than agreement among observed rows.",
+        "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+      }
+    },
+    {
+      "id": "intent-WG17",
+      "label": "Intent \u00b7 WG17",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG17",
+        "basis": "request",
+        "decision": "Reject a relationship anchored to a different operation and return to requirements/generate-architecture.",
+        "rationale": "A structurally valid declaration is insufficient when it identifies the wrong behavior.",
+        "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+      }
+    },
+    {
+      "id": "intent-WG18",
+      "label": "Intent \u00b7 WG18",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG18",
+        "basis": "request",
+        "decision": "Compare observed subject/requirement pairs to independent expectations and the normalized inventory, returning a wrong pair to integration.",
+        "rationale": "The baseline owns the expected association; observation does not create its own oracle.",
+        "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+      }
+    },
+    {
+      "id": "intent-WG19",
+      "label": "Intent \u00b7 WG19",
+      "role": "requirement intent",
+      "details": {
+        "requirementID": "WG19",
+        "basis": "request",
+        "decision": "Require the complete applicable governing-specification closure, including subordinate documents and selected sections; omission returns to requirements/requirements-engineering.",
+        "rationale": "The report inventory alone cannot detect its own omitted governing authority.",
+        "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+      }
+    },
+    {
+      "id": "evidence-c4454e912f4ad899bffed6852ffa19c59a75d0186c0ed08b4447d622cea14bdd",
+      "label": "wg16-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg16-lean",
+        "requirements": [
+          "WG16"
+        ],
+        "domain": "specification.independentExpectations",
+        "method": "proof",
+        "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+        "outcome": "passed",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "missingBaselineReturnsRequirements"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "readyRequiresIndependentComparisons"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "everyExpectedEdgeIsExact"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "missingExpectedEdgeReturnsRequirements"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "validIndependentInputsCanPass"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "omittedSendWitness"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+          "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+        }
+      }
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "label": "routing-model",
+      "role": "verification evidence",
+      "details": {
+        "id": "routing-model",
+        "requirements": [
+          "WG16",
+          "WG17",
+          "WG18",
+          "WG19"
+        ],
+        "domain": "generatedModel.routing",
+        "method": "proof",
+        "outcome": "passed",
+        "sourceInputs": [
+          {
+            "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+            "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+            "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+            "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+            "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+          }
+        ],
+        "modelInputs": [
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+          }
+        ],
+        "scope": "First return owner for the reviewed independent architecture routing projection. Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized.",
+        "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+        "obligations": [
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentBaselineReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentEdgeReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "wrongOperationReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentSpecificationReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "wrongPairReturnsIntegration"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "readyRequiresExactIndependentPairs"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "validWitness"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "swappedWitness"
+          }
+        ],
+        "activity": "implementationCheck",
+        "receipt": {
+          "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+          "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+        }
+      }
+    },
+    {
+      "id": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "project_report.py",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+        "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+      }
+    },
+    {
+      "id": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "ProjectArchitectureAssessment.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+        "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+      }
+    },
+    {
+      "id": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "ProjectWorkflowAssessment.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+        "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+      }
+    },
+    {
+      "id": "source-20350eb225642ff1ab54f87a7832eeec6aeab9d2df8b45ce3b3aabbecfe5f953",
+      "label": "ProjectReportAssessment.swift",
+      "role": "implementation source",
+      "details": {
+        "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+        "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+      }
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "label": "routing-bounded-correspondence",
+      "role": "verification evidence",
+      "details": {
+        "id": "routing-bounded-correspondence",
+        "requirements": [
+          "WG16",
+          "WG17",
+          "WG18",
+          "WG19"
+        ],
+        "domain": "translation.validated",
+        "method": "translationValidation",
+        "outcome": "passed",
+        "sourceInputs": [
+          {
+            "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+            "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+            "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+            "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+          },
+          {
+            "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+            "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+          }
+        ],
+        "modelInputs": [
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+          }
+        ],
+        "scope": "First return owner for the reviewed independent architecture routing projection. Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized.",
+        "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+        "obligations": [
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentBaselineReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentEdgeReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "wrongOperationReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "absentSpecificationReturnsRequirements"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "wrongPairReturnsIntegration"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "readyRequiresExactIndependentPairs"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "validWitness"
+          },
+          {
+            "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+            "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+            "selector": "swappedWitness"
+          }
+        ],
+        "activity": "correspondenceCheck",
+        "receipt": {
+          "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+          "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+        }
+      }
+    },
+    {
+      "id": "evidence-d76cf1ee936729fc6f33aada4730d3900882658c5ee24ce5d43cc53174049614",
+      "label": "wg17-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg17-lean",
+        "requirements": [
+          "WG17"
+        ],
+        "domain": "specification.independentExpectations",
+        "method": "proof",
+        "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+        "outcome": "passed",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "wrongOperationAnchorReturnsRequirements"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "everyExpectedEdgeIsExact"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "unrelatedOperationAtValidAnchorWitness"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+          "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+        }
+      }
+    },
+    {
+      "id": "evidence-50e93f0cb4425ca93a93c96fad05d50a3b1182ab5f2f5e901d65fce88e2145c0",
+      "label": "wg18-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg18-lean",
+        "requirements": [
+          "WG18"
+        ],
+        "domain": "specification.independentExpectations",
+        "method": "proof",
+        "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+        "outcome": "passed",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "wrongObservedPairReturnsIntegration"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "readyRequiresIndependentComparisons"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "wrongPairWitness"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+          "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+        }
+      }
+    },
+    {
+      "id": "evidence-4fc90b9b3a8c00c8a2574818dbe525105346b7a564b4e06e0378a5a32bd2681a",
+      "label": "wg19-lean",
+      "role": "verification evidence",
+      "details": {
+        "id": "wg19-lean",
+        "requirements": [
+          "WG19"
+        ],
+        "domain": "specification.independentExpectations",
+        "method": "proof",
+        "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+        "outcome": "passed",
+        "obligations": [
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "missingSubordinateSpecificationReturnsRequirements"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "sourceFreeSpecificationUnaffected"
+          },
+          {
+            "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+            "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+            "selector": "omittedSubordinateSpecificationWitness"
+          }
+        ],
+        "activity": "specificationCheck",
+        "receipt": {
+          "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+          "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+        }
+      }
+    },
+    {
+      "id": "workflow-requirements",
+      "label": "Requirements \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "requirements",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-requirements",
+        "returnTo": "integration"
+      }
+    },
+    {
+      "id": "workflow-specification",
+      "label": "Specification \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "specification",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-specification",
+        "returnTo": "integration"
+      }
+    },
+    {
+      "id": "workflow-implementation",
+      "label": "Implementation \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "implementation",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-implementation",
+        "returnTo": "integration"
+      }
+    },
+    {
+      "id": "workflow-correspondence",
+      "label": "Correspondence \u00b7 Passed",
+      "role": "workflow gate",
+      "details": {
+        "id": "correspondence",
+        "status": "passed",
+        "evidence": "passed",
+        "review": "passed",
+        "missingReviews": [],
+        "reasons": [],
+        "nodeID": "workflow-correspondence",
+        "returnTo": "integration"
+      }
+    },
+    {
+      "id": "workflow-integration",
+      "label": "Integration \u00b7 Incomplete",
+      "role": "workflow gate",
+      "details": {
+        "id": "integration",
+        "status": "incomplete",
+        "evidence": "passed",
+        "review": "incomplete",
+        "missingReviews": [
+          "WG16",
+          "WG17",
+          "WG18",
+          "WG19"
+        ],
+        "reasons": [
+          "Current passed review missing for 4 requirements."
+        ],
+        "nodeID": "workflow-integration",
+        "returnTo": "integration"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "WG16-specification",
+      "source": "WG16",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG16-implementation",
+      "source": "WG16",
+      "target": "implementation",
+      "label": "passed",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG16-correspondence",
+      "source": "WG16",
+      "target": "correspondence",
+      "label": "passed",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "WG17-specification",
+      "source": "WG17",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG17-implementation",
+      "source": "WG17",
+      "target": "implementation",
+      "label": "passed",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG17-correspondence",
+      "source": "WG17",
+      "target": "correspondence",
+      "label": "passed",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "WG18-specification",
+      "source": "WG18",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG18-implementation",
+      "source": "WG18",
+      "target": "implementation",
+      "label": "passed",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG18-correspondence",
+      "source": "WG18",
+      "target": "correspondence",
+      "label": "passed",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "WG19-specification",
+      "source": "WG19",
+      "target": "specification",
+      "label": "passed",
+      "role": "specification",
+      "directed": true
+    },
+    {
+      "id": "WG19-implementation",
+      "source": "WG19",
+      "target": "implementation",
+      "label": "passed",
+      "role": "implementation",
+      "directed": true
+    },
+    {
+      "id": "WG19-correspondence",
+      "source": "WG19",
+      "target": "correspondence",
+      "label": "passed",
+      "role": "correspondence",
+      "directed": true
+    },
+    {
+      "id": "acceptance-integration",
+      "source": "workflow-integration",
+      "target": "user-acceptance",
+      "label": "User review",
+      "directed": true
+    },
+    {
+      "id": "intent-WG16-requirement",
+      "source": "intent-WG16",
+      "target": "WG16",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "intent-WG17-requirement",
+      "source": "intent-WG17",
+      "target": "WG17",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "intent-WG18-requirement",
+      "source": "intent-WG18",
+      "target": "WG18",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "intent-WG19-requirement",
+      "source": "intent-WG19",
+      "target": "WG19",
+      "label": "Defines",
+      "directed": true
+    },
+    {
+      "id": "evidence-c4454e912f4ad899bffed6852ffa19c59a75d0186c0ed08b4447d622cea14bdd-WG16-specification",
+      "source": "WG16",
+      "target": "evidence-c4454e912f4ad899bffed6852ffa19c59a75d0186c0ed08b4447d622cea14bdd",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-WG16-implementation",
+      "source": "WG16",
+      "target": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "label": "Implementation",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-WG17-implementation",
+      "source": "WG17",
+      "target": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "label": "Implementation",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-WG18-implementation",
+      "source": "WG18",
+      "target": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "label": "Implementation",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-WG19-implementation",
+      "source": "WG19",
+      "target": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "label": "Implementation",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "source": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "target": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "source": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "target": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "source": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "target": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269-source-20350eb225642ff1ab54f87a7832eeec6aeab9d2df8b45ce3b3aabbecfe5f953",
+      "source": "evidence-8493e29fe82b7cef04c790fa3ddffaa5df848cac078b8a4466b22dbe647da269",
+      "target": "source-20350eb225642ff1ab54f87a7832eeec6aeab9d2df8b45ce3b3aabbecfe5f953",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-WG16-correspondence",
+      "source": "WG16",
+      "target": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-WG17-correspondence",
+      "source": "WG17",
+      "target": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-WG18-correspondence",
+      "source": "WG18",
+      "target": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-WG19-correspondence",
+      "source": "WG19",
+      "target": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "label": "Correspondence",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "source": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "target": "source-750a0de3b6d26d7cee17b49f076c45e7a909663ebb488cbda26168828143b00d",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "source": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "target": "source-3d15ab99f2efa82a94e32bdbf68f8c19357efe4a088228b9d399f8f4e2b65c0a",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "source": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "target": "source-50da857fe4bc19e934af77eb9a0081715ae6ec093f12780fd7474882f212df03",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b-source-20350eb225642ff1ab54f87a7832eeec6aeab9d2df8b45ce3b3aabbecfe5f953",
+      "source": "evidence-2a28223e8d410d2e4ad948c77e0154a507af046d7706da1de9a072f31c10c05b",
+      "target": "source-20350eb225642ff1ab54f87a7832eeec6aeab9d2df8b45ce3b3aabbecfe5f953",
+      "label": "Source input",
+      "directed": true
+    },
+    {
+      "id": "evidence-d76cf1ee936729fc6f33aada4730d3900882658c5ee24ce5d43cc53174049614-WG17-specification",
+      "source": "WG17",
+      "target": "evidence-d76cf1ee936729fc6f33aada4730d3900882658c5ee24ce5d43cc53174049614",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-50e93f0cb4425ca93a93c96fad05d50a3b1182ab5f2f5e901d65fce88e2145c0-WG18-specification",
+      "source": "WG18",
+      "target": "evidence-50e93f0cb4425ca93a93c96fad05d50a3b1182ab5f2f5e901d65fce88e2145c0",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "evidence-4fc90b9b3a8c00c8a2574818dbe525105346b7a564b4e06e0378a5a32bd2681a-WG19-specification",
+      "source": "WG19",
+      "target": "evidence-4fc90b9b3a8c00c8a2574818dbe525105346b7a564b4e06e0378a5a32bd2681a",
+      "label": "Specification",
+      "directed": true
+    },
+    {
+      "id": "workflow-specification-prerequisite",
+      "source": "workflow-requirements",
+      "target": "workflow-specification",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-implementation-prerequisite",
+      "source": "workflow-specification",
+      "target": "workflow-implementation",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-correspondence-prerequisite",
+      "source": "workflow-implementation",
+      "target": "workflow-correspondence",
+      "label": "reviewed prerequisite",
+      "directed": true
+    },
+    {
+      "id": "workflow-integration-prerequisite",
+      "source": "workflow-correspondence",
+      "target": "workflow-integration",
+      "label": "reviewed prerequisite",
+      "directed": true
+    }
+  ],
+  "metadata": {
+    "verificationReport": {
+      "schemaVersion": 2,
+      "inventory": [
+        "WG16",
+        "WG17",
+        "WG18",
+        "WG19"
+      ],
+      "requirements": [
+        {
+          "id": "WG16",
+          "nodeID": "WG16",
+          "title": "Requirements review establishes an independent baseline of the subjects and directed relationships required by the selected specification scope. Each expected subject names its requirement IDs. Each expected relationship names its source, target, operation and exact implementation anchor when implemented. The baseline is reviewed independently of the architecture declarations and integration observations being checked, and is bound to the governing inputs. Compare the declared architecture against this baseline and an independently captured source index on the reviewed workspace and snapshot. An expected send relationship absent from the architecture keeps the project incomplete and returns to requirements for architecture correction through generate-architecture. An absent or unresolved baseline on existing implementation inputs keeps the applicable gates incomplete and returns to requirements. These implementation comparisons do not block source-free Specification Verification.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg16-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "correspondence": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          }
+        },
+        {
+          "id": "WG17",
+          "nodeID": "WG17",
+          "title": "An implemented architecture relationship must identify the baseline's expected operation through its exact implementation anchor, resolved against the independently captured index. An anchor for a different operation cannot satisfy the relationship even when the file, digest and declaration are otherwise valid. A mismatched operation or anchor keeps the project incomplete and returns to requirements for architecture correction through generate-architecture.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg17-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "correspondence": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          }
+        },
+        {
+          "id": "WG18",
+          "nodeID": "WG18",
+          "title": "Integration compares every observed subject-to-requirement association with the independent baseline's expected requirement IDs and the normalized specification inventory. An observed association to a different requirement, an absent expected association or an out-of-scope requirement cannot satisfy coverage. An incorrect observed requirement pair keeps integration incomplete and returns to integration; matching observed rows to one another does not establish the expected association.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg18-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "correspondence": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          }
+        },
+        {
+          "id": "WG19",
+          "nodeID": "WG19",
+          "title": "Requirements review establishes the complete applicable governing-specification closure for the selected scope, including subordinate specifications and their selected acceptance sections. Normalize that independently reviewed closure into the requirement inventory and compare it with the captured governing documents and selected sections. An omitted in-scope subordinate specification or selected acceptance section keeps the project incomplete and returns to requirements through requirements-engineering. An unavailable or unresolved closure remains incomplete; the current report's own inventory cannot serve as the independent completeness baseline.",
+          "specification": {
+            "outcome": "passed",
+            "claims": [
+              "wg19-lean"
+            ],
+            "detail": ""
+          },
+          "implementation": {
+            "outcome": "passed",
+            "claims": [
+              "routing-model"
+            ],
+            "detail": ""
+          },
+          "correspondence": {
+            "outcome": "passed",
+            "claims": [
+              "routing-bounded-correspondence"
+            ],
+            "detail": ""
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wg16-lean",
+          "requirements": [
+            "WG16"
+          ],
+          "domain": "specification.independentExpectations",
+          "method": "proof",
+          "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+          "outcome": "passed",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "missingBaselineReturnsRequirements"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "readyRequiresIndependentComparisons"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "everyExpectedEdgeIsExact"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "missingExpectedEdgeReturnsRequirements"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "validIndependentInputsCanPass"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "omittedSendWitness"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+            "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+          }
+        },
+        {
+          "id": "wg17-lean",
+          "requirements": [
+            "WG17"
+          ],
+          "domain": "specification.independentExpectations",
+          "method": "proof",
+          "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+          "outcome": "passed",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "wrongOperationAnchorReturnsRequirements"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "everyExpectedEdgeIsExact"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "unrelatedOperationAtValidAnchorWitness"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+            "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+          }
+        },
+        {
+          "id": "wg18-lean",
+          "requirements": [
+            "WG18"
+          ],
+          "domain": "specification.independentExpectations",
+          "method": "proof",
+          "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+          "outcome": "passed",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "wrongObservedPairReturnsIntegration"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "readyRequiresIndependentComparisons"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "wrongPairWitness"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+            "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+          }
+        },
+        {
+          "id": "wg19-lean",
+          "requirements": [
+            "WG19"
+          ],
+          "domain": "specification.independentExpectations",
+          "method": "proof",
+          "scope": "Independent finite comparison contract; actual parser, capture and source correspondence remain unverified",
+          "outcome": "passed",
+          "obligations": [
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "missingSubordinateSpecificationReturnsRequirements"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "sourceFreeSpecificationUnaffected"
+            },
+            {
+              "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+              "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35",
+              "selector": "omittedSubordinateSpecificationWitness"
+            }
+          ],
+          "activity": "specificationCheck",
+          "receipt": {
+            "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+            "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+          }
+        },
+        {
+          "id": "routing-model",
+          "requirements": [
+            "WG16",
+            "WG17",
+            "WG18",
+            "WG19"
+          ],
+          "domain": "generatedModel.routing",
+          "method": "proof",
+          "outcome": "passed",
+          "sourceInputs": [
+            {
+              "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+              "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+              "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+              "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+              "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+            }
+          ],
+          "modelInputs": [
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+            }
+          ],
+          "scope": "First return owner for the reviewed independent architecture routing projection. Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized.",
+          "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+          "obligations": [
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentBaselineReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentEdgeReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "wrongOperationReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentSpecificationReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "wrongPairReturnsIntegration"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "readyRequiresExactIndependentPairs"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "validWitness"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "swappedWitness"
+            }
+          ],
+          "activity": "implementationCheck",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+            "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+          }
+        },
+        {
+          "id": "routing-bounded-correspondence",
+          "requirements": [
+            "WG16",
+            "WG17",
+            "WG18",
+            "WG19"
+          ],
+          "domain": "translation.validated",
+          "method": "translationValidation",
+          "outcome": "passed",
+          "sourceInputs": [
+            {
+              "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+              "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+              "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+              "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+            },
+            {
+              "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+              "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+            }
+          ],
+          "modelInputs": [
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+            }
+          ],
+          "scope": "First return owner for the reviewed independent architecture routing projection. Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized.",
+          "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+          "obligations": [
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentBaselineReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentEdgeReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "wrongOperationReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "absentSpecificationReturnsRequirements"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "wrongPairReturnsIntegration"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "readyRequiresExactIndependentPairs"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "validWitness"
+            },
+            {
+              "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+              "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+              "selector": "swappedWitness"
+            }
+          ],
+          "activity": "correspondenceCheck",
+          "receipt": {
+            "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+            "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+          "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+          "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+          "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+        }
+      ],
+      "outcome": "incomplete",
+      "workflow": {
+        "schemaVersion": 1,
+        "stages": [
+          {
+            "id": "requirements",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-requirements"
+          },
+          {
+            "id": "specification",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-specification"
+          },
+          {
+            "id": "implementation",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-implementation"
+          },
+          {
+            "id": "correspondence",
+            "status": "passed",
+            "evidence": "passed",
+            "review": "passed",
+            "missingReviews": [],
+            "reasons": [],
+            "nodeID": "workflow-correspondence"
+          },
+          {
+            "id": "integration",
+            "status": "incomplete",
+            "evidence": "passed",
+            "review": "incomplete",
+            "missingReviews": [
+              "WG16",
+              "WG17",
+              "WG18",
+              "WG19"
+            ],
+            "reasons": [
+              "Current passed review missing for 4 requirements."
+            ],
+            "nodeID": "workflow-integration"
+          }
+        ],
+        "reviews": [
+          {
+            "schemaVersion": 1,
+            "stage": "requirements",
+            "requirements": [
+              "WG16",
+              "WG17",
+              "WG18",
+              "WG19"
+            ],
+            "decision": "passed",
+            "summary": "The four authorized criteria have distinct observable comparisons and return owners. Baseline, source index, declared architecture, observation rows and normalized specification closure remain separate. These requirement models introduce no production implementation claim.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "ARCHITECTURE.dsl",
+                "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+              }
+            ],
+            "findings": [],
+            "intent": [
+              {
+                "requirementID": "WG16",
+                "basis": "request",
+                "decision": "Require an independent requirements-reviewed architecture expectation baseline and reject omitted expected send edges. Legacy missing baselines remain incomplete, while source-free specification remains available.",
+                "rationale": "Caller explicitly requests missing-edge detection using independent authority rather than agreement among observed rows.",
+                "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+              },
+              {
+                "requirementID": "WG17",
+                "basis": "request",
+                "decision": "Reject a relationship anchored to a different operation and return to requirements/generate-architecture.",
+                "rationale": "A structurally valid declaration is insufficient when it identifies the wrong behavior.",
+                "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+              },
+              {
+                "requirementID": "WG18",
+                "basis": "request",
+                "decision": "Compare observed subject/requirement pairs to independent expectations and the normalized inventory, returning a wrong pair to integration.",
+                "rationale": "The baseline owns the expected association; observation does not create its own oracle.",
+                "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+              },
+              {
+                "requirementID": "WG19",
+                "basis": "request",
+                "decision": "Require the complete applicable governing-specification closure, including subordinate documents and selected sections; omission returns to requirements/requirements-engineering.",
+                "rationale": "The report inventory alone cannot detect its own omitted governing authority.",
+                "source": "Sources/InvarSkills/SPEC.md#independent-architecture-expectations"
+              }
+            ],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureExpectations/requirements-review.json",
+              "sha256": "7ad69daad8728175c0de6dd9235544f0dd94bf7eca0158ca50fde7710aa82665"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "specification",
+            "requirements": [
+              "WG16",
+              "WG17",
+              "WG18",
+              "WG19"
+            ],
+            "decision": "passed",
+            "summary": "Reviewed the exact independent baseline, separate observation inputs, deterministic return-owner semantics and successful original Invar Lean receipt. All thirteen named theorems elaborate; axiom output contains only propext/Quot.sound or no axioms. A satisfiable nonempty baseline passes, each requested mutation returns to the required owner, missing legacy authority remains incomplete, and source-free specification remains possible. These are requirement models; concrete baseline review authenticity, parser/capture correctness and source correspondence remain implementation obligations. TLA+ is not required because this scope adds no concurrency or temporal obligation.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/Expectations.lean",
+                "sha256": "f3e9461d33732f85f5b19c0dea0f68ecd9fd85dcbb160156dfe080a3e2ba4f35"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/requirements-review.json",
+                "sha256": "7ad69daad8728175c0de6dd9235544f0dd94bf7eca0158ca50fde7710aa82665"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/observations/lean-receipt.json",
+                "sha256": "efe927b49f837b6dbc4028475badae292166d414300be62532b9ccb79727ddc1"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/observations/lean.txt",
+                "sha256": "7d3609fd481683fc5c81e735d138d16cd56161bdff19d757a6195a6411de07c7"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/receipt-provenance.json",
+                "sha256": "ca2e5bfc563bc6dc53ae4be4cd8b449a9006102e9f65f1b1cf12d4b2e70147ac"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Specifications/ArchitectureExpectations/specification-review.json",
+              "sha256": "7c8ea11b333e4941ee8db4090bff48562bd283de0fb49e5414ad80839ef4028e"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "implementation",
+            "requirements": [
+              "WG16",
+              "WG17",
+              "WG18",
+              "WG19"
+            ],
+            "decision": "passed",
+            "summary": "Reviewed source-derived requirement-first routing against the actual production entry points and the original Invar implementationCheck receipt from run F2F22834-5C00-4FFC-8762-BAAAB47F70F4. Eight named Lean theorems establish the manual projected model; original successful execution covers all256 concrete vectors. Missing independent authority, producer edge, exact operation anchor or lower specification routes to requirements; wrong association routes to integration. Other receipt/source/capture checks are fixed valid. This review covers the bounded classifier, with broader behavior reserved for integration.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+                "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "5337cfde02a7f0555e5a4d998f855afcb7a5a01aa3654c1d61cf3e01126ee005"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/native-provenance.json",
+                "sha256": "10d7e5bb2c1ddce033efd2798a8fcbf969e6bba2d82fd67895ebeafc0d87c7ad"
+              },
+              {
+                "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+                "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+                "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+                "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+                "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/checker.txt",
+                "sha256": "cc1c0d2f376accff70dd2960d394d989a2070128447ebed15ce75de8587a5631"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/comparison.json",
+                "sha256": "08c310e298dd974aff84bdf96bbb23fb1f7a9bce31f4d319517f34c3bc07321a"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+                "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+                "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/lean.txt",
+                "sha256": "aa06d5ad1de302ea78d6326dad1ff0676e2902b37b0c899105349f0c029bef37"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/results.json",
+                "sha256": "e791ac0ab823e9efc583646480f05cb83fda8061ec8def913616185188a8182b"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/vectors.json",
+                "sha256": "fb8894665316fcc2083105bcf8131f37a793176f46782cb85b45f3a70707eacd"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Implementations/ArchitectureExpectations/implementation-review.json",
+              "sha256": "151f013fd80970a96cf902e2a752453f3415c742b03110126dc3453882765dec"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          },
+          {
+            "schemaVersion": 1,
+            "stage": "correspondence",
+            "requirements": [
+              "WG16",
+              "WG17",
+              "WG18",
+              "WG19"
+            ],
+            "decision": "passed",
+            "summary": "Passed only for the explicitly bounded first-return-owner contract. The original Invar correspondenceCheck executes identical256 vectors through the actual Python build(), a source-bound Swift6.4.1 binary compiled from the unmodified native ProjectReportAssessment and dependencies, and the exact Routing.project function checked by eight Lean theorems. All16 observed pair subsets and all16 authority/edge/anchor/specification flag combinations are exhaustive within this stated projection. Native exceptions are distinct invalid outcomes. Source-input and model-input sets match the implementation receipt exactly. This establishes semantic decision equality for these two directed relationship/two requirement shapes; arbitrary input language, source-index truth, multi-review composition, OS and UI semantics are outside this claim and remain integration concerns.",
+            "inputs": [
+              {
+                "path": "Sources/InvarSkills/SPEC.md",
+                "sha256": "6216e7a0ca7d14cdc74e109fc6898835b2afe638ec287807fe486320d49ca74d"
+              },
+              {
+                "path": "SPEC.md",
+                "sha256": "97c23cd7bda1944148a97bf78f6978d693fb337adf2d7c2ed8139f3133fe4a62"
+              },
+              {
+                "path": "Verification/Specifications/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "2a6945448481ed52783f371c01b840974566dc5ca13b3972e899a3bdf59bc4ec"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+                "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/OBLIGATIONS.md",
+                "sha256": "5337cfde02a7f0555e5a4d998f855afcb7a5a01aa3654c1d61cf3e01126ee005"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/native-provenance.json",
+                "sha256": "10d7e5bb2c1ddce033efd2798a8fcbf969e6bba2d82fd67895ebeafc0d87c7ad"
+              },
+              {
+                "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+                "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+                "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+                "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+              },
+              {
+                "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+                "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/checker.txt",
+                "sha256": "cc1c0d2f376accff70dd2960d394d989a2070128447ebed15ce75de8587a5631"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/comparison.json",
+                "sha256": "08c310e298dd974aff84bdf96bbb23fb1f7a9bce31f4d319517f34c3bc07321a"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/correspondence-receipt.json",
+                "sha256": "589bd57280c147a1683a344fcc242261f8c176c6ed5ca6938482d61f1072fcca"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/implementation-receipt.json",
+                "sha256": "c59ea83ce14a592288e96313941f5cbd08f1777e39e77c6f65eafc229b2ce347"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/lean.txt",
+                "sha256": "aa06d5ad1de302ea78d6326dad1ff0676e2902b37b0c899105349f0c029bef37"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/results.json",
+                "sha256": "e791ac0ab823e9efc583646480f05cb83fda8061ec8def913616185188a8182b"
+              },
+              {
+                "path": "Verification/Implementations/ArchitectureExpectations/observations/vectors.json",
+                "sha256": "fb8894665316fcc2083105bcf8131f37a793176f46782cb85b45f3a70707eacd"
+              }
+            ],
+            "findings": [],
+            "reference": {
+              "path": "Verification/Implementations/ArchitectureExpectations/correspondence-review.json",
+              "sha256": "ad0f71c7c0d359641ebb534f651166a6e48adda2e4de1579af7de8946f372d40"
+            },
+            "bindingComplete": true,
+            "intentComplete": true
+          }
+        ],
+        "productionInputCount": 4,
+        "coveredProductionInputCount": 4,
+        "outcome": "incomplete",
+        "returnTo": "integration"
+      },
+      "architectureInputs": [
+        {
+          "path": "ARCHITECTURE.dsl",
+          "sha256": "a636d9a17dcdd5dfa6e91a9529bbd91f6e5d1166c998baa9e9bfc4320e67bae9"
+        }
+      ],
+      "productionInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+          "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+        }
+      ],
+      "mapBinding": null,
+      "userAcceptance": {
+        "status": "notRecorded"
+      },
+      "openQuestions": []
+    }
+  }
+}

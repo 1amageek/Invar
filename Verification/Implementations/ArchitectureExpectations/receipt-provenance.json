@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "workspaceID": "ae-f4424d911edba22cb48be9cea711b9e64a96a3179adeb37ef62b628849403547",
+  "snapshotID": "B9ABB0E1-0CB5-449E-AFA9-547443597F34",
+  "planID": "51d565cbf19de3bb83b95ea2d81d70d2a1720d912353acdf4cc6d0f98fcf5795",
+  "operationID": "5081e5b618cf535718b87c598b8f6f0cfafaa66282ab203f358482e37f041505",
+  "runID": "F2F22834-5C00-4FFC-8762-BAAAB47F70F4",
+  "executionID": "6A720777-25BC-4508-820B-6440454570EA",
+  "evidenceID": "5afdde844aea778b26bf9e081549f5836e09a6286bf1924ada92b3f97a05da13",
+  "archiveID": "52c1b58991ce1c9d75fd271803dd518d95ef2709c953c5bb8ed238dfa3561766",
+  "reportID": "7d5c07b4a53e4b08bad6e2b2e82c1645a57bd523dbf410497521f4ccb19f5486",
+  "publication": {
+    "state": "committed",
+    "completion": "complete",
+    "generation": 14,
+    "viewID": "31612c4f750d8c746f473b28bed238d6fb692ce144e84b4b9ae3cc62ef6ac85c"
+  },
+  "note": "Original checker receipts and output copied byte-for-byte from the SHA256-validated Invar archive; controlled test fixture receipt claims are test input only, never adopted as real project proof."
+}

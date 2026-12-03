@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "command": [
+    "/Users/1amageek/Library/Developer/Toolchains/swift-6.4.1-RELEASE.xctoolchain/usr/bin/swiftc",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "-whole-module-optimization",
+    "-parse-as-library",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/Canonical.swift",
+    "/Users/1amageek/Desktop/Invar/Sources/VerificationCore/Domain/InvarError.swift",
+    "/Users/1amageek/Desktop/Invar/Verification/Implementations/ArchitectureExpectations/RoutingChecker.swift",
+    "-o",
+    "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-routing-checker-smrnehdc/routing-checker"
+  ],
+  "exitCode": 0,
+  "compilerVersion": "Apple Swift version 6.4.1 (swift-6.4.1-RELEASE)\nTarget: arm64-apple-macosx27.2.0",
+  "compilerSHA256": "146ec69292cf88255896ef605b11e6ef73742fd21481902d8862dde3ea158cd9",
+  "frontendSHA256": "ffebe538a7cfc15bace5596208405a9e5e7a6920108a29867f5371fd175a8e7c",
+  "inputs": [
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/RoutingChecker.swift",
+      "sha256": "e8b072f6cb6f611cf10d6617d6d142eee1e368e80a547648a6afe3162e186a7a"
+    }
+  ],
+  "binary": "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-routing-checker-smrnehdc/routing-checker",
+  "binarySHA256": "024647241e9fed3289bd8d3eef274ac3528a4c1001cbe182ab4269a7ac2d5100"
+}

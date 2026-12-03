@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "activity": "implementationCheck",
+  "executed": true,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-B",
+    "Verification/Implementations/ArchitectureExpectations/compare.py",
+    "--native",
+    "/private/var/folders/c4/bcbjzcj556d3xj45z64rzjmw0000gn/T/invar-routing-checker-smrnehdc/routing-checker",
+    "--lean",
+    "/Users/1amageek/.local/share/invar/tools/formal-575af8319bfbb264f9f60556c6973a5dc43efacb9b20e03765619ed92fbf190b/lean/bin/lean",
+    "--output",
+    "Verification/Implementations/ArchitectureExpectations/observations"
+  ],
+  "exitCode": 0,
+  "inputs": [
+    {
+      "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+      "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+      "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+      "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+    },
+    {
+      "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+      "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+      "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/OBLIGATIONS.md",
+      "sha256": "5337cfde02a7f0555e5a4d998f855afcb7a5a01aa3654c1d61cf3e01126ee005"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/compare.py",
+      "sha256": "83ad75e074b8a94211a3b7850319ed101d7aa7d507609330029a3bc44a41e046"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/RoutingChecker.swift",
+      "sha256": "e8b072f6cb6f611cf10d6617d6d142eee1e368e80a547648a6afe3162e186a7a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/native-provenance.json",
+      "sha256": "10d7e5bb2c1ddce033efd2798a8fcbf969e6bba2d82fd67895ebeafc0d87c7ad"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/tools.json",
+      "sha256": "441d9e15fb5d397a7f8098a093645af9ad67f95faca2ab9bf51d0e659f0ee336"
+    },
+    {
+      "path": "Tools/project-report.test.py",
+      "sha256": "1bccd088a624a66cec70c21ab3aa94311817f3f20f6277e952b33b10e5474bc5"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/Canonical.swift",
+      "sha256": "7636c293bcd09430725c6986291cf701af5f2225b9beada863aeb751c7a083e1"
+    },
+    {
+      "path": "Sources/VerificationCore/Domain/InvarError.swift",
+      "sha256": "95aaf29e45b572a1676c4d25516ce2c7f3f200635ff16faa487595ab634b7ccd"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/comparison.json",
+      "sha256": "08c310e298dd974aff84bdf96bbb23fb1f7a9bce31f4d319517f34c3bc07321a"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/vectors.json",
+      "sha256": "fb8894665316fcc2083105bcf8131f37a793176f46782cb85b45f3a70707eacd"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/results.json",
+      "sha256": "e791ac0ab823e9efc583646480f05cb83fda8061ec8def913616185188a8182b"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/lean.txt",
+      "sha256": "aa06d5ad1de302ea78d6326dad1ff0676e2902b37b0c899105349f0c029bef37"
+    },
+    {
+      "path": "Verification/Implementations/ArchitectureExpectations/observations/checker.txt",
+      "sha256": "cc1c0d2f376accff70dd2960d394d989a2070128447ebed15ce75de8587a5631"
+    }
+  ],
+  "claims": [
+    {
+      "id": "routing-model",
+      "requirements": [
+        "WG16",
+        "WG17",
+        "WG18",
+        "WG19"
+      ],
+      "domain": "generatedModel.routing",
+      "method": "proof",
+      "outcome": "passed",
+      "sourceInputs": [
+        {
+          "path": "Sources/InvarSkills/skills/invar/scripts/project_report.py",
+          "sha256": "7d86771325210c54d566fd471768bd50b857efbf7e1733818244d2b8cd01ebbe"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectArchitectureAssessment.swift",
+          "sha256": "5d653cf414f6e193457ec5508898876a4d88e02f43e25937f818e461cee8bfe9"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectWorkflowAssessment.swift",
+          "sha256": "961f67f6d89ad29f6454089cfa77c3af3cb857fe1f23428a893bfe91b6a4be40"
+        },
+        {
+          "path": "Sources/VerificationCore/Assessment/ProjectReportAssessment.swift",
+          "sha256": "da15b194618a6c755327c213077eed03b0ede5e8bff5413119b614dd5ce970d1"
+        }
+      ],
+      "modelInputs": [
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e"
+        }
+      ],
+      "scope": "First return owner for the reviewed independent architecture routing projection. Other stage evidence, source bytes, review binding and source snapshot are fixed valid; actual parser/OS/UI behavior outside these constructed cases is not generalized.",
+      "bounds": "Two directed relationships, two requirement IDs, all16 observed pair subsets and four independent authority/contract flags; first return owner only.",
+      "obligations": [
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "absentBaselineReturnsRequirements"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "absentEdgeReturnsRequirements"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "wrongOperationReturnsRequirements"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "absentSpecificationReturnsRequirements"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "wrongPairReturnsIntegration"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "readyRequiresExactIndependentPairs"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "validWitness"
+        },
+        {
+          "path": "Verification/Implementations/ArchitectureExpectations/Routing.lean",
+          "sha256": "8eb9d623341165bf9e1eff47fe08dab8d38314edcc74aa0fb94bb5b62a44fe5e",
+          "selector": "swappedWitness"
+        }
+      ]
+    }
+  ]
+}
