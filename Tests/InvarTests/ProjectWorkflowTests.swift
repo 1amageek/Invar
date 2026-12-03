@@ -15,6 +15,17 @@ import VerificationCore
             let bytes = try Data(contentsOf: work.appendingPathComponent(name + ".json"))
             #expect(try ProjectReportAssessment.outcome(bytes) == expected)
         }
+        for (name, owner) in [("valid", nil), ("missing-edge", "requirements"), ("operation", "requirements"),
+                              ("swapped", "integration"), ("missing-document", "requirements")] {
+            let bytes = try Data(contentsOf: work.appendingPathComponent(name + ".json"))
+            let outcome = try ProjectReportAssessment.outcome(bytes)
+            #expect(outcome == (owner == nil ? "passed" : "incomplete"))
+            let document = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            let metadata = try #require(document["metadata"] as? [String: Any])
+            let report = try #require(metadata["verificationReport"] as? [String: Any])
+            let workflow = try #require(report["workflow"] as? [String: Any])
+            #expect(workflow["returnTo"] as? String == owner)
+        }
         let bytes = try Data(contentsOf: work.appendingPathComponent("passed.json"))
         let original = try #require(JSONSerialization.jsonObject(with: bytes) as? [String:Any])
         for mutation in ["workflow","claims","review","return","generation","correspondence","missingArchitecture","unboundArchitecture","missingIntent","missingReceipts","emptyReceiptsWithClaims","bounds"] {

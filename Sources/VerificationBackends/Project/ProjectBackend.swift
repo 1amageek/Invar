@@ -100,6 +100,31 @@ public struct ProjectBackend: VerificationBackend {
                 throw InvarError("INPUT_MISMATCH", "Architecture declarations must belong to the captured workspace")
             }
         }
+        let authorities = verificationReport["requirements"].array.map { $0["authority"] }.filter { $0 != .null }
+        let selectionSources = verificationReport["specificationSelections"].array.map { $0["source"] }
+        for reference in selectionSources + authorities {
+            guard let path = reference["path"].string, let digest = reference["sha256"].string, capturedDigests[path] == digest else {
+                throw InvarError("INPUT_MISMATCH", "Governing specification is outside the captured inputs")
+            }
+        }
+        let baselineReference = verificationReport["architectureBaselineReference"]
+        if baselineReference != .null {
+            guard let path = baselineReference["path"].string, check.contracts.contains(path), let digest = baselineReference["sha256"].string,
+                  capturedDigests[path] == digest else {
+                throw InvarError("INPUT_MISMATCH", "Architecture expectations must be captured before execution")
+            }
+            let bytes = try FixedInputReader.read(context.inputRoot.appendingPathComponent(path), maximum: 5 * 1024 * 1024)
+            let sealed = try JSONDecoder().decode(JSONValue.self, from: bytes)
+            guard sealed == verificationReport["architectureBaseline"] else {
+                throw InvarError("INPUT_MISMATCH", "Architecture expectations differ from the captured baseline")
+            }
+            for item in sealed["subjects"].array where item["location"] != .null {
+                let location = item["location"]
+                guard let path = location["path"].string, let digest = location["sha256"].string, capturedDigests[path] == digest else {
+                    throw InvarError("INPUT_MISMATCH", "Expected operation anchor is outside the captured inputs")
+                }
+            }
+        }
         let reportedIndex = verificationReport["architectureIndex"]
         guard reportedIndex == architectureIndex || (reportedIndex == .null && outcome != "passed") else {
             throw InvarError("INPUT_MISMATCH", "Project architecture inventory differs from the pinned Explorer capture")
@@ -136,7 +161,7 @@ public struct ProjectBackend: VerificationBackend {
             guard Canonical.digest(bytes) == entry.digest else { throw InvarError("INPUT_MISMATCH","Project workflow modified a verification input") }
         }
         try tools()
-        let archiveBytes = try ProjectEvidenceArchive.encode(root: root,manifest: manifest,check: check,maximumBytes: context.budget.maximumOutputBytes)
+        let archiveBytes = try ProjectEvidenceArchive.encode(root: root,manifest: manifest,check: check,authorities: authorities.compactMap { $0["path"].string },maximumBytes: context.budget.maximumOutputBytes)
         let archive = try EvidenceArtifactOutput.json(archiveBytes,profile: "project-evidence/1",context: context)
         let artifact = try EvidenceArtifactOutput.json(validated,profile: "project-report/1",context: context)
         return VerificationEvidence(inputID: context.input.id,jobID: context.job.id,execution: "completed",outcome: outcome == "passed" ? "holdsWithinScope" : outcome == "failed" ? "violatedWithinScope" : "unknown",domain: "projectContract",translation: "notApplicable",scope: "Complete acceptance inventory across specification, production implementation and correspondence",adequacy: outcome == "passed" ? "completeWithinScope" : "unknown",detail: "Project verification " + outcome,assumptions: ["Configured workflow and report builder; per-requirement scope and correspondence remain in the report."],artifacts: [artifact,archive],resources: ["cpuSeconds":consumedCPU],startedAt: started,finishedAt: Canonical.date())

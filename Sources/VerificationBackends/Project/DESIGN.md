@@ -50,3 +50,5 @@ There is no shared mutable stored state or platform conditional in this componen
 ## Verification and Change Impact
 
 Tests exercise sandbox denial outside the attempt, real subprocess execution with nontrivial specification/code/correspondence outcomes, failure/timeout, changed inputs, receipt tampering, tool identity, subject binding and publication. UI checks exercise immediate destination, exact report, Back and absence of constant Map controls.
+
+Capture the reviewed architecture baseline before the run. Compare its retained content, specification references and operation source digests with the sealed inputs before publication. The report carries the actual document sections used for extraction and the source location of each acceptance condition.

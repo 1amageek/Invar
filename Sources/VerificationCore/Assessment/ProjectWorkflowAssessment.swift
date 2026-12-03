@@ -15,6 +15,13 @@ enum ProjectWorkflowAssessment {
         guard architecture.isEmpty || architecturePaths.contains("ARCHITECTURE.dsl") && architecturePaths.count == architecture.count && architecturePaths.allSatisfy({ $0.hasSuffix(".dsl") }) else {
             throw ProjectReportAssessment.invalid("Architecture inputs omit the root ARCHITECTURE.dsl or contain invalid fragments")
         }
+        let baseline = report["architectureBaseline"] as? [String: Any]
+        let selections = report["specificationSelections"] as? [[String: Any]] ?? []
+        let selectedSources = try ProjectReportAssessment.referenceKeys(selections.compactMap { $0["source"] as? [String: Any] })
+        let baselineReference = report["architectureBaselineReference"] as? [String: Any]
+        guard (baseline == nil) == (baselineReference == nil) else {
+            throw ProjectReportAssessment.invalid("Missing reviewed architecture baseline reference")
+        }
         var accepted = Dictionary(uniqueKeysWithValues: order.map { ($0,Set<String>()) }), occupied = Set<String>(), requested = Set<String>()
         for review in reviews {
             guard review["schemaVersion"] as? Int == 1, let stage = review["stage"] as? String, order.contains(stage),
@@ -25,7 +32,13 @@ enum ProjectWorkflowAssessment {
                 let complete = review["bindingComplete"] as? Bool, !complete || !inputs.isEmpty else { throw ProjectReportAssessment.invalid("Stage review lacks a current evidence binding") }
             _ = try ProjectReportAssessment.referenceKey(reference)
             let inputKeys = try ProjectReportAssessment.referenceKeys(inputs)
+            if complete, !selectedSources.isSubset(of: inputKeys) {
+                throw ProjectReportAssessment.invalid("Review omits governing specification selections")
+            }
             if complete, stage == "requirements" || stage == "integration" {
+                if let baselineReference, try !inputKeys.contains(ProjectReportAssessment.referenceKey(baselineReference)) {
+                    throw ProjectReportAssessment.invalid("Review omits the independent architecture baseline")
+                }
                 guard architectureKeys.isSubset(of: inputKeys) else { throw ProjectReportAssessment.invalid("Review omits the exact architecture inputs") }
             }
             for id in requirements { guard occupied.insert(stage + "\0" + id).inserted else { throw ProjectReportAssessment.invalid("Ambiguous overlapping stage reviews") } }
@@ -49,11 +62,16 @@ enum ProjectWorkflowAssessment {
         if production.isEmpty || !production.isSubset(of: covered) {
             for id in ["implementation","integration"] where evidence[id] == "passed" { evidence[id] = "unknown" }
         }
-        let architectureComplete = try ProjectArchitectureAssessment.complete(index: report["architectureIndex"] as? [String: Any], reviews: reviews, requirements: inventory)
+        let index = report["architectureIndex"] as? [String: Any]
+        let declarationsMatch = try ProjectArchitectureAssessment.declarationsMatch(baseline: baseline, documents: selections,
+                                                                                   index: index, requirements: inventory)
+        let requirementsReady = (production.isEmpty && baseline == nil) || declarationsMatch
+        let architectureComplete = try ProjectArchitectureAssessment.complete(index: index, reviews: reviews, requirements: inventory,
+                                                                               expectations: baseline?["subjects"] as? [[String: Any]])
         var blocked = false, returns = requested, allPassed = true
         for (index,id) in order.enumerated() {
             let review = accepted[id] == inventory ? "passed" : "incomplete"
-            let own = evidence[id] == "failed" ? "failed" : evidence[id] == "passed" && review == "passed" && !requested.contains(id) && (id != "integration" || architectureComplete) ? "passed" : "incomplete"
+            let own = evidence[id] == "failed" ? "failed" : evidence[id] == "passed" && review == "passed" && !requested.contains(id) && (id != "requirements" || requirementsReady) && (id != "integration" || architectureComplete) ? "passed" : "incomplete"
             let expected = blocked ? "blocked" : own
             guard stages[index]["status"] as? String == expected, stages[index]["evidence"] as? String == evidence[id],
                 stages[index]["review"] as? String == review else { throw ProjectReportAssessment.invalid("Workflow gate disagrees with evidence, reviews or prerequisites") }

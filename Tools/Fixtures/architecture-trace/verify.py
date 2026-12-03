@@ -43,9 +43,12 @@ if ((root / "case.txt").read_text().strip() == "generated"
         row["location"] = {"path": location["path"], "sha256": location["digest"], "line": location.get("line", 1)}
         generated_rows.append(row)
     save(Path("Verification/review.trace"), {"workspaceID": index["workspaceID"], "snapshotID": index["snapshotID"], "observations": generated_rows})
+baseline = ref("Verification/architecture.baseline")
 reviews = []
 for stage in ["requirements", "specification", "implementation", "correspondence", "integration"]:
     review = {"schemaVersion": 1, "stage": stage, "requirements": ["R01"], "decision": "passed", "summary": "Controlled architecture-integration fixture only", "inputs": [spec, architecture, source, ref("Boundary.md"), model, *receipts, *reviews], "findings": []}
+    if stage in ("requirements", "integration"):
+        review["inputs"].append(baseline)
     if stage == "requirements":
         review["intent"] = [{"requirementID": "R01", "basis": "existingSpecification", "decision": "Require complete current architecture trace", "rationale": "Controlled WG15 product-path test", "source": "SPEC.md#acceptance"}]
     if stage == "integration":
@@ -53,6 +56,8 @@ for stage in ["requirements", "specification", "implementation", "correspondence
         review["architectureTrace"] = ref("Verification/review.trace")
     reviews.append(save(run / (stage + "-review.json"), review))
 manifest = {"schemaVersion": 2, "title": "WG15 controlled normal-path fixture", "inventory": {"source": spec, "sections": [{"heading": "## Acceptance", "kind": "table"}]}, "productionInputs": [source], "architectureInputs": [architecture], "requirements": [{"id": "R01", **{phase: {"claims": [phase]} for phase in ["specification", "implementation", "correspondence"]}}], "receipts": receipts, "reviews": reviews}
+if json.loads((root / baseline["path"]).read_text()):
+    manifest["architectureBaseline"] = baseline
 save(run / "manifest.json", manifest)
 module_spec = importlib.util.spec_from_file_location("builder", root / "project_report.py")
 builder = importlib.util.module_from_spec(module_spec)

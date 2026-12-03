@@ -178,7 +178,52 @@ def architecture_index():
     return index
 
 
-def trace_observations(root, review, index, subjects, basis):
+def selection_keys(documents):
+    keys = set()
+    for document in documents:
+        ref = key(document['source'])
+        keys.add((*ref, None))
+        for section in document['sections']:
+            keys.add((*ref, json.dumps(section, sort_keys=True)))
+    return keys
+
+
+def expectation_findings(baseline, documents, subjects, ids):
+    if not baseline or baseline.get('schemaVersion') != 1 or not baseline.get('subjects'):
+        return ['requirements: capture an independent reviewed architecture baseline.']
+    findings = []
+    expected_docs = baseline.get('specifications', [])
+    wanted, selected = selection_keys(expected_docs), selection_keys(documents)
+    if not wanted or wanted != selected:
+        paths = sorted({path for path, _, _ in wanted ^ selected})
+        findings.append('requirements-engineering: reconcile governing documents and selected sections: ' + ', '.join(paths))
+    seen = set()
+    for item in baseline['subjects']:
+        identity = item['id']
+        reqs = item['requirements']
+        if identity in seen or not nonblank(identity) or not reqs or len(set(reqs)) != len(reqs):
+            raise ValueError('Invalid or duplicate expected architecture subject: ' + identity)
+        seen.add(identity)
+        if not set(reqs) <= ids:
+            findings.append('requirements-engineering: resolve governing requirements for ' + identity)
+        declared = subjects.get(identity)
+        if declared is None:
+            findings.append('generate-architecture: missing expected subject or directed relationship ' + identity)
+            continue
+        if declared['kind'] == 'relationship' or any(field in item for field in ('source', 'target', 'operation', 'location')):
+            location = item.get('location', {})
+            anchored = any((ref.get('path'), ref.get('digest'), ref.get('line')) ==
+                           (location.get('path'), location.get('sha256'), location.get('line'))
+                           for ref in declared.get('citations', []))
+            if (declared['kind'] != 'relationship' or not nonblank(item.get('operation'))
+                    or not all(nonblank(item.get(field)) and item[field] == declared.get(field) for field in ('source', 'target'))
+                    or item['operation'] != declared['name'] or type(location.get('line')) is not int
+                    or location['line'] < 1 or not anchored):
+                findings.append('generate-architecture: reconcile endpoints, operation and implementation anchor for ' + identity)
+    return findings
+
+
+def trace_observations(root, review, index, subjects, basis, expectations=None):
     trace = review.get('architectureTrace', {})
     if (not index or not isinstance(trace, dict)
             or any(trace.get(field) != index[field] for field in ('workspaceID', 'snapshotID'))):
@@ -194,7 +239,8 @@ def trace_observations(root, review, index, subjects, basis):
         subject = subjects.get(identity)
         requirement_ids = row.get('requirements')
         if (not subject or identity in observed or not isinstance(requirement_ids, list)
-                or not requirement_ids or not set(requirement_ids) <= set(review['requirements'])):
+                or not requirement_ids or len(set(requirement_ids)) != len(requirement_ids)
+                or not set(requirement_ids) <= set(review['requirements'])):
             return set()
         for field in ('owned', 'dependencies'):
             actual = row.get(field)
@@ -206,6 +252,11 @@ def trace_observations(root, review, index, subjects, basis):
         location = row.get('location')
         if not isinstance(location, dict):
             return set()
+        if expectations is not None:
+            expected = expectations.get(identity)
+            if (not expected or not set(requirement_ids) <= set(expected['requirements'])
+                    or ('location' in expected and expected['location'] != location)):
+                return set()
         ref = {field: location.get(field) for field in ('path', 'sha256')}
         line = location.get('line')
         if key(ref) not in basis or type(line) is not int or line < 1:
@@ -230,14 +281,17 @@ def trace_observations(root, review, index, subjects, basis):
     return observed
 
 
-def workflow(root, manifest, rows, claims, receipts, production, architecture, index):
+def workflow(root, manifest, rows, claims, receipts, production, architecture, index, baseline, documents):
     subjects = {item['id']: item for item in index['subjects']} if index else {}
     if index and len(subjects) != len(index['subjects']):
         raise ValueError('Duplicate architecture subject')
     observed_subjects = set()
-    traced_requirements = set()
+    expected_subjects = {item['id']: item for item in (baseline or {}).get('subjects', [])}
+    expected_pairs = {(subject, req) for subject, item in expected_subjects.items() for req in item['requirements']}
+    observed_pairs = set()
     ids = {row['id'] for row in rows}
-    base = {key(manifest['inventory']['source'])} | {key(value) for value in manifest.get('governingDocuments', [])}
+    baseline_findings = expectation_findings(baseline, documents, subjects, ids) if production or baseline else []
+    base = {key(item['source']) for item in documents} | {key(value) for value in manifest.get('governingDocuments', [])}
     reviews, occupied, requested = [], set(), []
     for reference in manifest.get('reviews', []):
         review = json.loads(read(root, reference))
@@ -257,6 +311,8 @@ def workflow(root, manifest, rows, claims, receipts, production, architecture, i
         needed = set(base)
         if stage in {'requirements', 'integration'}:
             needed |= architecture
+            if 'architectureBaseline' in manifest:
+                needed.add(key(manifest['architectureBaseline']))
         if stage in {'implementation', 'correspondence', 'integration'}:
             needed |= production
         phases = PHASES if stage == 'integration' else ('implementation', 'correspondence') if stage == 'correspondence' else (stage,)
@@ -284,10 +340,10 @@ def workflow(root, manifest, rows, claims, receipts, production, architecture, i
                     trace = json.loads(read(root, reference_to_trace))
             review = {**review, 'architectureTraceReference': reference_to_trace, 'architectureTrace': trace}
         if stage == 'integration' and decision == 'passed' and needed <= basis:
-            matched = trace_observations(root, review, index, subjects, basis)
+            matched = trace_observations(root, review, index, subjects, basis, expected_subjects)
             observed_subjects.update(matched)
             if matched:
-                traced_requirements.update(identity for row in review['architectureTrace']['observations'] for identity in row['requirements'])
+                observed_pairs.update((row['id'], req) for row in review['architectureTrace']['observations'] for req in row['requirements'])
             review = {**review, 'validatedSubjectIDs': sorted(matched)}
         reviews.append({**review, 'reference': reference, 'bindingComplete': needed <= basis,
                         'intentComplete': intent_complete})
@@ -324,8 +380,11 @@ def workflow(root, manifest, rows, claims, receipts, production, architecture, i
             reasons.append('Current passed review missing for ' + str(len(missing)) + ' requirements.')
         if evidence[stage] != 'passed':
             reasons.append('Required evidence is ' + evidence[stage] + '.')
-        if stage == 'integration' and (not subjects or observed_subjects != subjects.keys() or traced_requirements != ids):
-            reasons.append('Missing reviewed architecture traces for the pinned subjects or governing requirements.')
+        if stage == 'requirements':
+            reasons.extend(baseline_findings)
+        if stage == 'integration' and (not subjects or observed_subjects != subjects.keys()
+                                       or observed_pairs != expected_pairs or {req for _, req in observed_pairs} != ids):
+            reasons.append('integration: reconcile observed subject/requirement pairs and locations against the reviewed baseline.')
         if stage == 'requirements' and not architecture:
             reasons.append('Create and review the root ARCHITECTURE.dsl alongside SPEC.md.')
         if stage == 'implementation' and (not production or missing_sources):
@@ -372,11 +431,11 @@ def inventory(text, sections):
                         raise ValueError('Requirement table row has no text: ' + cells[0])
                     title = cells[1]
                     condition = ' | '.join(cells[2:]) or title
-                    entries.append({'id': cells[0], 'title': title, 'condition': condition, 'line': number + 1})
+                    entries.append({'id': cells[0], 'title': title, 'condition': condition, 'line': number + 1, 'heading': section['heading'], 'statement': line})
             elif section['kind'] == 'bullets':
                 if line.startswith('- '):
                     count += 1
-                    entries.append({'id': section['prefix'] + str(count).zfill(2), 'title': line[2:], 'condition': line[2:], 'line': number + 1})
+                    entries.append({'id': section['prefix'] + str(count).zfill(2), 'title': line[2:], 'condition': line[2:], 'line': number + 1, 'heading': section['heading'], 'statement': line})
             else:
                 raise ValueError('Unsupported acceptance inventory format')
     ids = [entry['id'] for entry in entries]
@@ -396,12 +455,44 @@ def build(root, manifest):
     root = Path(root).resolve(strict=True)
     if manifest.get('schemaVersion') != 2:
         raise ValueError('Unsupported project manifest version')
-    specification = read(root, manifest['inventory']['source']).decode('utf-8')
-    expected = inventory(specification, manifest['inventory']['sections'])
-    requirements = manifest['requirements']
+    inventory_input = manifest['inventory']
+    documents = [{'source': inventory_input['source'], 'sections': inventory_input['sections']},
+                 *inventory_input.get('documents', [])]
+    baseline_ref = manifest.get('architectureBaseline')
+    baseline = json.loads(read(root, baseline_ref)) if baseline_ref is not None else None
+    if baseline_ref is not None and not isinstance(baseline, dict):
+        raise ValueError('Invalid architecture baseline')
+    reference_set(root, [doc['source'] for doc in documents])
+    def extract(document):
+        content = read(root, document['source']).decode('utf-8')
+        return [{**row, 'source': document['source']} for row in inventory(content, document['sections'])] if document['sections'] else []
+    expected = [row for doc in documents for row in extract(doc)]
+    actual_ids = {row['id'] for row in expected}
+    if len(expected) != len(actual_ids):
+        raise ValueError('Duplicate requirement across specification documents')
+    requirements = list(manifest['requirements'])
     ids = [entry['id'] for entry in requirements]
-    if len(ids) != len(set(ids)) or set(ids) != {entry['id'] for entry in expected}:
+    if len(ids) != len(set(ids)) or not actual_ids <= set(ids):
         raise ValueError('Requirements differ from the complete acceptance inventory')
+    # Preserve known requirements even when their owning section was dropped from the execution manifest.
+    known = {row['id']: row for row in expected}
+    actual_selections = selection_keys(documents)
+    for doc in (baseline or {}).get('specifications', []):
+        if selection_keys([doc]) <= actual_selections:
+            continue
+        if not (root / doc['source']['path']).is_file():
+            continue
+        for row in extract(doc):
+            if row['id'] in known and known[row['id']] != row:
+                raise ValueError('Conflicting governing requirement: ' + row['id'])
+            known[row['id']] = row
+    expected = list(known.values())
+    if not expected or not set(ids) <= known.keys():
+        raise ValueError('Requirements differ from the complete acceptance inventory')
+    for identity in sorted(known.keys() - set(ids)):
+        requirements.append({'id': identity, **{phase: {'claims': [], 'reason': 'Governing acceptance section omitted from execution inventory.'}
+                                               for phase in PHASES}})
+    ids = list(known)
     for reference in manifest.get('governingDocuments', []):
         read(root, reference)
     architecture_inputs = manifest.get('architectureInputs', [])
@@ -435,11 +526,12 @@ def build(root, manifest):
     rows = []
     groups = {}
     claim_bindings = {}
-    source = manifest['inventory']['source']['path']
     by_id = {entry['id']: entry for entry in expected}
     for requirement in requirements:
         identity = requirement['id']
-        row = {'id': identity, 'nodeID': identity, 'title': requirement.get('title', by_id[identity]['title'])}
+        authority = by_id[identity]
+        row = {'id': identity, 'nodeID': identity, 'title': requirement.get('title', authority['title']),
+               'authority': {**authority['source'], 'line': authority['line']}}
         for phase in PHASES:
             assessment = requirement[phase]
             used = []
@@ -477,7 +569,7 @@ def build(root, manifest):
                 if not implementation or implementation != correspondence:
                     raise ValueError('Correspondence does not bind the checked implementation sources/models')
         outcome = aggregate([row[phase]['outcome'] for phase in PHASES])
-        details = {'requirement': source + ':' + str(by_id[identity]['line']), 'condition': by_id[identity]['condition'],
+        details = {'requirement': by_id[identity]['source']['path'] + ':' + str(by_id[identity]['line']), 'condition': by_id[identity]['condition'],
                    **{phase: row[phase] for phase in PHASES}, 'overall': outcome}
         nodes.append({'id': identity, 'label': identity + ' · ' + row['title'], 'role': 'requirement', 'details': details})
         if requirement.get('group'):
@@ -501,7 +593,26 @@ def build(root, manifest):
             edges.append({'id': identity + '-' + phase, 'source': identity, 'target': phase, 'role': phase, 'directed': True,
                           'label': str(passed) + '/' + str(len(group['requirements'])) + ' verified'})
     index = architecture_index()
-    gates = workflow(root, manifest, rows, claims, receipts, production, architecture, index)
+    # Markdown can be authoritative without producing a source-code entity in Explorer.
+    indexed_documents = {}
+    for subject in (index or {}).get('subjects', []):
+        for cite in subject.get('citations', []):
+            if cite.get('entityID'):
+                indexed_documents.setdefault((cite['path'], cite['digest']), set()).add(cite['entityID'])
+    for entry in expected:
+        identity, source = entry['id'], entry['source']
+        node_id = 'specification-clause-' + identity
+        node = {'id': node_id, 'role': 'governing specification',
+                'label': identity + ' · ' + source['path'] + ':' + str(entry['line']),
+                'details': {'heading': entry['heading'], 'statement': entry['statement'],
+                            'path': source['path'], 'line': entry['line'], 'sha256': source['sha256']}}
+        entities = indexed_documents.get(key(source), set())
+        if len(entities) == 1:
+            node['source'] = {'entityID': next(iter(entities)), 'snapshotID': index['snapshotID']}
+        nodes.append(node)
+        edges.append({'id': node_id + '-defines', 'source': node_id, 'target': identity,
+                      'label': 'Defines acceptance', 'directed': True})
+    gates = workflow(root, manifest, rows, claims, receipts, production, architecture, index, baseline, documents)
     verdict = gates['outcome']
     acceptance = user_acceptance(root, manifest, gates['reviews'])
     acceptance_label = {'notRecorded': 'Not recorded', 'accepted': 'Accepted', 'changesRequested': 'Changes requested'}
@@ -520,15 +631,20 @@ def build(root, manifest):
             edges.append({'id': node_id + '-requirement', 'source': node_id, 'target': identity,
                           'label': 'Defines', 'directed': True})
 
+    # Supporting executions remain navigable even when no formal assessment can use them.
+    for claim in claims.values():
+        if claim['activity'] == 'regression':
+            claim_bindings[claim['id']] = [(req, 'regression') for req in claim['requirements']]
     source_nodes = set()
     for claim_id, bound in claim_bindings.items():
         claim = claims[claim_id]
         node_id = 'evidence-' + hashlib.sha256(claim_id.encode()).hexdigest()
-        nodes.append({'id': node_id, 'label': claim_id, 'role': 'verification evidence', 'details': claim})
+        label = claim_id + ' · ' + claim['outcome'] if claim['activity'] == 'regression' else claim_id
+        nodes.append({'id': node_id, 'label': label, 'role': 'verification evidence', 'details': claim})
         for identity, phase in bound:
             edges.append({'id': node_id + '-' + identity + '-' + phase, 'source': identity, 'target': node_id,
                           'label': phase.title(), 'directed': True})
-        if claim['outcome'] != 'passed' or claim['activity'] == 'specificationCheck':
+        if claim['outcome'] != 'passed' or claim['activity'] in {'specificationCheck', 'regression'}:
             continue
         for source_input in claim['sourceInputs']:
             source_id = 'source-' + hashlib.sha256(source_input['path'].encode()).hexdigest()
@@ -547,6 +663,9 @@ def build(root, manifest):
             for row in review['architectureTrace']['observations']:
                 if row['id'] in validated:
                     observations.setdefault(row['id'], []).append(row)
+        reviewed_requirements = {req for review in gates['reviews'] if review['stage'] == 'requirements'
+                                 and review['bindingComplete'] and review['intentComplete'] for req in review['requirements']}
+        expectations = {item['id']: item for item in (baseline or {}).get('subjects', [])}
         for subject in index['subjects']:
             subject_id = subject['id']
             node_id = 'architecture-' + subject_id
@@ -554,12 +673,21 @@ def build(root, manifest):
             details = {**subject, 'status': 'reviewed' if checked else 'incomplete',
                        'locations': [row['location'] for row in checked]}
             node = {'id': node_id, 'label': subject['name'], 'role': 'architecture ' + subject['kind'], 'details': details}
-            if subject['kind'] != 'relationship':
+            if subject['kind'] == 'relationship':
+                location = expectations.get(subject_id, {}).get('location', {})
+                for cite in subject['citations']:
+                    if (cite.get('entityID') and (cite['path'], cite['digest'], cite['line'])
+                            == (location.get('path'), location.get('sha256'), location.get('line'))):
+                        node['source'] = {'entityID': cite['entityID'], 'snapshotID': index['snapshotID']}
+                        break
+            else:
                 node['source'] = {'entityID': subject.get('entryID', subject_id), 'snapshotID': index['snapshotID']}
             nodes.append(node)
-            for requirement in sorted({identity for row in checked for identity in row['requirements']}):
+            observed = {identity for row in checked for identity in row['requirements']}
+            scoped = set(expectations.get(subject_id, {}).get('requirements', [])) & reviewed_requirements
+            for requirement in sorted(observed | scoped):
                 edges.append({'id': node_id + '-' + requirement, 'source': requirement, 'target': node_id,
-                              'label': 'Reviewed architecture', 'directed': True})
+                              'label': 'Reviewed architecture' if requirement in observed else 'Expected architecture', 'directed': True})
     for stage_number, stage in enumerate(gates['stages']):
         identity = 'workflow-' + stage['id']
         stage['nodeID'] = identity
@@ -570,7 +698,8 @@ def build(root, manifest):
     document = {'schemaVersion': '1', 'kind': 'proofDependencies', 'title': manifest['title'], 'nodes': nodes, 'edges': edges,
                 'metadata': {'verificationReport': {'schemaVersion': 2, 'inventory': [entry['id'] for entry in expected],
                     'requirements': rows, 'evidence': list(claims.values()), 'receipts': receipts, 'outcome': verdict,
-                    'workflow': gates, 'architectureIndex': index, 'architectureInputs': architecture_inputs, 'productionInputs': manifest['productionInputs'],
+                    'workflow': gates, 'architectureBaselineReference': baseline_ref, 'architectureBaseline': baseline,
+                    'specificationSelections': documents, 'architectureIndex': index, 'architectureInputs': architecture_inputs, 'productionInputs': manifest['productionInputs'],
                     'mapBinding': manifest.get('mapBinding'), 'userAcceptance': acceptance, 'openQuestions': []}}}
     return document
 

@@ -21,6 +21,8 @@ For each C2 view, identify the real execution and data ownership boundaries. Rev
 
 Apply the [C1/C2 icon contract](references/structurizr.md#c1c2-icon-contract) to choose only evidence-backed roles and check their 3D rendering in the same Explorer snapshot as the reviewed declarations. Include any missing role support or display mismatch in the architecture review.
 
+Reconcile the independently inventoried operations in both directions. For each send, call or write, match the initiating and receiving owners, operation and effective resource. For a queue trace both the publisher and subscription on the same topic. Bind each directed edge to the implementation line for its own operation. Return missing edges and incorrect citations to architecture design in the requirements stage.
+
 Cite the exact source or effective configuration line for each implemented relationship and a governing source for each external boundary. On selection, compare owned declarations with containment and outbound peers with dependencies. Pass the original subject and relation identities to the integration review.
 
 Validate the saved root with an available Structurizr parser (with the standalone CLI: `structurizr.sh validate -workspace ARCHITECTURE.dsl`). Follow citations back to the requirement, source or binding that supports each claim.

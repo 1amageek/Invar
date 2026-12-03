@@ -81,7 +81,9 @@ for mode in args.case or ['valid', 'missing', 'stale', 'ownership', 'generated']
     (workspace / 'Verification/Project').mkdir(parents=True)
     project = {'id': 'wg15-controlled-normal-path', 'subjectID': 'pending-subject', 'command': [str(interpreter), 'runner.py'], 'toolDigests': tools, 'reportBuilder': str(workspace / 'project_report.py'), 'reportBuilderInterpreter': str(interpreter), 'report': 'Verification/Project/Report.json', 'contracts': ['SPEC.md', 'ARCHITECTURE.dsl', 'Boundary.md', 'Runner.swift', 'model.json', 'case.txt', 'runner.py', 'project_report.py'], 'budget': budget, 'required': True}
     configuration = workspace / 'Verification/Project/invar.json'
-    project['contracts'].append('Verification/review.trace')
+    project['contracts'].extend(['Verification/review.trace', 'Verification/architecture.baseline'])
+    baseline_path = workspace / 'Verification/architecture.baseline'
+    baseline_path.write_text('{}')
     (workspace / 'Verification/review.trace').write_text('{}')
     configuration.write_text(json.dumps({'schemaVersion': 1, 'project': project}, indent=2))
     with installed(BINARY, workspace, state, command_timeout=60) as (invoke, read, post):
@@ -116,6 +118,19 @@ for mode in args.case or ['valid', 'missing', 'stale', 'ownership', 'generated']
             assert current == probe_info['input']['snapshotID']
             (observations / ('observed-discovery-' + str(settle) + '.json')).write_text(json.dumps({'plan': probe_plan, 'run': probe_run, 'publication': probe_publication, 'report': probe_report}, indent=2))
             assert subjects, index
+            operations = {'Uses': ('Operator', 'Fixture'), 'Starts': ('Operator', 'Worker'), 'Writes': ('Worker', 'Store')}
+            by_name = {subject['name']: subject['id'] for subject in subjects}
+            expectations = []
+            for name in ['Operator', 'Fixture', 'Worker', 'Store', *operations]:
+                row = {'id': by_name[name], 'requirements': ['R01']}
+                if name in operations:
+                    sender, receiver = operations[name]
+                    row.update(source=by_name[sender], target=by_name[receiver], operation=name,
+                               location={'path': 'Runner.swift', 'sha256': digest, 'line': 1})
+                expectations.append(row)
+            baseline_path.write_text(json.dumps({'schemaVersion': 1, 'subjects': expectations, 'specifications': [
+                {'source': {'path': 'SPEC.md', 'sha256': hashlib.sha256((workspace / 'SPEC.md').read_bytes()).hexdigest()},
+                 'sections': [{'heading': '## Acceptance', 'kind': 'table'}]}]}))
             navigation = []
             trace_rows = []
             for subject in subjects:

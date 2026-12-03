@@ -14,6 +14,8 @@ Own the meaning, validity, and revision of requirements, not implementation boun
 4. [Validate](references/validation.md) against stakeholder intent; ask the user only about unresolved choices that change an observable acceptance result. Return the decision, rationale and authority per SPEC.md requirement ID.
 5. [Manage](references/management.md) baseline revisions, provenance and traceability.
 
+For an existing product, reconcile the observed paths with the applicable governing documents. Resolve a root index to the exact owning document, section and requirement ID. Record observable success and applicable failure, retry and boundary conditions. Treat behavior supported only by code as an observation pending an authority decision. Return the reviewed document selections and requirement-to-subject mappings to the workflow.
+
 ## Integration
 Use the [shared contract](../scope-management/references/requirements-and-scope.md). Return a Requirements Baseline to the caller. Resolve requirement questions returned by the caller and revise the baseline when authorized.
 

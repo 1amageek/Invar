@@ -53,7 +53,13 @@ class ProjectReportTests(unittest.TestCase):
         env = patch.dict(os.environ, {'INVAR_ARCHITECTURE_INDEX': str(self.index_path)})
         env.start()
         self.addCleanup(env.stop)
+        self.expectations = {'schemaVersion': 1, 'specifications': [copy.deepcopy(self.manifest['inventory'])],
+                             'subjects': [{'id': 'sample', 'requirements': ['R01', 'R02']}]}
+        self.save_baseline()
         self.make_reviews()
+
+    def save_baseline(self):
+        self.manifest['architectureBaseline'] = self.write('architecture.baseline', json.dumps(self.expectations))
 
     def write(self, path, data):
         (self.root / path).write_text(data)
@@ -77,7 +83,8 @@ class ProjectReportTests(unittest.TestCase):
         for stage in module.STAGES:
             architecture = self.manifest.get('architectureInputs', []) if stage in {'requirements', 'integration'} else []
             review = {'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'], 'decision': 'passed', 'summary': 'Reviewed controlled fixture scope',
-                      'findings': [], 'inputs': [self.specification, *architecture, *self.manifest['productionInputs'], *self.manifest['receipts'], *self.manifest['reviews']]}
+                      'findings': [], 'inputs': [self.specification, *[doc['source'] for doc in self.manifest['inventory'].get('documents', [])],
+                                            *([self.manifest['architectureBaseline']] if architecture and 'architectureBaseline' in self.manifest else []), *architecture, *self.manifest['productionInputs'], *self.manifest['receipts'], *self.manifest['reviews']]}
             if stage == 'integration':
                 trace_ref = self.write('review.trace', json.dumps(self.trace()))
                 review['architectureTrace'] = trace_ref
@@ -136,6 +143,85 @@ class ProjectReportTests(unittest.TestCase):
             with self.subTest(mutation):
                 self.assertEqual(outcome(index, trace), ('incomplete', 'integration'))
 
+    def routing_fixture(self, mutation):
+        # Author the expected operations before building the observed model and navigation records.
+        source = self.write('Queue.swift', 'send(recordings)\nsubscribe(recordings)\nsend(extraction)\n')
+        section = [{'heading': '## Acceptance', 'kind': 'table'}]
+        spec = self.write('Worker.md', '## Acceptance\n| R02 | Consume | Consume recording jobs |\n')
+        primary = self.write('Queue.md', '## Acceptance\n| R01 | Send | Publish recording jobs |\n')
+        root = self.write('Index.md', 'See Queue.md and Worker.md.\n')
+        docs = [{'source': primary, 'sections': section}, {'source': spec, 'sections': section}]
+        self.specification = root
+        self.manifest['inventory'] = {'source': root, 'sections': [], 'documents': docs}
+        send = {'id': 'send', 'requirements': ['R01'], 'source': 'web', 'target': 'queue',
+                'operation': 'Send work', 'location': {**source, 'line': 1}}
+        consume = {'id': 'consume', 'requirements': ['R02'], 'source': 'queue', 'target': 'worker',
+                   'operation': 'Consume work', 'location': {**source, 'line': 2}}
+        self.expectations.update(specifications=[{'source': root, 'sections': []}, *docs], subjects=[send, consume])
+        self.save_baseline()
+        def declaration(identity, name, origin, destination, line):
+            return {'id': identity, 'name': name, 'kind': 'relationship', 'source': origin, 'target': destination,
+                    'owned': [], 'dependencies': [], 'citations': [{'path': source['path'], 'digest': source['sha256'], 'line': line}]}
+        indexed = [declaration('send', 'Send work', 'web', 'queue', 1),
+                   declaration('consume', 'Consume work', 'queue', 'worker', 3 if mutation == 'operation' else 2)]
+        if mutation == 'missing-edge':
+            indexed.pop(0)
+        if mutation == 'missing-document':
+            docs.pop()
+            self.manifest['requirements'].pop()
+            # The runner also drops the omitted requirement from its receipts and observations.
+            for phase in module.PHASES:
+                self.receipts[phase]['claims'].pop()
+                self.update_receipt(phase)
+        self.index_path.write_text(json.dumps({**self.trace_index, 'subjects': indexed}))
+        ids = [row['id'] for row in self.manifest['requirements']]
+        trace = {'workspaceID': 'test-workspace', 'snapshotID': 'test-snapshot', 'observations': []}
+        for row in indexed:
+            requirement = 'R01' if row['id'] == 'send' else 'R02'
+            if mutation == 'swapped':
+                requirement = 'R02' if requirement == 'R01' else 'R01'
+            trace['observations'].append({'id': row['id'], 'requirements': [requirement if requirement in ids else ids[0]],
+                'source': row['source'], 'target': row['target'], 'owned': [], 'dependencies': [],
+                'location': {**source, 'line': row['citations'][0]['line']}})
+        self.trace = lambda: trace
+        self.manifest['governingDocuments'] = [source]
+        self.make_reviews()
+        for index, ref in enumerate(self.manifest['reviews']):
+            review = json.loads((self.root / ref['path']).read_text())
+            review['inputs'] = [item for item in review['inputs'] if not item['path'].endswith('-review.json')]
+            if review['stage'] == 'integration':
+                review['inputs'].extend(self.manifest['reviews'][:index])
+            review['inputs'].append(source)
+            review['requirements'] = ids
+            if 'intent' in review:
+                review['intent'] = [row for row in review['intent'] if row['requirementID'] in ids]
+            self.manifest['reviews'][index] = self.write(ref['path'], json.dumps(review))
+        return module.build(self.root, self.manifest)
+
+    def test_independent_expectations_route_to_the_owning_stage(self):
+        for mutation, stage, owner in [('valid', None, None), ('missing-edge', 'requirements', 'generate-architecture'),
+                                       ('operation', 'requirements', 'generate-architecture'),
+                                       ('swapped', 'integration', 'integration'),
+                                       ('missing-document', 'requirements', 'requirements-engineering')]:
+            with self.subTest(mutation=mutation):
+                case = ProjectReportTests()
+                case.setUp()
+                try:
+                    doc = case.routing_fixture(mutation)
+                    workflow = doc['metadata']['verificationReport']['workflow']
+                    self.assertEqual(workflow['returnTo'], stage)
+                    if stage:
+                        reasons = next(item['reasons'] for item in workflow['stages'] if item['id'] == stage)
+                        self.assertTrue(any(owner in reason for reason in reasons), reasons)
+                    else:
+                        self.assertEqual(workflow['outcome'], 'passed')
+                        self.assertEqual(next(n for n in doc['nodes'] if n['id'] == 'R02')['details']['requirement'], 'Worker.md:2')
+                        clause = next(n['details'] for n in doc['nodes'] if n['id'] == 'specification-clause-R02')
+                        self.assertEqual((clause['path'], clause['heading'], clause['statement']),
+                                         ('Worker.md', '## Acceptance', '| R02 | Consume | Consume recording jobs |'))
+                finally:
+                    case.doCleanups()
+
     def test_unanswered_intent_blocks_even_successful_checker_evidence(self):
         def mark_pending(review):
             review['intent'][0]['basis'] = 'pending'
@@ -173,7 +259,7 @@ class ProjectReportTests(unittest.TestCase):
             self.write(stage + '-review.json', json.dumps({
                 'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'],
                 'decision': 'passed', 'summary': 'Reviewed independent contracts',
-                'inputs': [self.specification, reference], 'findings': [],
+                'inputs': [self.specification, reference, *([self.manifest['architectureBaseline']] if stage == 'requirements' else [])], 'findings': [],
                 **({'intent': self.intent()} if stage == 'requirements' else {}),
             }))
             for stage, reference in [('requirements', self.architecture), ('specification', spec_reference)]
@@ -201,7 +287,7 @@ class ProjectReportTests(unittest.TestCase):
                 'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'],
                 'decision': 'changesRequested' if is_implementation else 'passed',
                 'summary': 'Fix the affected source' if is_implementation else 'Reviewed available evidence',
-                'inputs': [self.specification, self.architecture, *self.manifest['productionInputs'],
+                'inputs': [self.specification, self.architecture, self.manifest['architectureBaseline'], *self.manifest['productionInputs'],
                            *self.manifest['receipts'], *self.manifest['reviews']],
                 'findings': [{'requirementID': 'R01', 'returnTo': 'implementation', 'reason': 'Behavior review found a defect'}]
                             if is_implementation else [],
@@ -231,7 +317,7 @@ class ProjectReportTests(unittest.TestCase):
                 'schemaVersion': 1, 'stage': stage, 'requirements': ['R01', 'R02'],
                 'decision': 'passed', 'summary': 'Reviewed fixed inputs and retained evidence',
                 **({'architectureTrace': trace_ref} if stage == 'integration' else {}),
-                'inputs': [self.specification, self.architecture, *self.manifest['productionInputs'],
+                'inputs': [self.specification, self.architecture, self.manifest['architectureBaseline'], *self.manifest['productionInputs'],
                            *self.manifest['receipts'], *self.manifest['reviews'], *([trace_ref] if stage == 'integration' else [])], 'findings': [],
             })))
         current = self.build()['workflow']
@@ -395,6 +481,30 @@ class ProjectReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.build()
 
+    def test_supporting_result_and_expected_association_remain_visible_before_integration(self):
+        regression = {'id': 'recording-test', 'requirements': ['R02'], 'domain': 'regression.unit',
+                      'outcome': 'passed', 'scope': 'Local behavior only', 'method': 'test'}
+        receipt = {'schemaVersion': 2, 'activity': 'regression', 'command': ['test'], 'executed': True, 'exitCode': 0,
+                   'inputs': [self.source], 'outputs': [self.log], 'claims': [regression]}
+        self.manifest['receipts'] = [self.write('supporting.json', json.dumps(receipt))]
+        for requirement in self.manifest['requirements']:
+            for phase in module.PHASES:
+                requirement[phase] = {'claims': [], 'reason': 'Formal evidence pending'}
+        self.make_reviews()
+        self.manifest['reviews'] = self.manifest['reviews'][:1]
+        doc = module.build(self.root, self.manifest)
+        result = next(node for node in doc['nodes'] if node['role'] == 'verification evidence')
+        self.assertEqual(result['details']['outcome'], 'passed')
+        edges = {(e['source'], e['target'], e['label']) for e in doc['edges']}
+        self.assertIn(('R02', result['id'], 'Regression'), edges)
+        self.assertIn(('R02', 'architecture-sample', 'Expected architecture'), edges)
+        self.assertEqual(doc['metadata']['verificationReport']['workflow']['returnTo'], 'specification')
+
+    def test_existing_input_with_no_independent_baseline_returns_to_requirements(self):
+        del self.manifest['architectureBaseline']
+        self.make_reviews()
+        self.assertEqual(self.build()['workflow']['returnTo'], 'requirements')
+
     def test_regression_claim_cannot_replace_a_formal_claim(self):
         self.receipt['claims'][0]['domain'] = 'regression.unit'
         self.update_receipt()
@@ -509,6 +619,13 @@ if __name__ == '__main__':
         fixture = ProjectReportTests()
         fixture.setUp()
         try:
+            for mutation in ('valid', 'missing-edge', 'operation', 'swapped', 'missing-document'):
+                case = ProjectReportTests()
+                case.setUp()
+                try:
+                    (destination / (mutation + '.json')).write_text(json.dumps(case.routing_fixture(mutation)))
+                finally:
+                    case.doCleanups()
             (destination / 'passed.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))
             fixture.manifest['reviews'] = []
             (destination / 'incomplete.json').write_text(json.dumps(module.build(fixture.root, fixture.manifest)))

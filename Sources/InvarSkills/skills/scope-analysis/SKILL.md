@@ -14,6 +14,8 @@ Select only the phases needed. Reuse valid evidence supplied by the caller; reas
 3. [Impact analysis](references/impact-analysis.md): inspect dependencies and affected behavior; refine the candidate boundary.
 4. [Change verification](references/change-verification.md): compare actual changes and evidence with the current baseline; check forward and reverse traceability.
 
+For an existing-product audit, start from the scoped routes, subscriptions, effective configuration and persistent effects even when there is no diff. Trace each operation forwards and backwards to its owner and resource. Return the expected subjects and directed operations with exact source anchors, governing requirement candidates, justified exclusions and unresolved behavior. Derive this inventory independently of the current diagram.
+
 ## Integration
 Use the [shared contract](../scope-management/references/requirements-and-scope.md). Accept a Requirements Baseline or clearly authorized direct request, and a Scope Baseline for actual verification. Return Analysis Findings or Verification Findings. Return unresolved decisions to the caller.
 

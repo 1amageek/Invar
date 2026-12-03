@@ -3,8 +3,8 @@ import VerificationCore
 
 /// Retains the independently validated receipt closure after attempt cleanup.
 enum ProjectEvidenceArchive {
-    static func encode(root: URL,manifest: String,check: ProjectCheck,maximumBytes: Int) throws -> Data {
-        var paths = Set(check.contracts + [manifest,check.report])
+    static func encode(root: URL,manifest: String,check: ProjectCheck,authorities: [String],maximumBytes: Int) throws -> Data {
+        var paths = Set(check.contracts + authorities + [manifest,check.report])
         let manifestBytes = try FixedInputReader.read(root.appendingPathComponent(manifest),maximum: maximumBytes)
         guard let value = try JSONSerialization.jsonObject(with: manifestBytes) as? [String:Any],
             let inventory = value["inventory"] as? [String:Any], let source = inventory["source"] as? [String:Any],
@@ -15,7 +15,17 @@ enum ProjectEvidenceArchive {
         }
         let governing = value["governingDocuments"] as? [[String:Any]] ?? []
         let architecture = value["architectureInputs"] as? [[String:Any]] ?? []
-        for reference in governing + architecture {
+        let selections = inventory["documents"] as? [[String:Any]] ?? []
+        let selectedSources = selections.compactMap { $0["source"] as? [String:Any] }
+        if let ref = value["architectureBaseline"] as? [String:Any], let path = ref["path"] as? String {
+            paths.insert(path)
+            let bytes = try FixedInputReader.read(root.appendingPathComponent(path), maximum: maximumBytes)
+            let baseline = try JSONSerialization.jsonObject(with: bytes) as? [String: Any]
+            for subject in baseline?["subjects"] as? [[String:Any]] ?? [] {
+                if let anchor = subject["location"] as? [String:Any], let source = anchor["path"] as? String { paths.insert(source) }
+            }
+        }
+        for reference in governing + architecture + selectedSources {
             guard let path = reference["path"] as? String else { throw InvarError("INVALID_RESULT","Invalid governing document") }; paths.insert(path)
         }
         for reference in (value["productionInputs"] as? [[String:Any]] ?? []) {
