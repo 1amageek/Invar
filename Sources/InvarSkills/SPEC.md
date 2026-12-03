@@ -79,9 +79,16 @@ The verification daemon serves the local OS user through private Unix sockets. R
 | RV03 | The captured project configuration binds the report builder launcher and script digests. The backend invokes that launcher regardless of the workflow interpreter. Existing Python 3 configurations may use their already pinned Python 3 executable for both invocations. Other workflows must specify the report builder interpreter. |
 | RV04 | A successful model-check assessment requires an explicit nonblank bounds description. When a previously successful checker receipt omits bounds, preserve its original outcome and assess the claim as notVerified with a reason. An assessment with no claims or a non-success claim must explain the gap in its assessment detail or claim reason. |
 
-## Architecture sequences
+## Understanding a selected module or component
 
-The generate-sequences skill captures the ordered interactions of a selected use case in the project's root SEQUENCES.dsl. The scenario reuses the architecture's element and relationship IDs, identifies the governing requirements, and cites the exact project material where known. Review the specification and trace the implementation when available. Architecture Explorer owns snapshot resolution, diagnostics, presentation and evidence navigation. A declared or source-supported scenario does not establish an observed execution or a verified property.
+| ID | Acceptance condition |
+|---|---|
+| AV01 | The architecture review accounts for each in-scope module and component, including children reached only through source. For each subject, name the reader's question, its governing responsibility and the Explorer route that answers it. Reconcile coverage with the architecture and source inventories. Shared views may cover multiple subjects when each subject has a traceable role and entry route. |
+| AV02 | When the answer depends on interaction order, the workflow invokes generate-sequences during ordinary architecture work. Derive the trigger, causal order, owner of each effect, significant alternative outcomes and terminal condition from requirements and, when available, the actual implementation. Keep planned behavior, source-supported behavior and observed execution distinguishable. |
+| AV03 | The visual form follows the question. Show composition and contracts for structural questions, producers and consumers for data, transitions and guards for state, and local decisions for algorithms. Use supported Explorer actions and source-linked views. An unavailable representation, missing evidence or ambiguous ordering remains visible at its owning stage. |
+| AV04 | On the reviewed snapshot, select each subject and open the chosen view. Demonstrate its answer from an identifiable step, state, edge or declaration and its supporting material. For order-dependent subjects verify the required outcomes and their decisive messages from the owning Map participant, including the path from source-only children. A missing required route, scenario or citation keeps the affected review open. |
+
+Architecture Explorer owns snapshot resolution and presentation. The interaction contract is the root `SEQUENCES.dsl`, extending the same architecture and using its participant and relationship identities. Each scenario identifies its governing requirements and cites the material supporting its actual ordering. Verification results retain the scope of their original execution.
 
 ## MCP skill distribution
 

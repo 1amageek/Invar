@@ -16,6 +16,8 @@ Select only the phases needed. Reuse valid evidence supplied by the caller; reas
 
 For an existing-product audit, start from the scoped routes, subscriptions, effective configuration and persistent effects even when there is no diff. Trace each operation forwards and backwards to its owner and resource. Return the expected subjects and directed operations with exact source anchors, governing requirement candidates, justified exclusions and unresolved behavior. Derive this inventory independently of the current diagram.
 
+For an architecture review, inventory the scoped modules and their component boundaries from the design and package or source tree. Note which responsibilities depend on causal order, durable state or data ownership. Hand this inventory to architecture review so a child absent from the existing diagram still receives a view decision.
+
 ## Integration
 Use the [shared contract](../scope-management/references/requirements-and-scope.md). Accept a Requirements Baseline or clearly authorized direct request, and a Scope Baseline for actual verification. Return Analysis Findings or Verification Findings. Return unresolved decisions to the caller.
 

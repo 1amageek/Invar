@@ -1,6 +1,6 @@
 ---
 name: generate-architecture
-description: Author or review the repository's ARCHITECTURE.dsl from requirements and design, then reconcile the C4 system context and containers with production code and configuration when available.
+description: Author or review ARCHITECTURE.dsl and choose Explorer views that answer the reader's questions about every in-scope module and component. Reconcile the design with production code and configuration when available.
 ---
 
 # Generate architecture
@@ -14,6 +14,8 @@ Write the reviewed architecture to the target repository's root `ARCHITECTURE.ds
 3. When implementation exists, trace launch configuration to the executable and composition root, then follow calls, routes, consumers, storage operations and endpoint bindings. Cite the production paths and effective configuration that substantiate the contract. Preserve the distinction between planned, implemented and observed relationships. Report any discrepancy or unresolved input with its owning requirement, declaration or source location for review.
 
 ## Write and check the model
+
+Apply the [subject view review](references/subject-views.md) even when the Map already exists. Return the per-subject questions, chosen routes, required scenarios and gaps to the workflow. Name the participants and outcome for each scenario so its author can trace the correct path.
 
 Apply the [Structurizr rules](references/structurizr.md) when authoring and reviewing the DSL. Cite each declaration and relationship at the point of use. For each implemented container with a source entry, bind the runtime to its indexed declaration with the typed Entry comment in the Map profile. Reuse the same logical ID across regeneration. Review removed elements and edges against changed inputs and check the complete workspace, including existing declarations outside the edited scope.
 
