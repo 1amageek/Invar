@@ -1,6 +1,6 @@
 ---
 name: invar
-description: Start the Invar workflow when developing or verifying a product, including an empty workspace or a product idea.
+description: Start Invar to analyze a new or existing project's architecture, develop a product, or verify its behavior, including from an empty workspace or a product idea.
 ---
 
 # Start Invar

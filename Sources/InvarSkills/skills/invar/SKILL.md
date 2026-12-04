@@ -1,6 +1,6 @@
 ---
 name: invar
-description: Use Invar before creating a new application or software project, implementing a feature or behavior change, or verifying an existing project. Start with the requirements, even in an empty workspace.
+description: Use Invar to analyze the architecture of a new or existing project, develop a product or behavior change, or verify a product. Start with the requirements, even in an empty workspace.
 ---
 
 # Develop and verify with Invar
@@ -20,7 +20,7 @@ Read the relevant skill when its result is needed. Resolve a relative skill link
 | [scope-analysis](../scope-analysis/SKILL.md) | When a scope or impact decision needs evidence | Findings on affected contracts, production paths, and relevant checks |
 | [scope-management](../scope-management/SKILL.md) | When establishing or revisiting the authorized boundary of changes | A scope baseline and decisions needed before expanding work |
 | [generate-architecture](../generate-architecture/SKILL.md) | When designing or reviewing how users explore the system, its modules and components | Reviewed declarations, source bindings, per-subject reader questions, view choices and required scenarios |
-| [generate-sequences](../generate-sequences/SKILL.md) | Whenever a subject's behavior depends on the order of interactions, including ordinary architecture reviews | Requirement-linked scenarios with source-supported ordering, outcomes and evidence gaps |
+| [generate-sequences](../generate-sequences/SKILL.md) | Every new-project and existing-project analysis, including architecture-only work | Root `SEQUENCES.dsl` with requirement-linked C1 and C2 scenarios, operation coverage and evidence gaps |
 | [verify-spec](../verify-spec/SKILL.md) | When defining and checking independent specification obligations | Named obligations, checker receipts, and uncovered conditions for the specification gate |
 | [code-review](../code-review/SKILL.md) | When reviewing production behavior after applicable structural checks and tests | Findings and evidence tied to the exact implementation inputs |
 | [formal-verification](../formal-verification/SKILL.md) | When checking production-derived models or their correspondence to source | Checker receipts, exact input bindings, and any unresolved correspondence |
@@ -55,7 +55,9 @@ As soon as the governing `SPEC.md` is complete and saved, open **Specification**
 
 Use [generate-architecture](../generate-architecture/SKILL.md) to create a missing root `ARCHITECTURE.dsl` or review the existing model. Start from the decisions a reader needs to make for every in-scope module and component. Reconcile the resulting view choices with the architecture, source inventory and governing requirements. Preserve reviewed identities.
 
-For each question about ordering across participants, invoke [generate-sequences](../generate-sequences/SKILL.md) as soon as the architecture declarations resolve. Plan from reviewed requirements in a new project. Trace actual operations and applicable alternatives in an existing product. Return missing participants or relationships to architecture design, then regenerate the affected scenario. Bind the requirements review to the view choices, governing inputs and applicable scenario declarations.
+On both starting paths, invoke [generate-sequences](../generate-sequences/SKILL.md) during requirements and architecture review. A project analysis includes authoring its sequence diagrams. Create the root `SEQUENCES.dsl` if absent. If present, reconcile it with the independently inventoried C1 and C2 operations and fill gaps while preserving current views. For an explicitly read-only request, respect the write boundary and report uncovered operations as incomplete.
+
+Before passing requirements, match each expected operation and material outcome to a scenario at its own level and a decisive message. Bind the review to the saved sequence model and its governing inputs. Return missing participants or relationships to architecture design, then resume sequence authoring. If an evidence or intent gap prevents a truthful diagram, complete the supported scenarios and keep the affected review open.
 
 ## Decide what establishes product correctness
 

@@ -15,7 +15,7 @@ Write the reviewed architecture to the target repository's root `ARCHITECTURE.ds
 
 ## Write and check the model
 
-Apply the [subject view review](references/subject-views.md) even when the Map already exists. Return the per-subject questions, chosen routes, required scenarios and gaps to the workflow. Name the participants and outcome for each scenario so its author can trace the correct path.
+Inventory the externally visible operations of each in-scope system at C1 and the boundary operations of each container at C2 from the governing requirements, design and available implementation. Give the workflow the requirement, level, subject, operation, participants and observable outcomes for sequence authoring. Reconcile every in-scope container, including those with no matching scenario. If its boundary operation cannot be established, investigate its entry or resource bindings and keep the unresolved responsibility in the requirements review. Apply the [subject view review](references/subject-views.md) for additional views and source-only children.
 
 Apply the [Structurizr rules](references/structurizr.md) when authoring and reviewing the DSL. Cite each declaration and relationship at the point of use. For each implemented container with a source entry, bind the runtime to its indexed declaration with the typed Entry comment in the Map profile. Reuse the same logical ID across regeneration. Review removed elements and edges against changed inputs and check the complete workspace, including existing declarations outside the edited scope.
 
